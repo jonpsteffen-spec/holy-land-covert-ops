@@ -16,7 +16,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 
 | File | What it holds |
 |---|---|
-| `01-config.js` | Base map, tuning defaults (`DEF`, `TUNE`), weapons, classes, perks, ranks, operative names |
+| `01-config.js` | Map size, tuning defaults (`DEF`, `TUNE`), weapons, classes, perks, ranks, operative names |
 | `02-missions.js` | Mission templates (`MISSIONS`), map blocks (`POOLS`, `SETS`), places, rewards by mission kind |
 | `02a-mapgen.js` | Map generator: template + seed gives a map, sentries, patrols, lamps and objectives; rejects unplayable maps |
 | `03-state.js` | Game state `S`, `newGame`, small helpers |
