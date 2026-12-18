@@ -21,6 +21,7 @@ function chance(s,t,o={}){
  if(o.react&&!amb&&T.ow)parts.push(['Reaction shot',-T.ow]);
  if(s.side==='gb'&&T.foeAim)parts.push(['British aim adjustment',T.foeAim]);
  if(t.side==='civ')parts.push(['Unarmed, dark, a crowd',-20]);
+ for(const q of parts)q[1]=Math.round(q[1]);
  const raw=parts.reduce((a,p)=>a+p[1],0),p=Math.max(T.min,Math.min(T.max,raw));
  const crit=Math.min(100,w.crit+(s.critB||0)+(c.flanked?T.flankCrit:0)+(amb?20:0));
  return{p,raw,parts,crit,flanked:c.flanked,cov:c,d}
