@@ -27,6 +27,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 | `06-actions.js` | Player actions: fire, overwatch, grenade, move, use |
 | `07-light.js` | Lamps, searchlight and the light map that drives sentry sight |
 | `08-render.js` | Isometric canvas drawing, character sprites lit by the light map, and camera rotation |
+| `08a-portrait.js` | Operative portraits drawn from a seed (the operative's id), dressed by class and rank |
 | `09-ui.js` | Side panel, input and keyboard handling |
 | `10-campaign.js` | Command layer: quarters, leaders, operations, factions, events, ending |
 | `11-feedback.js` | Playtest form, saved through the claude.ai artifact database when available |

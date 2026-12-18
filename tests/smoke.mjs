@@ -31,6 +31,9 @@ import {join} from 'node:path';
     m.ap=2;o.hp=0;o.down=1;o.bleed=3;H.S.sel=m;await H.act('heal');return{healed,used,up:!o.down&&o.hp>0}});
   check(med.healed===3&&med.used===1,`medic: first aid heals ${med.healed} and uses a field dressing`);
   check(med.up,'medic: first aid gets a downed fighter back up');
+  // portraits: the same operative always gets the same face, and faces differ
+  const por=await page.evaluate(()=>{const H=window.__hl,ops=Array.from({length:30},(_,i)=>({...H.newOp('Marksman'),id:'t'+i}));const a=ops.map(o=>H.portrait(o,48)),b=ops.map(o=>H.portrait({...o},48));return{same:a.every((u,i)=>u===b[i]),distinct:new Set(a).size}});
+  check(por.same&&por.distinct===30,`portraits: stable per operative, ${por.distinct} of 30 distinct`);
   // picking: every tile maps back to itself at all four camera angles
   for(let c=0;c<4;c++){
     const bad=await page.evaluate(()=>{const X=window.__hl,cv=document.getElementById('cv'),r=cv.getBoundingClientRect(),CW=cv.width/devicePixelRatio,CH=cv.height/devicePixelRatio;let bad=0;
