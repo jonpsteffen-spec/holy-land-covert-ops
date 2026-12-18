@@ -1,0 +1,4 @@
+(async()=>{try{if(!window.claude||!claude.use)return;[fbDb,fbUser]=await Promise.all([claude.use('db'),claude.use('user')]);fbLoad()}catch(x){}})();
+
+tuneUI();size();newGame();hqNew();view('hq');requestAnimationFrame(draw);
+window.__hl={get M(){return M},interact,newGame,turn,iso,tileOf,get hover(){return hover},get G(){return G},hqGo:()=>hqGo(),get S(){return S},act,moveTo,confirm,endPlayerTurn,chance,throwNade,sees,cover,reach,los,T};

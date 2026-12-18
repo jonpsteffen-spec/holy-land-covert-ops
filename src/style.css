@@ -1,0 +1,88 @@
+:root{color-scheme:dark;--bg:#15130f;--panel:#211d17;--line:#3a332a;--ink:#efe6d2;--mute:#a89c84;--red:#e0502f;--us:#7cc6b8;--gold:#e8c66a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+header{padding:18px 16px 10px;max-width:1300px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+h1{font:400 clamp(26px,4vw,40px)/1.05 "Special Elite",serif;margin:0}
+header p{margin:0;color:var(--mute);max-width:70ch}
+main{max-width:1300px;margin:auto;padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#wrap{position:relative;background:#0c0b09;border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:start}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+#scr{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#dock{display:grid;gap:10px}#tip{display:none;margin:0}
+@media(max-width:760px){
+ header{padding:10px 12px 6px;gap:6px}h1{font-size:24px}nav button{min-height:36px;font-size:13px;padding:4px 8px}
+ main{padding:0 8px 12px;gap:8px}#hq{padding:0 8px 24px}#raidIntro{font-size:13px}
+ #scr{max-height:46vh}#raidIntro{display:none}canvas{width:auto;max-width:none}
+ #dock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:6px 0 calc(6px + env(safe-area-inset-bottom));gap:6px;border-top:1px solid var(--line)}
+ #dock .card{padding:6px 8px}#tip{display:block;font-size:12px;line-height:1.3}
+ #acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#acts button{font-size:12px;padding:4px 2px;min-height:44px}#acts kbd{display:none}
+ .sq{font-size:12px;padding:2px 6px;min-height:36px}.sq b{font-size:13px;display:inline;margin-right:4px}#squad{flex-wrap:nowrap;gap:4px}
+ #shot .parts{max-height:22vh;overflow:auto}#shot .big{font-size:30px}#shot .note{display:none}
+ .res{grid-template-columns:repeat(3,minmax(0,1fr))}.res b{font-size:18px}
+ #over{overflow:auto;padding:12px}#over h2{font-size:26px}
+}
+#camb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:3}#camb button{width:44px;height:44px;font-size:22px;padding:0;background:#211d17cc}
+#banner{position:absolute;left:0;right:0;top:0;padding:8px 12px;font:400 18px "Special Elite",serif;text-align:center;pointer-events:none;transition:opacity .4s}
+#over{position:absolute;inset:0;display:none;place-items:center;background:#0c0b09e8;padding:20px;text-align:center}
+#over.on{display:grid}
+#over h2{font:400 34px/1.1 "Special Elite",serif;margin:0 0 8px}
+aside{display:grid;gap:10px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.card h3{margin:0 0 6px;font:600 13px "IBM Plex Sans";color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:600 14px "IBM Plex Sans";color:var(--ink);background:#2d271f;border:1px solid #4a4135;border-radius:5px;min-height:40px;padding:6px 10px;cursor:pointer}
+button:hover:not(:disabled){background:#3a3227}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.on{border-color:var(--us);background:#203a36}
+button.fire{background:#5a2417;border-color:var(--red);font-size:16px;width:100%}
+button kbd{font:400 11px "IBM Plex Sans";color:var(--mute);margin-left:4px}
+#acts button{flex:1 1 30%}
+.sq{flex:1 1 22%;text-align:left;line-height:1.2;font-weight:400;font-size:13px}
+.sq b{display:block;font-size:14px}
+.pips{display:inline-flex;gap:2px;vertical-align:middle}.pips i{width:9px;height:9px;border-radius:2px;background:#4a4135}.pips i.f{background:var(--us)}.pips i.a{background:var(--gold)}
+.big{font:700 40px/1 "IBM Plex Sans"}
+.parts{margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.parts li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:2px 0}
+.pos{color:var(--us)}.neg{color:#f08a6c}
+#log{font-size:13px;color:var(--mute);max-height:150px;overflow:auto;margin:0;padding-left:16px}
+#log li:last-child{color:var(--ink)}
+.meter{height:12px;border-radius:6px;background:#5a2417;overflow:hidden;margin:6px 0}
+.meter div{height:100%;background:var(--us);transition:width .4s}
+.stats{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:13px}
+.stats span:nth-child(even){text-align:right;font-weight:600}
+.fbl{display:grid;gap:4px;margin-top:8px;font-size:14px}
+textarea,#fb input:not([type]){font:16px "IBM Plex Sans";background:#15130f;color:var(--ink);border:1px solid #4a4135;border-radius:5px;padding:6px;width:100%}
+#fbAgain button.on{border-color:var(--gold);background:#3a3020}
+details{max-width:1300px;margin:0 auto 30px;padding:0 16px}
+summary{cursor:pointer;font:400 20px "Special Elite",serif;padding:8px 0}
+#tune{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 20px}
+#tune label{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:2px 8px}
+#tune input[type=range]{grid-column:1/3;width:100%}
+#tune small{grid-column:1/3;color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:13px;max-width:80ch}
+nav button{min-height:40px}
+#hq{max-width:1300px;margin:0 auto;padding:0 16px 30px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+@media(max-width:900px){#hq{grid-template-columns:minmax(0,1fr)}}
+#hq h2{font:400 28px/1.1 "Special Elite",serif;margin:0 0 4px}
+#hq h3{font:400 20px "Special Elite",serif;margin:14px 0 8px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.res div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.res b{display:block;font-size:22px;color:var(--ink)}
+.res .bar{height:6px;background:#3a332a;border:0;padding:0;border-radius:3px;margin-top:4px}.bar i{display:block;height:100%;border-radius:3px;background:var(--us)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.fh{display:flex;gap:10px;align-items:center}
+.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 18px "Special Elite",serif;background:#3a332a;color:var(--gold);flex:none}
+.fig p{margin:0;font-size:13px;color:var(--mute)}
+.fig.gone{opacity:.45}
+.opt{text-align:left;font-weight:400;font-size:13px;line-height:1.35;width:100%}
+.opt b{font-size:14px}
+.opt.on{border-color:var(--gold);background:#3a3020}
+.tag{font-size:12px;padding:1px 6px;border-radius:3px;background:#5a2417;color:#f6c3b4;margin-left:6px}
+.tag.soft{background:#203a36;color:#bfe9df}
+#disp ul{margin:0;padding-left:18px;font-size:14px}#disp li{margin:3px 0}
+.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:8px 0;font-size:14px}
+.go{background:#5a2417;border-color:var(--red);width:100%;font-size:16px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

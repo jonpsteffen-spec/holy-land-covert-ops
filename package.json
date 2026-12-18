@@ -1,0 +1,17 @@
+{
+  "name": "holy-land-covert-ops",
+  "private": true,
+  "version": "0.1.0",
+  "description": "XCOM-style covert ops game set in Mandate Palestine, 1945 to 1948.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node tests/smoke.mjs",
+    "bots": "npm run build && node tests/bots.mjs",
+    "test:ui": "npm run build && node tests/ui.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

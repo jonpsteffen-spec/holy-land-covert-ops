@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holy Land covert ops: depot raid</title>
+<meta name="claude:search" content="A playable prototype of a turn-based covert operations game set in 1945 to 1948. A command screen runs a political campaign: set a policy toward the rival Irgun and Lehi undergrounds, assign historical leaders to lobbying, fundraising, arms buying and refugee ships, pick operations, and live through dated events up to the UN partition vote. Missions play as an isometric, night-lit XCOM-style tactical raid on a British arms depot, with lamps, a sweeping searchlight and shadows that decide what sentries can see, plus cover, flanking, grazes, overwatch and a feel ledger with tuning sliders. Operatives get random period names, earn XP and are promoted through five ranks. After each raid, playtesters answer four quick feedback questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* @style */
+</style>
+</head>
+<body>
+<header>
+<h1>Holy Land covert ops</h1>
+<nav class="row"><button id="vHq" class="on">Command: the political campaign</button><button id="vRaid">Mission: the depot raid</button></nav>
+</header>
+<section id="hq"></section>
+<div id="raid" hidden>
+<p class="note" id="raidIntro" style="max-width:1300px;margin:0 auto 10px;padding:0 16px">Haifa outskirts, night. Get your squad into the British depot, take the arms cache, and carry it out to the lorry before dawn.</p>
+<p class="row" style="max-width:1300px;margin:0 auto 10px;padding:0 16px"><label>Mission <select id="msel"><option value="depot">The depot raid</option><option value="landing">The refugee ship landing</option><option value="atlit">The Atlit breakout</option></select></label></p>
+<main>
+<div id="wrap"><div id="scr"><canvas id="cv"></canvas></div><div id="banner"></div><div id="camb"><button id="camL" aria-label="Rotate camera left" title="Rotate left (Q)">⟲</button><button id="camR" aria-label="Rotate camera right" title="Rotate right (E)">⟳</button></div>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button id="again">Play again</button><p class="note" style="margin:10px auto 0">Playtesting? Answer the four quick questions in the side panel first.</p></div></div></div>
+<aside>
+<form class="card" id="fb" hidden><h3>Playtest: how did that feel?</h3>
+<p style="margin:0 0 6px">Did you want to play another mission?</p><div class="row" id="fbAgain"><button type="button" data-v="yes">Yes</button><button type="button" data-v="maybe">Maybe</button><button type="button" data-v="no">No</button></div>
+<label class="fbl">Which moment do you remember?<textarea id="fbMoment" rows="2"></textarea></label>
+<label class="fbl">Where did you get bored or annoyed?<textarea id="fbAnnoy" rows="2"></textarea></label>
+<label class="fbl">The shooting felt: <output id="fbShootO">balanced</output><input type="range" id="fbShoot" min="1" max="5" value="3"><span class="row" style="justify-content:space-between;font-size:12px;color:var(--mute)"><span>too frustrating</span><span>too easy</span></span></label>
+<label class="fbl">Your name (optional)<input id="fbName" maxlength="40"></label>
+<div class="row"><button type="submit" class="on">Send to Jon</button><button type="button" id="fbCopy">Copy answers</button></div>
+<p class="note" id="fbMsg" style="margin:6px 0 0"></p></form>
+<div class="card"><h3 id="mission">Mission</h3><div id="obj"></div></div>
+<div id="dock"><p class="note" id="tip"></p>
+<div class="card"><div class="row" id="squad"></div></div>
+<div class="card" id="shot" hidden></div>
+<div class="card"><div class="row" id="acts"></div></div>
+</div>
+<div class="card"><h3>Unit</h3><div id="unit"></div></div>
+<div class="card"><h3>Feel ledger: satisfying vs frustrating</h3><div class="meter"><div id="meter" style="width:50%"></div></div><div class="stats" id="stats"></div></div>
+<div class="card"><h3>Log</h3><ol id="log"></ol></div>
+</aside>
+</main>
+<details id="tdet"><summary>Tuning drawer: change the combat numbers live</summary>
+<p class="note">Every slider applies to the next shot. Settings stay in this browser. The ledger's target is an even split: about half of the memorable moments should feel great and half should sting.</p>
+<div id="tune"></div><p class="row" style="margin-top:10px"><button id="reset">Reset to defaults</button><button id="snd">Sound: on</button></p>
+<p class="note">Controls: click a squad member or press Tab to select. Click a tile to move (teal costs 1 action, yellow costs 2). 1 fire, 2 overwatch, 3 reload, 4 hunker, 5 grenade, 6 suppress, G grab or stabilize, Q and E (or a two-finger twist on a touch screen) rotate the camera, Enter ends the turn, Esc cancels. While the squad is concealed, the red tiles show where British sentries can see.</p>
+</details>
+<details id="fbRes" hidden><summary>Playtest answers (only you see this)</summary><div id="fbList"></div></details>
+</div>
+<script>
+/* @script */
+</script>
+</body>
+</html>

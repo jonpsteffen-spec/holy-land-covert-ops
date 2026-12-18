@@ -1,0 +1,47 @@
+# Holy Land covert ops
+
+A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 to 1948. The player runs the Haganah. Between missions, a command screen runs the political campaign. Missions are isometric night raids with lamps and a searchlight. Everything runs in the browser, and the game ships as one self-contained HTML file.
+
+## Commands
+
+- `npm run dev`: rebuilds on every change and serves the game with live reload at http://localhost:5173.
+- `npm run build`: writes `dist/index.html`, the single file that gets shared and published.
+- `npm test`: smoke tests. They check that every mission starts and ends, that tile picking is exact at all four camera angles, that the campaign launches each playable operation and moves on, and that phone taps work. Run it after every change.
+- `npm run bots -- [depot|landing|atlit|all] [N]`: balance check. A naive bot plays N games of each mission and reports its win rate and the feel ledger. Run it after any change to combat numbers, AI, maps or missions.
+- First time: `npm install`, then `npx playwright install chromium`.
+
+## How the code is laid out
+
+`src/js/*.js` are classic scripts that share one scope, not ES modules. The build joins them in file-name order inside a single `{ }` block. Order matters: a file may use names from earlier files at load time, and names from any file inside functions.
+
+| File | What it holds |
+|---|---|
+| `01-config.js` | Base map, tuning defaults (`DEF`, `TUNE`), weapons, classes, perks, ranks, operative names |
+| `02-missions.js` | `MISSIONS`: one entry per playable mission, all data |
+| `03-state.js` | Game state `S`, `newGame`, small helpers |
+| `04-rules.js` | Line of sight, sentry sight, cover, pathfinding, hit chance, shooting |
+| `05-turns.js` | Alarm, movement, civilians, mission end, turn flow, British AI |
+| `06-actions.js` | Player actions: fire, overwatch, grenade, move, use |
+| `07-light.js` | Lamps, searchlight and the light map that drives sentry sight |
+| `08-render.js` | Isometric canvas drawing and camera rotation |
+| `09-ui.js` | Side panel, input and keyboard handling |
+| `10-campaign.js` | Command layer: quarters, leaders, operations, factions, events, ending |
+| `11-feedback.js` | Playtest form, saved through the claude.ai artifact database when available |
+| `99-boot.js` | Startup and the `window.__hl` hook the tests drive |
+
+Names to know: `S` is the mission state, `G` is the campaign state (`H` is the map height), `M` is the current mission, and `T` holds the live tuning values.
+
+## Design rules (from Jon)
+
+- **Shooting must be an equal mix of satisfying and frustrating.** The feel ledger counts both kinds of moment. Across a bot run, aim for roughly 50/50. Mechanics that serve this: the graze band, "settling in" aim after misses, cover shredding, flank crits, overwatch, and suppression. Don't remove one without replacing what it does for the feel.
+- **Keep the engine data-driven.** The same tactical engine will be reused for a Judean revolt game and for The Outlaws (Germany 1918 to 1923). Put missions, maps, units and numbers in data, not in special cases in the rules. A new mission should only need a new `MISSIONS` entry.
+- **Art direction:** moody isometric night scenes with strong light and shadow, in the spirit of XCOM and Terror from the Deep. Light is a game mechanic too: lit tiles extend sentry sight, shadow shortens it, and the searchlight beam spots you.
+- **Factions come in two tiers.** Umbrella bodies (Zionist Congress, Jewish Agency, Va'ad Leumi) are backdrop with no trade-offs. Haganah (the player), Irgun and Lehi are rivals, each with a cooperate, tolerate or suppress policy.
+- **History should be right.** Real leaders and dated events are used. Check facts before writing them, for example: Begin led the Irgun from 1943, and after Stern's death Lehi was led by a trio that included Shamir.
+- **It must work on phones.** At 760px and below the layout changes: tap once to preview, tap again to confirm, and the camera can be rotated with buttons, Q and E, or a two-finger twist.
+
+## Working conventions
+
+- Keep the shipped game a single self-contained HTML file with no runtime dependencies beyond Google Fonts.
+- Feedback in the playtest form goes to the artifact database collection `feedback`. Outside claude.ai the form falls back to a Copy button.
+- The game is published as a claude.ai artifact built from `dist/index.html`.
