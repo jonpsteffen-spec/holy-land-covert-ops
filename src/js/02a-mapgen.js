@@ -31,9 +31,8 @@ function genMap(tpl,seed,place){
  for(const[x,y]of tpl.start)clear(x,y);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(tpl.evac(x,y))clear(x,y);
  for(const[x,y]of tpl.relief)clear(x,y);
- grid[tpl.tower.y][tpl.tower.x]='#';
  const dropAt=(list,x,y)=>list.filter(([a,b])=>a!==x||b!==y);
- for(const k in marks)marks[k]=dropAt(marks[k],tpl.tower.x,tpl.tower.y);
+ if(tpl.tower){grid[tpl.tower.y][tpl.tower.x]='#';for(const k in marks)marks[k]=dropAt(marks[k],tpl.tower.x,tpl.tower.y)}
  // sentries: well away from where the squad starts
  const fromStart=(x,y)=>Math.min(...tpl.start.map(([a,b])=>Math.hypot(a-x,b-y)));
  const gap=tpl.postGap||8,shuffle=l=>{for(let i=l.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
@@ -42,13 +41,14 @@ function genMap(tpl,seed,place){
  if(posts.length<tpl.foes.length+1){const open=[];for(let y=0;y<12;y++)for(let x=0;x<W;x++)if(grid[y][x]==='.'&&!inn[y][x]&&fromStart(x,y)>=gap&&!posts.some(p=>p[0]===x&&p[1]===y))open.push([x,y]);posts.push(...shuffle(open).slice(0,tpl.foes.length+1-posts.length))}
  const sarge=marks.S.length?pick(marks.S):posts.pop();
  const foes=[],faceTo=([x,y])=>{const[sx,sy]=tpl.start[0],dx=sx-x,dy=sy-y;return R()<.5?pick(D4):Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]};
- const unit=(kind,p,patrol)=>({name:kind,...FOE[kind],x:p[0],y:p[1],face:faceTo(p),route:patrol?route(grid,p,R,fromStart):null});
+ const side=sideOf(tpl),kit=kind=>{const k=side.kinds[kind];return{name:kind,...k,sprite:pick(k.look)}};
+ const unit=(kind,p,patrol)=>({...kit(kind),x:p[0],y:p[1],face:faceTo(p),route:patrol?route(grid,p,R,fromStart):null});
  let pi=0;
- for(const kind of tpl.foes){if(kind==='Sergeant'){if(sarge)foes.push(unit(kind,sarge,false));continue}const p=posts[pi++];if(!p)return null;foes.push(unit(kind,p,pi%2===1))}
+ for(const kind of tpl.foes){if(kind===side.lead){if(sarge)foes.push(unit(kind,sarge,false));continue}const p=posts[pi++];if(!p)return null;foes.push(unit(kind,p,pi%2===1))}
  const extraP=posts[pi++];
- const m={...tpl,seed,place:place||tpl.place||pick(PLACES[tpl.setting]),map:grid.map(r=>r.join('')),inside:inn,
-  foes,extra:extraP?unit('Private',extraP,true):null,
-  relief:tpl.relief.map(p=>({name:'Private',...FOE.Private,x:p[0],y:p[1],face:tpl.reliefFace,route:null})),
+ const m={...tpl,seed,place:place||tpl.place||pick(PLACES[tpl.places||tpl.setting]),map:grid.map(r=>r.join('')),inside:inn,
+  foes,extra:extraP?unit(side.base,extraP,true):null,
+  relief:tpl.relief.map(p=>({...kit(side.base),x:p[0],y:p[1],face:tpl.reliefFace,route:null})),
   lamps:marks.L.map(([x,y])=>({x,y,r:3.2})),cache:marks.A.length?{x:marks.A[0][0],y:marks.A[0][1]}:null,
   civs:marks.v,targets:marks.X.map(([x,y])=>({x,y,done:0})),floor:(x,y)=>FLOORS[tpl.setting](x,y,inn[y][x])};
  return playable(m)?m:null;

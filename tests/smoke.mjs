@@ -14,6 +14,23 @@ import {join} from 'node:path';
     const r=await playOne(page);check(!r.stuck,`${m}: a bot game ends (${r.won?'won':'lost'} on turn ${r.turn})`);
     await page.click('#again');
   }
+  // the Jaffa Volunteers: their own units and sprites, no searchlight
+  for(const m of ['snipers','jaffaArms']){
+    const st=await page.evaluate(m=>{const H=window.__hl;H.newGame({mission:m,seed:5});const f=H.S.units.filter(u=>u.side==='gb');return{n:f.length,jaffa:f.every(u=>u.sprite.startsWith('char_jaffa_')),tower:H.M.tower}},m);
+    check(st.n>=4&&st.jaffa&&st.tower===null,`${m}: ${st.n} Jaffa Volunteers, no searchlight`);
+    const r=await playOne(page);check(!r.stuck,`${m}: a bot game ends (${r.won?'won':'lost'} on turn ${r.turn})`);
+    await page.click('#again');
+  }
+  // every class and every enemy has a sprite sheet for each rank's uniform
+  const miss=await page.evaluate(()=>{const H=window.__hl,need=[];for(const c of Object.values(H.CLASSES))for(const s of['recruit','veteran','leader'])need.push(`char_haganah_${c.look}_${s}`);
+    for(const sd of Object.values(H.SIDES))for(const k of Object.values(sd.kinds))need.push(...k.look);return need.filter(id=>!H.SPRITE_META.sheets[id])});
+  check(!miss.length,'every unit has a sprite sheet'+(miss.length?': missing '+miss.join(', '):''));
+  // the Medic: first aid heals a hurt ally next to them, and gets a downed one back up
+  const med=await page.evaluate(async()=>{const H=window.__hl;H.newGame({mission:'depot',seed:3});const U=H.S.units.filter(u=>u.side==='us'),m=U.find(u=>u.role==='Medic'),o=U.find(u=>u!==m);
+    o.x=m.x+1;o.y=m.y;o.hp-=3;H.S.sel=m;const hp0=o.hp,k0=m.kits;await H.act('heal');const healed=o.hp-hp0,used=k0-m.kits;
+    m.ap=2;o.hp=0;o.down=1;o.bleed=3;H.S.sel=m;await H.act('heal');return{healed,used,up:!o.down&&o.hp>0}});
+  check(med.healed===3&&med.used===1,`medic: first aid heals ${med.healed} and uses a field dressing`);
+  check(med.up,'medic: first aid gets a downed fighter back up');
   // picking: every tile maps back to itself at all four camera angles
   for(let c=0;c<4;c++){
     const bad=await page.evaluate(()=>{const X=window.__hl,cv=document.getElementById('cv'),r=cv.getBoundingClientRect(),CW=cv.width/devicePixelRatio,CH=cv.height/devicePixelRatio;let bad=0;
@@ -22,6 +39,9 @@ import {join} from 'node:path';
   }
   // campaign: each playable operation launches its mission and reports back
   await page.click('#vHq');
+  const jq=await page.evaluate(()=>{const H=window.__hl,q0=H.G.q,seen={early:new Set(),late:new Set()};for(const[q,k]of[[2,'early'],[9,'late']])for(let i=0;i<80;i++){H.G.q=q;H.G.rnd=null;seen[k].add(H.randOp().play)}H.G.q=q0;H.G.rnd=null;
+    const j=id=>H.MISSIONS[id].side==='jaffa';return{early:[...seen.early].some(j),late:[...seen.late].some(j)}});
+  check(!jq.early&&jq.late,'campaign offers Jaffa operations only from early 1948');
   for(const [op,m] of [['raid','depot'],['atlit','atlit'],['land','landing'],['rand',null]]){
     const r=await page.evaluate(async([op])=>{const H=window.__hl;H.G.op=op;H.G.r.fig=Math.max(H.G.r.fig,6);H.G.q=Math.min(H.G.q,1);for(const o of H.G.roster){o.wounded=0;o.dead=0}// keep the test independent of earlier results
     H.hqGo();await new Promise(r=>setTimeout(r,50));return{m:H.M.id,camp:!!H.S.opt.campaign,q:H.G.q}},[op]);

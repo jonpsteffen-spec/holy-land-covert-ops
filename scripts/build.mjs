@@ -1,14 +1,19 @@
 // Builds dist/index.html: one self-contained page, the form the game ships in.
 // src/js/*.js are classic scripts that share one scope. They are joined in file-name
 // order and wrapped in a single block, so top-level names stay out of `window`.
-import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
+// assets/sprites/ (written by scripts/import-sprites.py) is inlined first as SPRITE_META
+// and SPRITE_SRC, data URLs keyed by sheet name, so the page needs no other files.
+import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 export function build(){
   const src=join(root,'src'),js=join(src,'js');
   const files=readdirSync(js).filter(f=>f.endsWith('.js')).sort();
-  const script='{\n'+files.map(f=>readFileSync(join(js,f),'utf8').replace(/\n$/,'')).join('\n\n')+'\n}';
+  const spr=join(root,'assets','sprites'),hasSpr=existsSync(join(spr,'sprites.json'));
+  const src64=hasSpr?Object.fromEntries(readdirSync(spr).filter(f=>f.endsWith('.webp')).sort().map(f=>[f.slice(0,-5),'data:image/webp;base64,'+readFileSync(join(spr,f)).toString('base64')])):{};
+  const assets=`const SPRITE_META=${hasSpr?readFileSync(join(spr,'sprites.json'),'utf8').trim():'null'};\nconst SPRITE_SRC=${JSON.stringify(src64)};`;
+  const script='{\n'+assets+'\n\n'+files.map(f=>readFileSync(join(js,f),'utf8').replace(/\n$/,'')).join('\n\n')+'\n}';
   const css=readFileSync(join(src,'style.css'),'utf8').replace(/\n$/,'');
   const html=readFileSync(join(src,'index.html'),'utf8').replace('/* @style */',()=>css).replace('/* @script */',()=>script);
   mkdirSync(join(root,'dist'),{recursive:true});

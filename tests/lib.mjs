@@ -8,7 +8,7 @@ export const PAGE=pathToFileURL(join(root,'dist','index.html')).href;
 export const OUT=join(root,'test-output');mkdirSync(OUT,{recursive:true});
 // speed: game timers run this many times faster (animations, AI pauses)
 export async function open({speed=40,device=null,viewport={width:1300,height:900}}={}){
-  const browser=await chromium.launch();
+  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
   const ctx=await browser.newContext(device?{...devices[device]}:{viewport});
   const page=await ctx.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message+'\n'+e.stack));

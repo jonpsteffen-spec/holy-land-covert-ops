@@ -6,7 +6,7 @@
 import {open,check} from './lib.mjs';
 import {playOne} from './bot.mjs';
 const which=process.argv[2]||'all',N=+process.argv[3]||6;
-const missions=which==='all'?['depot','landing','atlit','lockup','workshop','coastguard','armoury','motorpool']:which.split(',');
+const missions=which==='all'?['depot','landing','atlit','lockup','workshop','coastguard','armoury','motorpool','snipers','jaffaArms']:which.split(',');
 const {page,errors,close}=await open();
 await page.click('#vRaid');
 for(const m of missions){

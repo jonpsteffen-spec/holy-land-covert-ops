@@ -66,12 +66,29 @@ const SETS={
  station:[
   ["..L..","####.","#,X,.","#,,,G","#,S,.","#,X,#","##,##","..G.."],
  ],
+ // two houses on the Jaffa edge, a charge to set in each
+ snipers:[
+  ["..L.......",".####.###.",".#,X#.#X,.",".#,,,.#,,#",".##,#.##,#","....G.....","S.......L.","..c....c.G"],
+  [".......L..","..####.##.","..#X,#.#X.","G.#,,,.,,#","..##,#.#,#",".........S","L.c.....c.","....G....."],
+ ],
  motorpool:[
   ["....G.....",".ss....ss.",".s......s.","...X..X..L","....S.....","L..X......",".s......s.",".ss..G.ss."],
  ],
 };
 
-const FOE={Private:{weap:'rifle',aim:55,hp:5},Sergeant:{weap:'tommy',aim:60,hp:7}};
+// Who the squad fights. A template names its side (default british) and lists unit kinds from it.
+// base: the kind used for the extra sentry and the relief; lead: the kind placed on an S marker.
+// look: sprite sheets, one picked per unit.
+const SIDES={
+ british:{word:'British',tag:'British',one:'British soldier',many:'British soldiers',base:'Private',lead:'Sergeant',relief:'British relief column arrives',soon:'Relief column from the barracks in',kinds:{
+  Private:{weap:'rifle',aim:55,hp:5,look:['char_british_rifleman_recruit','char_british_rifleman_veteran']},
+  Sergeant:{weap:'tommy',aim:60,hp:7,look:['char_british_raider_leader']}}},
+ jaffa:{word:'Jaffa Volunteers',tag:'Jaffa',one:'Volunteer',many:'Volunteers',base:'Volunteer',lead:'Section leader',relief:'Volunteer reinforcements arrive',soon:'More Volunteers will come from Jaffa in',kinds:{
+  Volunteer:{weap:'rifle',aim:50,hp:5,look:['char_jaffa_rifleman_recruit','char_jaffa_rifleman_veteran']},
+  'Machine gunner':{weap:'lmg',aim:50,hp:6,look:['char_jaffa_gunner_veteran']},
+  'Section leader':{weap:'smg',aim:58,hp:6,look:['char_jaffa_raider_leader']}}},
+};
+const sideOf=m=>SIDES[(m&&m.side)||'british'];
 const FLOORS={
  town:(x,y,inn)=>inn?((x+y)%2?'#6d6152':'#74685a'):((x*7+y*3)%5?'#5a5144':'#61574a'),
  coast:(x,y,inn)=>inn?((x+y)%2?'#6d6152':'#74685a'):y===12?'#55504a':((x*5+y*7)%6?'#86775a':'#8d7e60'),
@@ -81,6 +98,7 @@ const PLACES={
  town:['Haifa outskirts','the Petah Tikva road','Lydda junction','Hadera','the Jaffa border'],
  coast:['Givat Olga','Sidna Ali','Caesarea','Nahariya','Tantura'],
  camp:['Sarafand','Beit Lid','Tel Litvinsky','Rehovot','Rosh Pinna'],
+ jaffa:['the Manshiyya quarter','Abu Kabir','the Jaffa–Tel Aviv border'],
 };
 const KINDS={cache:{word:'Raid',win:{arm:20,sup:2},lose:{sup:-3},pre:6,hard:1},escort:{word:'Rescue',win:{sup:6,fig:1},lose:{sup:-3},pre:4,hard:0},sabotage:{word:'Sabotage',win:{sup:5,opi:-2},lose:{sup:-2},pre:10,hard:1}};
 
@@ -112,6 +130,15 @@ const MISSIONS={
  armoury:{...BASE,id:'armoury',name:'Raid the camp armoury',setting:'camp',kind:'cache',rand:1,
   intro:'An army camp keeps rifles in a stores hut. Take the crate and carry it to the lorry before dawn.',
   sets:[{set:'depot',at:[[10,0],[5,0],[10,4]],flip:1}],reliefTxt:'A section doubles over from the guardroom.',winT:'Arms taken'},
+ // Jaffa Volunteers: from the fighting after the partition vote (campaign quarter 9, Jan to Mar 1948). No searchlight.
+ snipers:{...BASE,id:'snipers',name:'Silence the sniper posts',setting:'town',places:'jaffa',side:'jaffa',kind:'sabotage',rand:1,from:9,
+  intro:'Since the partition vote, riflemen in the houses on the Jaffa edge have fired into the streets of Tel Aviv. Set charges in the two houses they shoot from, then get back to the lorry.',
+  sets:[{set:'snipers',at:[[10,0],[10,4],[5,0]],flip:1}],foes:['Volunteer','Volunteer','Machine gunner','Section leader'],tower:null,beam:null,
+  reliefTxt:'More Volunteers run up from the Jaffa side.',winT:'Sniper posts silenced'},
+ jaffaArms:{...BASE,id:'jaffaArms',name:'Take the Volunteers\u2019 arms store',setting:'town',places:'jaffa',side:'jaffa',kind:'cache',rand:1,from:9,
+  intro:'The Volunteers keep rifles and ammunition in a walled yard on the Jaffa edge. Take the crate and carry it to the lorry before dawn.',
+  sets:[{set:'depot',at:[[10,0],[5,0],[10,4]],flip:1}],foes:['Volunteer','Volunteer','Machine gunner','Section leader'],tower:null,beam:null,
+  reliefTxt:'More Volunteers run up from the Jaffa side.',winT:'Arms taken'},
  motorpool:{...BASE,id:'motorpool',name:'Burn the motor pool',setting:'camp',kind:'sabotage',rand:1,
   intro:'Armoured cars from this camp hunt our people. Set charges on three of them, then get back to the lorry.',
   sets:[{set:'motorpool',at:[[10,0],[10,4],[5,0]],flip:1}],reliefTxt:'A section doubles over from the guardroom.',winT:'Motor pool burning'},

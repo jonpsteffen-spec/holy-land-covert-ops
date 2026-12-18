@@ -19,7 +19,7 @@ function chance(s,t,o={}){
  if(s.supBy)parts.push(['Suppressed',-30]);
  if(s.hp<=s.max/2&&T.shaken)parts.push(['Wounded',-T.shaken]);
  if(o.react&&!amb&&T.ow)parts.push(['Reaction shot',-T.ow]);
- if(s.side==='gb'&&T.foeAim)parts.push(['British aim adjustment',T.foeAim]);
+ if(s.side==='gb'&&T.foeAim)parts.push(['Enemy aim adjustment',T.foeAim]);
  if(t.side==='civ')parts.push(['Unarmed, dark, a crowd',-20]);
  for(const q of parts)q[1]=Math.round(q[1]);
  const raw=parts.reduce((a,p)=>a+p[1],0),p=Math.max(T.min,Math.min(T.max,raw));
@@ -32,7 +32,7 @@ function blip(f,dur,vol,type='noise'){if(!sound)return;try{actx=actx||new AudioC
 function float(x,y,txt,col,size=18){fx.push({k:'txt',x,y,txt,col,size,t:0,life:1300})}
 
 async function shoot(s,t,o={}){follow(t);
- const h=chance(s,t,o),w=WEAP[s.weap];s.ammo--;s.face=[t.x-s.x,t.y-s.y];
+ const h=chance(s,t,o),w=WEAP[s.weap];s.ammo--;s.face=[t.x-s.x,t.y-s.y];s.anim={k:'fire',t0:performance.now()};
  const r=Math.random()*100;let out=r<h.p?(Math.random()*100<h.crit?'crit':'hit'):r<h.p+T.graze?'graze':'miss';
  let dmg=0;if(out==='hit')dmg=rnd(...w.dmg);if(out==='crit')dmg=rnd(...w.dmg)+2;if(out==='graze')dmg=Math.max(1,Math.floor(rnd(...w.dmg)/2));
  const ang=Math.atan2(t.y-s.y,t.x-s.x)+(out==='miss'?(Math.random()<.5?1:-1)*(.12+Math.random()*.15):0);
@@ -40,10 +40,10 @@ async function shoot(s,t,o={}){follow(t);
  fx.push({k:'tr',x1:s.x,y1:s.y,x2:s.x+Math.cos(ang)*len,y2:s.y+Math.sin(ang)*len,t:0,life:260,col:s.side==='us'?'#bff3e8':'#ffb09a'});
  blip(s.weap==='smg'||s.weap==='tommy'?2400:1500,.18,.35);if(s.weap!=='rifle'){await sleep(70);blip(2200,.12,.25);await sleep(70);blip(2200,.12,.25)}
  await sleep(240);
- const who=`${s.name}${s.side==='gb'?' (British)':''}`,tw=`${t.name}${t.side==='gb'?' (British)':''}`;
+ const tag=` (${sideOf(M).tag})`,who=`${s.name}${s.side==='gb'?tag:''}`,tw=`${t.name}${t.side==='gb'?tag:''}`;
  if(out==='miss'){float(t.x,t.y-.3,'MISS','#d8cfbc');log(`${who} missed ${tw} at ${h.p}%.`);
   if(h.cov.tile&&Math.random()*100<T.shred){const[cx2,cy2]=h.cov.tile;S.map[cy2][cx2]='r';float(cx2,cy2,'cover shredded','#e8c66a',13);fx.push({k:'boom',x:cx2,y:cy2,t:0,life:350,r:.6});blip(500,.25,.4);log(`The shot tore through ${tw}'s cover.`);if(t.side==='us')frus('Cover shredded')}
- }else{t.hp-=dmg;shake=out==='crit'?10:4;blip(out==='crit'?300:600,.2,.5,'square');
+ }else{t.hp-=dmg;t.anim={k:'hit_react',t0:performance.now()};shake=out==='crit'?10:4;blip(out==='crit'?300:600,.2,.5,'square');
   float(t.x,t.y-.3,out==='crit'?`CRIT ${dmg}`:out==='graze'?`GRAZE ${dmg}`:`${dmg}`,out==='crit'?'#e8c66a':out==='graze'?'#e8b089':'#fff',out==='crit'?24:19);
   log(`${who} ${out==='crit'?'crit':out==='graze'?'grazed':'hit'} ${tw} for ${dmg} at ${h.p}%.`)}
  if(s.side==='us'){const L=S.L;L.shots++;L.exp+=h.p/100;if(out==='hit'||out==='crit')L.hits++;if(out==='crit'){L.crits++;sat()}if(out==='graze')L.grazes++;if(out==='miss')L.misses++;

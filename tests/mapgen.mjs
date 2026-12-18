@@ -18,6 +18,6 @@ for(const[id,s]of Object.entries(r.stats)){
 }
 // a picture of a few random maps
 await page.click('#vRaid');
-for(const id of ['workshop','coastguard','motorpool','lockup','armoury']){await page.evaluate(id=>window.__hl.newGame({mission:id,seed:42}),id);await page.waitForTimeout(250);await page.locator('#wrap').screenshot({path:join(OUT,`gen-${id}.png`)})}
+for(const id of ['workshop','coastguard','motorpool','lockup','armoury','snipers','jaffaArms']){await page.evaluate(id=>window.__hl.newGame({mission:id,seed:42}),id);await page.waitForTimeout(250);await page.locator('#wrap').screenshot({path:join(OUT,`gen-${id}.png`)})}
 check(!errors.length,'no page errors'+(errors.length?'\n'+errors.slice(0,3).join('\n'):''));
 await close();
