@@ -33,7 +33,15 @@ const BODIES=[['Zionist Congress','The world movement’s parliament. Sends dias
 function hqNew(){const ro=[];for(const c of[...Object.keys(CLASSES),pick(Object.keys(CLASSES)),pick(Object.keys(CLASSES))])ro.push(newOp(c,ro.map(x=>x.name)));G={roster:ro,sel:ro.slice(0,4).map(x=>x.id),fallen:[],q:0,fac:Object.fromEntries(FAC.map(f=>[f.id,{st:f.st,str:f.str,pol:'coop'}])),r:{sup:40,opi:30,pre:20,fun:30,arm:40,fig:12},asg:{},op:'raid',hard:0,ships:0,gone:{},b:{},report:null,vote:null,done:0};hqDraw()}
 function add(o,why,out,mult=1){for(const k in o){const v=Math.round(o[k]*mult);if(!v)continue;G.r[k]=clamp(k,G.r[k]+v);out.push(`${why}: ${v>0?'+':''}${v} ${RES.find(r=>r[0]===k)[1].toLowerCase()}`)}}
 const avail=f=>!G.gone[f.id]&&(f.from||0)<=G.q;
-const opsNow=()=>OPS.filter(o=>(o.from||0)<=G.q&&(o.until==null||o.until>=G.q));
+const opsNow=()=>{const l=OPS.filter(o=>(o.from||0)<=G.q&&(o.until==null||o.until>=G.q));l.splice(l.length-1,0,randOp());return l};
+const opOf=id=>opsNow().find(o=>o.id===id)||OPS[0];
+const RWORD={arm:'arms',sup:'support',fig:'fighter',opi:'opinion'};
+// One generated operation each quarter: a random template, place and map.
+function randOp(){
+ if(!G.rnd||G.rnd.q!==G.q){const id=pick(RAND_IDS);G.rnd={q:G.q,id,seed:newSeed(),place:pick(PLACES[MISSIONS[id].setting])}}
+ const t=MISSIONS[G.rnd.id],k=KINDS[t.kind],fmt=o=>Object.entries(o).map(([a,v])=>`${v>0?'+':''}${v} ${RWORD[a]}`).join(', ');
+ return{id:'rand',name:`${t.name}, ${G.rnd.place}`,hard:k.hard,play:G.rnd.id,seed:G.rnd.seed,place:G.rnd.place,
+  txt:`Play it yourself. A new target turns up every quarter. Success: ${fmt(k.win)}. Always +${k.pre} pressure.`,win:{...k.win,pre:k.pre},lose:{...k.lose,pre:k.pre}}}
 function hqDraw(){
  const el=$('hq'),r=G.r;
  if(G.done){el.innerHTML=`<div><h2>${G.done.title}</h2><p style="max-width:65ch">${G.done.text}</p><div class="res">${RES.map(([k,l])=>`<div>${l}<b>${r[k]}</b></div>`).join('')}</div><h3>Legacy</h3>${G.done.epi}<button class="go" id="hqNew" style="max-width:300px">Start a new campaign</button></div><div class="card" id="disp"><h3>Final dispatch</h3>${rep()}</div>`;$('hqNew').onclick=hqNew;return}
@@ -49,7 +57,7 @@ function hqDraw(){
   <div style="font-size:13px">Standing with you: ${s.st}<div class="res" style="display:block"><div class="bar"><i style="width:${s.st}%;background:${s.st<25?'var(--red)':'var(--us)'}"></i></div></div></div>
   ${POL.map(([k,l,d])=>{const dis=k==='coop'&&G.b.jrmOver;return`<button class="opt ${s.pol===k?'on':''}" data-fac="${f.id}" data-p="${k}" ${dis?'disabled':''}><b>${l}</b><br>${dis?'The joint resistance has broken up.':d}</button>`}).join('')}</div>`}).join('')}</div>
  <h3>Operation</h3><div class="figs">${opsNow().map(o=>`<button class="opt ${G.op===o.id?'on':''}" data-op="${o.id}"><b>${o.name}</b>${o.id!=='low'?`<span class="tag ${o.hard?'':'soft'}">${o.hard?'hard':'soft'}</span>`:''}<br>${o.txt}${o.odds?`<br>Odds about ${Math.min(95,o.odds+(G.asg.ms==='intel'?10:0)+(G.asg.ys==='plan'?15:0))}%`:''}${o.play&&r.fig<4?'<br><b>Needs 4 fighters.</b>':''}</button>`).join('')}</div>
- <button class="go" id="hqGo">${G.op==='raid'?'Launch the raid':'End the quarter'}</button>
+ <button class="go" id="hqGo">${opOf(G.op).play?'Launch the operation':'End the quarter'}</button>
  </div><div><div class="card" id="disp"><h3>Dispatch</h3>${G.report?rep():'<p class="note">The war in Europe is over. Britain still holds the Mandate and keeps the gates to Palestine nearly shut. The Haganah, the Irgun and Lehi have agreed to fight together as the Jewish Resistance Movement.</p>'}</div>
  <div class="card"><h3>The movement</h3>${BODIES.map(([n,t])=>`<p style="margin:4px 0;font-size:14px"><b>${n}.</b> <span style="color:var(--mute)">${t}</span></p>`).join('')}<p class="note" style="margin:6px 0 0">These bodies back you whatever you do. They set the backdrop, not the choices.</p></div>
  <p class="note">Hard operations hit the British and win support at home, but raise pressure and cost you Weizmann’s diplomacy. Soft operations build sympathy abroad. The UN votes on partition in late 1947. When the British leave in May 1948, arms and fighters decide what comes next.</p></div>`;
@@ -63,13 +71,13 @@ const coopAny=()=>FAC.some(f=>G.fac[f.id].pol==='coop')&&!G.b.jrmOver;
 function rep(){const R=G.report;return R.map(([h,l])=>`${h?`<p class="news">${h}</p>`:''}${l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`).join('')}
 function squadPick(){const ok=o=>!o.wounded&&!o.dead;let sq=G.roster.filter(o=>G.sel.includes(o.id)&&ok(o));for(const o of G.roster.filter(ok).sort((a,b)=>b.xp-a.xp))if(sq.length<4&&!sq.includes(o))sq.push(o);return sq.slice(0,4)}
 function hqGo(){
- const op=OPS.find(o=>o.id===G.op);
- if(op.play){if(G.r.fig<4)return;const sq=squadPick();if(sq.length<4)return;const o={mission:op.play,squad:sq,campaign:1,aim:G.asg.ys==='train'?5:0,vis:G.asg.ms==='intel'?-1:0,extra:G.r.pre>=60,relief:G.r.pre>=60?2:3};view('raid');newGame(o);
-  $('raidIntro').textContent=`${QS[G.q]}. ${M.intro} ${o.extra?'British pressure is high: an extra sentry and a faster relief column. ':''}${o.aim?'Sadeh’s training: +5 aim. ':''}${o.vis?'Sneh’s intelligence: sentries see 1 tile less. ':''}`;return}
+ const op=opOf(G.op);
+ if(op.play){if(G.r.fig<4)return;const sq=squadPick();if(sq.length<4)return;const o={mission:op.play,seed:op.seed,place:op.place,squad:sq,campaign:1,aim:G.asg.ys==='train'?5:0,vis:G.asg.ms==='intel'?-1:0,extra:G.r.pre>=60,relief:G.r.pre>=60?2:3};view('raid');newGame(o);
+  $('raidIntro').textContent=`${QS[G.q]}. ${missionIntro()} ${o.extra?'British pressure is high: an extra sentry and a faster relief column. ':''}${o.aim?'Sadeh’s training: +5 aim. ':''}${o.vis?'Sneh’s intelligence: sentries see 1 tile less. ':''}`;return}
  resolve(null)}
 function back(res){resolve(res)}
 function resolve(res){
- const out=[],r=G.r,op=OPS.find(o=>o.id===G.op),R=[];let hard=op.hard;
+ const out=[],r=G.r,op=opOf(G.op),R=[];let hard=op.hard;
  // leaders
  for(const f of FIGS){const k=G.asg[f.id];if(!avail(f)||!k)continue;const a=f.acts.find(x=>x[0]===k);
   if(f.id==='sa'&&k==='ship'){add({fun:-10},'Refugee ship',out);G.ships++;if(Math.random()<.6)add({sup:5},'The ship lands its passengers',out);else{G.int=(G.int||0)+1;add({opi:6},'The ship is intercepted, its passengers sent to Cyprus camps',out)}continue}
@@ -78,7 +86,7 @@ function resolve(res){
  // operation
  if(op.play==='depot'){if(res.ok){add({arm:30,sup:4},'Depot raid succeeds',out);if(coopAny())add({sup:3},'Joint resistance credit',out)}else add({sup:-3},'Depot raid fails',out);
   add({pre:6},'British search the area',out)}
- if(op.play&&op.play!=='depot'){add(res.ok?op.win:op.lose,`${op.name}: ${res.ok?'success':'it goes wrong'}`,out);out.push(`${res.saved} of 6 ${MISSIONS[op.play].civWord}s brought out.`)}
+ if(op.play&&op.play!=='depot'){add(res.ok?op.win:op.lose,`${op.name}: ${res.ok?'success':'it goes wrong'}`,out);if(M.kind==='escort')out.push(`${res.saved} of 6 ${M.civWord}s brought out.`)}
  if(op.play){if(res.kia)add({fig:-res.kia},'Fighters lost in the raid',out);for(const p of res.promos)out.push('Promoted: '+p);for(const n of res.kiaN)out.push('Killed in action: '+n);if(res.kills)out.push(`${res.kills} British soldiers fell in the raid.`)}
  else if(op.auto)add(op.auto,op.name,out);
  else{const odds=op.odds+(G.asg.ms==='intel'?10:0)+(G.asg.ys==='plan'?15:0),ok=Math.random()*100<odds;add(ok?op.win:op.lose,`${op.name}: ${ok?'success':'it goes wrong'}`,out);if(ok&&hard&&coopAny())add({sup:3},'Joint resistance credit',out)}

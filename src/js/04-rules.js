@@ -1,11 +1,11 @@
 
 function los(a,b){const d=dist(a,b),n=Math.ceil(d*4);for(let i=1;i<n;i++){const x=Math.round(a.x+(b.x-a.x)*i/n),y=Math.round(a.y+(b.y-a.y)*i/n);if((x!==a.x||y!==a.y)&&(x!==b.x||y!==b.y)&&terr(x,y)==='#')return false}return true}
 function sees(e,p){const d=dist(e,p),lv=lightAt(p.x,p.y).lum,R=Math.max(2,T.vision+((S.opt&&S.opt.vis)||0)+(lv>.55?2:lv<.28?-2:0));if(d>R||!los(e,p))return false;if(d<=2.01)return true;const f=Math.hypot(...e.face)||1;return((p.x-e.x)*e.face[0]+(p.y-e.y)*e.face[1])/(d*f)>=.5}
-function cover(t,from){let best=0,tile=null,any=0;for(const[dx,dy]of D4){const c=terr(t.x+dx,t.y+dy),v=c==='#'?T.high:'csb'.includes(c)?T.low:0;if(!v)continue;any=1;const vx=from.x-t.x,vy=from.y-t.y,L=Math.hypot(vx,vy)||1;if((vx*dx+vy*dy)/L>.25&&v>best){best=v;tile=c==='#'?null:[t.x+dx,t.y+dy]}}return{val:best,tile,flanked:any&&!best,any}}
+function cover(t,from){let best=0,tile=null,any=0;for(const[dx,dy]of D4){const c=terr(t.x+dx,t.y+dy),v=c==='#'?T.high:'csbt'.includes(c)?T.low:0;if(!v)continue;any=1;const vx=from.x-t.x,vy=from.y-t.y,L=Math.hypot(vx,vy)||1;if((vx*dx+vy*dy)/L>.25&&v>best){best=v;tile=c==='#'?null:[t.x+dx,t.y+dy]}}return{val:best,tile,flanked:any&&!best,any}}
 
 function reach(u,maxc){const D=new Map(),P=new Map(),k=(x,y)=>x+','+y,q=[[0,u.x,u.y]];D.set(k(u.x,u.y),0);
  while(q.length){q.sort((a,b)=>a[0]-b[0]);const[c,x,y]=q.shift();if(c>D.get(k(x,y)))continue;
-  for(const[dx,dy]of D8){const nx=x+dx,ny=y+dy;if(!free(nx,ny))continue;if(dx&&dy&&('#cswfgb'.includes(terr(x+dx,y))||'#cswfgb'.includes(terr(x,y+dy))))continue;
+  for(const[dx,dy]of D8){const nx=x+dx,ny=y+dy;if(!free(nx,ny))continue;if(dx&&dy&&('#cswfgbt'.includes(terr(x+dx,y))||'#cswfgbt'.includes(terr(x,y+dy))))continue;
    const nc=c+(dx&&dy?1.5:1);if(nc>maxc)continue;const kk=k(nx,ny);if(!D.has(kk)||nc<D.get(kk)){D.set(kk,nc);P.set(kk,[x,y]);q.push([nc,nx,ny])}}}
  return{D,path(x,y){const out=[];let kk=k(x,y);if(!D.has(kk))return null;while(kk!==k(u.x,u.y)){const[a,b]=kk.split(',').map(Number);out.unshift([a,b]);kk=k(...P.get(kk))}return out}}}
 

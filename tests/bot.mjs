@@ -15,6 +15,7 @@ export async function playOne(page,{restart=false}={}){
       const ev={x:Math.round(H.M.lorry[0]),y:Math.min(12,Math.round(H.M.lorry[1]))};
       let goal;
       if(H.M.kind==='cache')goal=u.carry?ev:H.S.cache||ev;
+      else if(H.M.kind==='sabotage'){const t=H.S.targets.filter(t=>!t.done).sort((a,b)=>d(a,u)-d(b,u))[0];goal=t||ev}
       else{const lost=civs.filter(c=>!c.contact);
         if(lost.length)goal=lost.sort((a,b)=>d(a,u)-d(b,u))[0];
         else if(civs.length){const c=civs.sort((a,b)=>d(a,ev)-d(b,ev)).at(-1);goal={x:Math.round((c.x+ev.x*.6)/1.6),y:Math.round((c.y+ev.y*.6)/1.6)}}

@@ -61,7 +61,7 @@ function draw(now){
  if(S.mode==='nade'&&hover&&u){const ok=dist(u,hover)<=7&&los(u,hover);cx.fillStyle=ok?'#e8c66a40':'#e0502f40';for(let yy=hover.y-1;yy<=hover.y+1;yy++)for(let xx=hover.x-1;xx<=hover.x+1;xx++){dia(xx,yy);cx.fill()}}
  if(!S.alarm&&S.phase==='player'){const na=BEAM[(S.beamI+1)%BEAM.length],[tx,ty]=iso(TOWER.x,TOWER.y),[ex,ey]=iso(TOWER.x+Math.cos(na)*16,TOWER.y+Math.sin(na)*16);cx.strokeStyle='#dfe8ff55';cx.setLineDash([3,6]);cx.lineWidth=2;cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(ex,ey);cx.stroke();cx.setLineDash([])}
  // depth-sorted objects
- const items=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=terr(x,y);if('#csrfgb'.includes(t))items.push({d:dep(x,y),k:t,x,y})}
+ const items=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=terr(x,y);if('#csrfgbt'.includes(t))items.push({d:dep(x,y),k:t,x,y})}
  for(const l of LAMPS)items.push({d:dep(l.x,l.y)+.1,k:'lamp',x:l.x,y:l.y});
  if(S.cache)items.push({d:dep(S.cache.x,S.cache.y)+.05,k:'cache',x:S.cache.x,y:S.cache.y});
  for(const o of S.units)items.push({d:dep(o.rx,o.ry)+.2,k:'u',o});
@@ -71,6 +71,8 @@ function draw(now){
   if(it.k==='#'){const tw=it.x===TOWER.x&&it.y===TOWER.y,h=tw?TW*2:TW*.62;const[X,Y]=block(it.x,it.y,h,'#c9bb9c','#b0a284','#958869',c);
    cx.strokeStyle=lc('#6e6450',c,1,.6);cx.lineWidth=1;for(let i=1;i<(tw?6:3);i++){const yy=Y-h*i/(tw?6:3);cx.beginPath();cx.moveTo(X-TW/2,yy);cx.lineTo(X,yy+TW/4);cx.lineTo(X+TW/2,yy);cx.stroke()}
    if(tw){cx.fillStyle='#1c1d22';cx.fillRect(X-TW*.2,Y-h-TW*.35,TW*.4,TW*.25);cx.fillStyle='#f4f1e0';cx.beginPath();cx.arc(X-TW*.1,Y-h-TW*.22,TW*.08,0,7);cx.fill()}}
+  else if(it.k==='t'){const tg=S.targets.find(t=>t.x===it.x&&t.y===it.y),[X,Y]=block(it.x,it.y,TW*.5,'#4d5a3c','#3e4a30','#2f3925',c,.8);cx.fillStyle=lc('#1c1d22',c);cx.fillRect(X-TW*.12,Y-TW*.62,TW*.24,TW*.1);
+   cx.fillStyle=tg&&tg.done?'#7cc6b8':'#e0502f';cx.font=`700 ${TW*.17}px IBM Plex Sans`;cx.textAlign='center';cx.fillText(tg&&tg.done?'SET':'TARGET',X,Y-TW*.72)}
   else if(it.k==='c'&&M.skin==='beach'){const[X,Y]=block(it.x,it.y,TW*.3,'#6f6a62','#5c5850','#47443e',c,.7)}
   else if(it.k==='s'&&M.skin==='beach'){const[X,Y]=iso(it.x,it.y);cx.fillStyle=lc('#9a8a66',c);cx.beginPath();cx.ellipse(X,Y-TW*.06,TW*.42,TW*.2,0,Math.PI,0);cx.fill();cx.strokeStyle=lc('#6f7a46',c);cx.lineWidth=1.5;for(let i=-2;i<=2;i++){cx.beginPath();cx.moveTo(X+i*TW*.1,Y-TW*.12);cx.lineTo(X+i*TW*.13,Y-TW*.3);cx.stroke()}}
   else if(it.k==='f'||it.k==='g'){const[X,Y]=iso(it.x,it.y),h=TW*.75;cx.strokeStyle=lc(it.k==='g'?'#8a7a5a':'#6a655c',c);cx.lineWidth=2;cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X,Y-h);cx.stroke();cx.strokeStyle=lc('#a9a49a',c,1,.55);cx.lineWidth=1;for(let i=1;i<=4;i++){cx.beginPath();cx.moveTo(X-TW*.35,Y-h*i/4.5+TW*.05);cx.lineTo(X+TW*.35,Y-h*i/4.5-TW*.05);cx.stroke()}
@@ -90,7 +92,7 @@ function draw(now){
   g.addColorStop(0,'#dfe8ff40');g.addColorStop(1,'#dfe8ff00');cx.fillStyle=g;cx.beginPath();cx.moveTo(tx-TW*.1,sy);cx.lineTo(...p1);cx.lineTo(...p2);cx.closePath();cx.fill()}
  cx.globalCompositeOperation='source-over';
  // hover info
- if(pl&&S.mode==='move'&&hover&&R&&R.D.get(hover.x+','+hover.y)){for(const d of D4){const t=terr(hover.x+d[0],hover.y+d[1]);if(t==='#')shield(hover.x,hover.y,d,1);else if('csb'.includes(t))shield(hover.x,hover.y,d,0)}
+ if(pl&&S.mode==='move'&&hover&&R&&R.D.get(hover.x+','+hover.y)){for(const d of D4){const t=terr(hover.x+d[0],hover.y+d[1]);if(t==='#')shield(hover.x,hover.y,d,1);else if('csbt'.includes(t))shield(hover.x,hover.y,d,0)}
   const[X,Y]=iso(hover.x,hover.y);cx.textAlign='center';cx.font=`700 ${Math.max(11,TW*.2)}px IBM Plex Sans`;
   if(!S.alarm){const lv=lightAt(hover.x,hover.y);const seen=foes().some(e=>sees(e,hover))||inBeam(hover);cx.fillStyle=seen?'#ff6a4a':lv.lum<.28?'#9fb3d9':'#e8c66a';cx.fillText(seen?'SEEN':lv.lum<.28?'shadow':lv.lum>.55?'lit':'dim',X,Y+TW*.45)}
   else for(const e of foes()){if(!los(e,hover)||dist(e,hover)>14)continue;const cvr=cover(hover,e);if(cvr.flanked||!cvr.any){cx.strokeStyle='#e0502f99';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X,Y-TW*.4);cx.lineTo(...iso(e.x,e.y));cx.stroke()}}}

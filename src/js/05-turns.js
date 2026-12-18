@@ -8,6 +8,7 @@ async function stepMove(u,path){
  for(const[x,y]of path){u.face=[x-u.x,y-u.y];u.x=x;u.y=y;follow(u);await sleep(110);
   if(u.side!=='gb'){
    if(u.carry&&isEvac(x,y)){return win()}
+   if(u.side==='us'&&M.kind==='sabotage'&&S.targets.every(t=>t.done)&&isEvac(x,y)){return win()}
    if(u.side==='civ'&&isEvac(x,y)){rescue(u);return}
    if(S.alarm)for(const e of foes())if(!e.down&&e.ow&&e.ammo>0&&los(e,u)&&dist(e,u)<=14){e.ow=0;banner(`${e.name} on overwatch fires`,'#e0502f');await shoot(e,u,{react:1});if(!alive(u)||S.phase==='over')return}
    if(!S.alarm&&inBeam(u)){log(`The searchlight catches ${u.name}.`);await raise('');return}
@@ -22,7 +23,7 @@ function win(){end(true)}
 function rescue(c){S.units=S.units.filter(u=>u!==c);S.saved++;sat();float(c.x,c.y,'SAFE','#7cc6b8',16);log(`A ${M.civWord} reaches the lorries.`);checkCivs()}
 function checkCivs(){if(M.kind!=='escort'||S.phase==='over')return;const left=civs().length;if(S.saved+left<M.need)return end(false,`Too many ${M.civWord}s lost.`);if(!left)return end(true)}
 function evacD(){const D=new Array(W*H).fill(999),q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(M.evac(x,y)){D[y*W+x]=0;q.push([x,y])}
- while(q.length){const[x,y]=q.shift();for(const[dx,dy]of D8){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||'#cswfgb'.includes(terr(nx,ny)))continue;if(dx&&dy&&('#cswfgb'.includes(terr(x+dx,y))||'#cswfgb'.includes(terr(x,y+dy))))continue;const nd=D[y*W+x]+(dx&&dy?1.5:1);if(nd<D[ny*W+nx]){D[ny*W+nx]=nd;q.push([nx,ny])}}}return D}
+ while(q.length){const[x,y]=q.shift();for(const[dx,dy]of D8){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||'#cswfgbt'.includes(terr(nx,ny)))continue;if(dx&&dy&&('#cswfgbt'.includes(terr(x+dx,y))||'#cswfgbt'.includes(terr(x,y+dy))))continue;const nd=D[y*W+x]+(dx&&dy?1.5:1);if(nd<D[ny*W+nx]){D[ny*W+nx]=nd;q.push([nx,ny])}}}return D}
 async function civMove(){for(const c of civs()){if(S.phase==='over')return;const ops=us().filter(alive);
   if(!c.contact&&ops.some(o=>dist(o,c)<=2.5)){c.contact=1;float(c.x,c.y-.4,'with you','#d8cfbc',13);log(`A ${M.civWord} joins the squad.`)}
   if(!c.contact)continue;const esc=ops.some(o=>dist(o,c)<=3.6);c.hunk=esc?0:1;if(!esc){float(c.x,c.y-.4,'waiting','#d8cfbc',12);continue}
@@ -30,7 +31,7 @@ async function civMove(){for(const c of civs()){if(S.phase==='over')return;const
    const near=ops.some(o=>Math.hypot(o.x-x,o.y-y)<=4.5)?0:6;if(!best||d+near<best.d)best={x,y,d:d+near}}
   if(best&&(best.x!==c.x||best.y!==c.y)){await stepMove(c,R.path(best.x,best.y));await sleep(80)}}}
 function end(ok,why){S.phase='over';S.busy=0;const promos=[],kiaN=[];
- for(const u of us()){const op=u.op,gain=(u.mk||0)+(u.dead?0:1)+(ok&&!u.dead?1:0)+(ok&&u.carry?2:0)+(u.stabs||0),r0=rankOf(op.xp);op.missions++;op.kills+=u.mk||0;
+ for(const u of us()){const op=u.op,gain=(u.mk||0)+(u.dead?0:1)+(ok&&!u.dead?1:0)+(ok&&u.carry?2:0)+(u.stabs||0)+(u.plants||0),r0=rankOf(op.xp);op.missions++;op.kills+=u.mk||0;
   if(u.dead){op.dead=1;kiaN.push(u.full);continue}op.xp+=gain;if(u.down)op.wounded=2;const r1=rankOf(op.xp);if(r1>r0)promos.push(`${u.full} to ${RANKS[r1][0]} (+${4*(r1-r0)} aim${[2,4].some(k=>r0<k&&r1>=k)?', +1 health':''}${[1,3].some(k=>r0<k&&r1>=k)?', '+PERK[op.cls][0]:''})`)}
  S.result={saved:S.saved,ok,kia:us().filter(u=>u.dead).length,kills:S.L.kills,promos,kiaN};const L=S.L,lost=us().filter(u=>u.dead).length,saved=us().filter(u=>u.down&&u.stab).length;
  $('ovT').textContent=ok?M.winT:'Mission failed';

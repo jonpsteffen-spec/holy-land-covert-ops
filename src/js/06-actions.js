@@ -3,7 +3,7 @@ const canAct=()=>S.phase==='player'&&!S.busy&&S.sel&&alive(S.sel)&&S.sel.ap>0;
 const visibleFoes=u=>foes().filter(e=>los(u,e)&&dist(u,e)<=16);
 function adjacent(a,b){return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))<=1}
 function near(u,ch){for(const[dx,dy]of D8)if(terr(u.x+dx,u.y+dy)===ch&&u.x+dx>=0&&u.y+dy>=0&&u.x+dx<W&&u.y+dy<H)return[u.x+dx,u.y+dy];return null}
-function interact(u){if(S.cache&&adjacent(u,S.cache))return'grab';if(near(u,'g'))return'gate';if(near(u,'f'))return'wire';if(us().some(o=>o.down&&!o.dead&&!o.stab&&adjacent(u,o)))return'stab';return null}
+function interact(u){if(S.cache&&adjacent(u,S.cache))return'grab';if(S.targets.some(t=>!t.done&&adjacent(u,t)))return'plant';if(near(u,'g'))return'gate';if(near(u,'f'))return'wire';if(us().some(o=>o.down&&!o.dead&&!o.stab&&adjacent(u,o)))return'stab';return null}
 async function act(k){
  if(!canAct())return;const u=S.sel;
  if(k==='fire'){if(u.ammo<=0)return log('Out of ammo. Reload first.'),ui();S.mode=S.mode==='fire'?'move':'fire';S.target=S.mode==='fire'?visibleFoes(u).sort((a,b)=>chance(u,b).p-chance(u,a).p)[0]||null:null;if(S.mode==='fire'&&!S.target){S.mode='move';log('No British soldier in sight.')}}
@@ -14,6 +14,8 @@ async function act(k){
  else if(k==='hunker'){u.hunk=1;u.ap=0;log(`${u.name} hunkers down.`);await after()}
  else if(k==='use'){const i=interact(u);if(i==='grab'){u.carry=1;S.cache=null;u.ap--;sat();banner('Cache taken. Get it to the lorry.','#e8c66a');log(`${u.name} shoulders the arms cache.`)}
   else if(i==='gate'||i==='wire'){const[x,y]=near(u,i==='gate'?'g':'f');S.map[y][x]=i==='gate'?'.':'r';u.ap--;blip(i==='gate'?300:2500,.2,.3,'square');log(i==='gate'?`${u.name} forces the gate open.`:`${u.name} cuts through the wire.`);sat()}
+  else if(i==='plant'){const t=S.targets.find(t=>!t.done&&adjacent(u,t));t.done=1;u.plants=(u.plants||0)+1;u.ap--;sat();blip(900,.25,.25,'square');float(t.x,t.y,'CHARGE SET','#e8c66a',15);const left=S.targets.filter(t=>!t.done).length;
+   log(`${u.name} sets a charge.`);banner(left?`Charge set. ${left} to go.`:'All charges set. Get to the lorry.','#e8c66a')}
   else if(i==='stab'){const o=us().find(o=>o.down&&!o.dead&&!o.stab&&adjacent(u,o));o.stab=1;u.stabs=(u.stabs||0)+1;u.ap--;log(`${u.name} stabilizes ${o.name}.`)}else return;await after()}
  ui()}
 async function confirm(){const u=S.sel,t=S.target;if(!canAct()||!t)return;S.busy=1;const m=S.mode;S.mode='move';S.target=null;ui();

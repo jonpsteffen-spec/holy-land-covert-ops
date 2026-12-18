@@ -6,10 +6,10 @@ import {join} from 'node:path';
   const {page,errors,close}=await open();
   check(await page.locator('#hq').isVisible(),'command screen shows on load');
   await page.click('#vRaid');
-  for(const m of ['depot','landing','atlit']){
+  for(const m of ['depot','landing','atlit','rand']){
     await page.selectOption('#msel',m);await page.waitForTimeout(300);
-    const st=await page.evaluate(()=>{const H=window.__hl;return{id:H.M.id,us:H.S.units.filter(u=>u.side==='us').length,civ:H.S.units.filter(u=>u.side==='civ').length,inb:H.S.units.every(u=>u.x>=0&&u.y>=0&&u.x<20&&u.y<13)}});
-    check(st.id===m&&st.us===4&&st.inb,`${m}: starts with 4 operatives, all on the map${st.civ?`, ${st.civ} civilians`:''}`);
+    const st=await page.evaluate(()=>{const H=window.__hl;return{id:H.M.id,name:H.M.name,us:H.S.units.filter(u=>u.side==='us').length,civ:H.S.units.filter(u=>u.side==='civ').length,inb:H.S.units.every(u=>u.x>=0&&u.y>=0&&u.x<20&&u.y<13)}});
+    check((st.id===m||m==='rand')&&st.us===4&&st.inb,`${m==='rand'?'random ('+st.name+')':m}: starts with 4 operatives, all on the map${st.civ?`, ${st.civ} civilians`:''}`);
     await page.locator('#wrap').screenshot({path:join(OUT,`mission-${m}.png`)});
     const r=await playOne(page);check(!r.stuck,`${m}: a bot game ends (${r.won?'won':'lost'} on turn ${r.turn})`);
     await page.click('#again');
@@ -22,10 +22,10 @@ import {join} from 'node:path';
   }
   // campaign: each playable operation launches its mission and reports back
   await page.click('#vHq');
-  for(const [op,m] of [['raid','depot'],['atlit','atlit'],['land','landing']]){
+  for(const [op,m] of [['raid','depot'],['atlit','atlit'],['land','landing'],['rand',null]]){
     const r=await page.evaluate(async([op])=>{const H=window.__hl;H.G.op=op;H.G.r.fig=Math.max(H.G.r.fig,6);H.G.q=Math.min(H.G.q,1);for(const o of H.G.roster){o.wounded=0;o.dead=0}// keep the test independent of earlier results
     H.hqGo();await new Promise(r=>setTimeout(r,50));return{m:H.M.id,camp:!!H.S.opt.campaign,q:H.G.q}},[op]);
-    check(r.m===m&&r.camp,`campaign operation "${op}" opens the ${m} mission`);
+    check((r.m===m||m===null)&&r.camp,`campaign operation "${op}" opens the ${r.m} mission`);
     await playOne(page);await page.click('#again');await page.waitForTimeout(100);
     const q=await page.evaluate(()=>window.__hl.G.q);check(q===r.q+1||q>r.q,`campaign moves to the next quarter after "${op}"`);
   }

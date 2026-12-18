@@ -1,5 +1,5 @@
 /* drawing: isometric night scene */
-let LAMPS=MISSIONS.depot.lamps;
+let LAMPS=[];
 let TOWER=MISSIONS.depot.tower,BEAM=MISSIONS.depot.beam.map(a=>a*Math.PI/180);const BHALF=.2;
 const MOON=[.15,.19,.3];
 const lmMemo=new Map();
