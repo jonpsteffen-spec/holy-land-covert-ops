@@ -3,7 +3,8 @@
 // order and wrapped in a single block, so top-level names stay out of `window`.
 // assets/sprites/ (written by scripts/import-sprites.py) is inlined first as SPRITE_META
 // and SPRITE_SRC, data URLs keyed by sheet name, and assets/portraits/ (scripts/import-portraits.py)
-// as PORTRAITS, so the page needs no other files.
+// as PORTRAITS, and assets/terrain/ (scripts/import-terrain.py) as TERRAIN_META and TERRAIN_SRC,
+// so the page needs no other files.
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +16,9 @@ export function build(){
   const src64=hasSpr?Object.fromEntries(readdirSync(spr).filter(f=>f.endsWith('.webp')).sort().map(f=>[f.slice(0,-5),'data:image/webp;base64,'+readFileSync(join(spr,f)).toString('base64')])):{};
   const por=join(root,'assets','portraits'),hasPor=existsSync(join(por,'portraits.json'));
   const pors=hasPor?JSON.parse(readFileSync(join(por,'portraits.json'),'utf8')).map(p=>({...p,src:'data:image/webp;base64,'+readFileSync(join(por,p.id+'.webp')).toString('base64')})):[];
-  const assets=`const SPRITE_META=${hasSpr?readFileSync(join(spr,'sprites.json'),'utf8').trim():'null'};\nconst SPRITE_SRC=${JSON.stringify(src64)};\nconst PORTRAITS=${JSON.stringify(pors)};`;
+  const ter=join(root,'assets','terrain'),hasTer=existsSync(join(ter,'terrain.json'));
+  const ter64=hasTer?Object.fromEntries(readdirSync(ter).filter(f=>f.endsWith('.webp')).sort().map(f=>[f.slice(0,-5),'data:image/webp;base64,'+readFileSync(join(ter,f)).toString('base64')])):{};
+  const assets=`const TERRAIN_META=${hasTer?readFileSync(join(ter,'terrain.json'),'utf8').trim():'null'};\nconst TERRAIN_SRC=${JSON.stringify(ter64)};\nconst SPRITE_META=${hasSpr?readFileSync(join(spr,'sprites.json'),'utf8').trim():'null'};\nconst SPRITE_SRC=${JSON.stringify(src64)};\nconst PORTRAITS=${JSON.stringify(pors)};`;
   const script='{\n'+assets+'\n\n'+files.map(f=>readFileSync(join(js,f),'utf8').replace(/\n$/,'')).join('\n\n')+'\n}';
   const css=readFileSync(join(src,'style.css'),'utf8').replace(/\n$/,'');
   const html=readFileSync(join(src,'index.html'),'utf8').replace('/* @style */',()=>css).replace('/* @script */',()=>script);

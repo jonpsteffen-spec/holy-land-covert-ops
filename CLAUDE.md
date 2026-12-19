@@ -11,6 +11,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 - First time: `npm install`, then `npx playwright install chromium`. If a Chromium is already installed elsewhere, set `CHROMIUM_PATH` to it and the tests use that one.
 - `python3 scripts/import-sprites.py <pack folder>`: copies the character sprite sheets the game uses from an art pack into `assets/sprites/` (needs Pillow). Add a sheet to its `SHEETS` list when a new unit needs one. Packs can be imported one after another (the main pack, then the civilians pack): sheets a pack doesn't have are kept.
 - `python3 scripts/import-portraits.py <folder>`: copies the 36 painted operative portraits (`portraits/operative-NN.png`) into `assets/portraits/` at 128 px. Its `WOMEN` set says which faces are women's.
+- `python3 scripts/import-terrain.py <pack folder>`: copies a terrain pack (format in `docs/terrain-brief-astra.md`) into `assets/terrain/` as WebP plus `terrain.json`.
 
 ## How the code is laid out
 
@@ -19,6 +20,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 | File | What it holds |
 |---|---|
 | `assets/sprites/` | Character sprite sheets (WebP) and `sprites.json` (frame size, clips, fall offsets). The build inlines them as `SPRITE_META` and `SPRITE_SRC` ahead of the scripts |
+| `assets/terrain/` | Terrain pack: modular ground, wall and prop sheets (WebP) and `terrain.json`. The build inlines them as `TERRAIN_META` and `TERRAIN_SRC`. Empty until the pack arrives |
 | `assets/portraits/` | Painted operative portraits (WebP) and `portraits.json` (which are women's). The build inlines them as `PORTRAITS` |
 | `01-config.js` | Map size, tuning defaults (`DEF`, `TUNE`), weapons, classes (and the sprite each wears), perks, ranks, operative names |
 | `02-missions.js` | Enemy sides (`SIDES`: British, Jaffa Volunteers), mission templates (`MISSIONS`), map blocks (`POOLS`, `SETS`), places, rewards by mission kind |
@@ -28,6 +30,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 | `05-turns.js` | Alarm, movement, civilians, mission end, turn flow, British AI |
 | `06-actions.js` | Player actions: fire, overwatch, grenade, move, use |
 | `07-light.js` | Lamps, searchlight and the light map that drives sentry sight |
+| `07b-terrain.js` | Terrain art: picks the pack's piece for each map letter (by setting, variant, camera side and how fences join), and draws it lit by the light map. Letters with no piece fall back to the flat shapes in `08-render.js` |
 | `08-render.js` | Isometric canvas drawing, character sprites lit by the light map, and camera rotation |
 | `08a-portrait.js` | Operative portraits: each operative is given a painted face of their sex when recruited (`op.por`), unused in the roster if possible |
 | `09-ui.js` | Side panel, input and keyboard handling |

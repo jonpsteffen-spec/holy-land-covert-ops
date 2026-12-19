@@ -36,6 +36,21 @@ import {join} from 'node:path';
   const por=await page.evaluate(()=>{const H=window.__hl,ro=[];for(let i=0;i<12;i++)ro.push(H.newOp('Marksman',ro));const a=ro.map(o=>H.portrait(o,48)),b=ro.map(o=>H.portrait({...o},48));
    return{n:H.PORTRAITS.length,same:a.every((u,i)=>u&&u===b[i]),distinct:new Set(a).size,sex:ro.every(o=>!!H.PORTRAITS[o.por].f===!!o.f),old:!!H.portrait({id:'abc',f:true})}});
   check(por.n===36&&por.same&&por.distinct===12&&por.sex&&por.old,`portraits: ${por.n} painted, ${por.distinct} of 12 distinct in a roster, right sex ${por.sex}, stable ${por.same}`);
+  // terrain pack: a stand-in pack (drawn here) is used for ground, walls and fences, and fences join up
+  const ter=await page.evaluate(async()=>{const H=window.__hl,sheet=(w,h,cols,paint)=>{const c=document.createElement('canvas');c.width=w*cols;c.height=h*4;const g=c.getContext('2d');for(let r=0;r<4;r++)for(let k=0;k<cols;k++)paint(g,k*w,r*h,w,h,r,k);return c.toDataURL()};
+   const dia=(g,x,y,w,h,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w,y+h/2);g.lineTo(x+w/2,y+h);g.lineTo(x,y+h/2);g.fill()};
+   const src={g:sheet(128,64,3,(g,x,y,w,h,r,k)=>dia(g,x,y,w,h,['#7a6a50','#806f55','#75664c'][k])),w:sheet(128,192,2,(g,x,y,w,h)=>{g.fillStyle='#c9bb9c';g.fillRect(x,y+60,w,100)}),
+    fs:sheet(128,192,1,(g,x,y,w,h,r)=>{g.fillStyle='#555';g.fillRect(x+60,y+90,8,70)}),fc:sheet(128,192,1,(g,x,y,w,h)=>{g.fillStyle='#666';g.fillRect(x+40,y+90,8,70)})};
+   const P=(sheet,cell,pivot,variants,map,extra={})=>({sheet,cell,pivot,variants,footprint:[1,1],map,...extra});
+   H.setTerrain({tile:[128,64],pieces:{gr:P('g',[128,64],[64,32],3,'.'),fl:P('g',[128,64],[64,32],3,','),wa:P('w',[128,192],[64,160],2,'#'),fs:P('fs',[128,192],[64,160],1,'f',{joins:'straight'}),fc:P('fc',[128,192],[64,160],1,'f',{joins:'corner'})}},src);
+   H.newGame({mission:'atlit',seed:4});await new Promise(r=>setTimeout(r,700));const drawn=H.TER_STATS.drawn;
+   // fence joins on a hand-made patch of map
+   const m=H.S.map;for(let y=0;y<5;y++)for(let x=0;x<5;x++)m[y][x]='.';m[1][1]=m[1][2]=m[1][3]='f';m[2][3]=m[3][3]='f';
+   const j=[H.joinAt(2,1,'fgr#'),H.joinAt(3,1,'fgr#'),H.joinAt(3,2,'fgr#'),H.joinAt(1,1,'fgr#')];
+   const corner=H.pieceAt('f',3,1),endp=H.pieceAt('f',1,1);
+   H.setTerrain(null,{});H.newGame({mission:'depot',seed:5});
+   return{drawn,j:j.map(o=>o.join+o.rot).join(' '),corner:corner&&corner.p.joins,endp:endp&&endp.p.joins+(endp.row-H.cam+4)%4}});
+  check(ter.drawn>200&&ter.j==='straight0 corner1 straight1 end0'&&ter.corner==='corner'&&ter.endp==='straight0',`terrain pack: ${ter.drawn} pieces drawn; fence joins ${ter.j}; corner piece ${ter.corner}; open end falls back to ${ter.endp}`);
   // civilians wear the civilian sheets of their mission, and women wear women's
   for(const m of['landing','atlit','lockup']){
     const c=await page.evaluate(m=>{const H=window.__hl;H.newGame({mission:m,seed:3});const cs=H.S.units.filter(u=>u.side==='civ');return{n:cs.length,ok:cs.every(u=>u.sprite&&H.SPRITE_META.sheets[u.sprite]&&u.sprite.includes('woman')===!!u.f)}},m);

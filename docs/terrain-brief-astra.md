@@ -100,6 +100,7 @@ These join to their neighbours, so give every connection:
   - a straight run along each tile axis;
   - a corner;
   - a post alone.
+- **`r`, a cut fence:** the same wire after the squad has cut through it: posts leaning, wire slack on the ground. Straight pieces in both directions.
 - **`g`, gate or locked door:** a wire gate (camp) and a wooden double door (town). Each in both axis directions, **closed and open.**
 
 ### 3.5 Lamps, targets and objectives
@@ -164,8 +165,28 @@ Include `manifest-terrain.json`, in the spirit of the character manifest:
 }
 ```
 
-- `map` is the map letter the piece draws.
-- `joins` says which connection a fence, sandbag or edge piece is: `straight`, `corner`, `post`, `end` or `t`.
+- `map` is the map letter the piece draws. Use exactly these values:
+
+  | `map` | Piece |
+  |---|---|
+  | `.` | Outdoor ground |
+  | `,` | Indoor floor |
+  | `road` | The road along the bottom of the map |
+  | `w` | Water |
+  | `#` | Wall block |
+  | `tower` | The searchlight tower |
+  | `c` | Crate, drum or rock |
+  | `s` | Sandbags or dune |
+  | `f` | Wire fence |
+  | `r` | A cut wire fence: posts and wire lying on the ground |
+  | `g` | Gate or locked door |
+  | `L` | Lamp |
+  | `A` | The arms cache |
+  | `t` | Sabotage target |
+  | `t!` | The same target after the charge is set |
+
+- `setting` (`town`, `coast`, `camp` or `rural`) limits a piece to one setting. Leave it out for a piece that fits all.
+- `joins` says which connection a fence, sandbag or gate piece is: `straight`, `corner`, `t`, `end` or `post`. Draw each turned this way in its first row (side 0): a straight piece runs along the grid's x axis, a corner joins +x and +y, a t joins +x, +y and −x, and an end piece joins +x only. The game turns them to fit their neighbours.
 - `bulb` is per camera side.
 - Pixel positions are in cell coordinates, top-left origin.
 
