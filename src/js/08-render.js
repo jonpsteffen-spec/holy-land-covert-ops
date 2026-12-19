@@ -90,16 +90,18 @@ function drawUnitVec(u,c,ghost){const[X,Y]=iso(u.rx,u.ry),k=TW/46,us_=u.side!=='
  if(!u.dead){cx.globalAlpha=1;if(us_&&u.rank){cx.strokeStyle='#e8c66a';cx.lineWidth=1.5;for(let i=0;i<u.rank;i++){const cy=Y-58*k-i*4*k;cx.beginPath();cx.moveTo(X-5*k,cy+3*k);cx.lineTo(X,cy);cx.lineTo(X+5*k,cy+3*k);cx.stroke()}}const hw=26*k,pw=hw/u.max;for(let i=0;i<u.max;i++){cx.fillStyle=i<u.hp?(cv_?'#d8cfbc':us_?'#7cc6b8':'#e0502f'):'#3a332a';cx.fillRect(X-hw/2+i*pw+.5,Y-52*k,pw-1,4*k)}
   const tags=[u.ow&&'OW',u.hunk&&'HK',u.supBy&&'SUP',u.carry&&'CACHE'].filter(Boolean).join(' ');if(tags){cx.fillStyle='#e8c66a';cx.font=`700 ${Math.max(10,11*k)}px IBM Plex Sans`;cx.textAlign='center';cx.fillText(tags,X,Y-(u.rank?62+u.rank*4:57)*k)}}
  cx.restore()}
+let terLens=null;
 function draw(now){
+ terLens=null;
  const dt=Math.min(100,now-(draw.l||now));draw.l=now;
  const tgtA=BEAM[S.beamI%BEAM.length]||0;S.beamR=S.beamR==null?tgtA:S.beamR+(tgtA-S.beamR)*Math.min(1,dt/500);const LM=lightMap(+S.beamR.toFixed(2),S.alarm);
  for(const u of S.units){if(u.rx==null){u.rx=u.x;u.ry=u.y}u.rx+=(u.x-u.rx)*Math.min(1,dt/70);u.ry+=(u.y-u.ry)*Math.min(1,dt/70)}
  cx.save();cx.fillStyle='#07080b';cx.fillRect(0,0,CWd,CHt);if(shake){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0}
  const u=S.sel,pl=S.phase==='player'&&!S.busy&&u&&alive(u);
- // floors
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=LM[y*W+x].c,tt=terr(x,y);
-  const gk=tt==='w'||tt==='b'?'w':M.inside[y][x]?',':y===H-1?'road':'.';
-  if(drawGround(gk,x,y,c,now)||(gk==='road'&&drawGround('.',x,y,c,now))){dia(x,y);cx.strokeStyle='#0000001c';cx.lineWidth=1;cx.stroke()}
+ // floors: the terrain pack's ground layer, lit tile by tile, or flat shapes without it
+ const GL=litGround(LM);if(GL)cx.drawImage(GL,0,0,CWd,CHt);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=LM[y*W+x].c,tt=terr(x,y),gk=groundKey(x,y);
+  if(gk==='w'?drawGround('w',x,y,c,now):GL){dia(x,y);cx.strokeStyle='#0000001a';cx.lineWidth=1;cx.stroke()}
   else{dia(x,y);if(tt==='w'||tt==='b'){const sh=Math.sin(now/700+x*1.3+y*.7)*.5+.5;cx.fillStyle=lc(sh>.8?'#2d4658':'#223848',c);cx.fill();cx.strokeStyle='#ffffff10';cx.stroke()}
   else{cx.fillStyle=lc(M.floor(x,y),c);cx.fill();cx.strokeStyle=lc('#3e382f',c,1,.5);cx.lineWidth=1;cx.stroke()}}
   if(isEvac(x,y)){dia(x,y);cx.fillStyle='#7cc6b830';cx.fill()}}
@@ -120,7 +122,7 @@ function draw(now){
   // terrain pack first; labels that carry game information stay on top of the art
   if(it.k!=='b'){const tw=it.k==='#'&&!!TOWER&&it.x===TOWER.x&&it.y===TOWER.y,tg=it.k==='t'&&S.targets.find(t=>t.x===it.x&&t.y===it.y),
     pk=tw?'tower':tg&&tg.done&&piecesFor('t!').length?'t!':it.k;
-   if(drawPiece(pk,it.x,it.y,c,now)){const lab=it.k==='t'?[tg&&tg.done?'SET':'TARGET',tg&&tg.done?'#7cc6b8':'#e0502f',.9]:it.k==='g'?['GATE','#e8c66a',1]:it.k==='cache'?['ARMS','#e8c66a',.55]:null;
+   if(drawPiece(pk,it.x,it.y,c,now)){if(tw)terLens=drawSearchlight(c,S.beamR||0);const lab=it.k==='t'?[tg&&tg.done?'SET':'TARGET',tg&&tg.done?'#7cc6b8':'#e0502f',.9]:it.k==='g'?['GATE','#e8c66a',1]:it.k==='cache'?['ARMS','#e8c66a',.55]:null;
     if(lab){const[X,Y]=iso(it.x,it.y);cx.fillStyle=lab[1];cx.font=`700 ${TW*.17}px IBM Plex Sans`;cx.textAlign='center';cx.fillText(lab[0],X,Y-TW*lab[2])}continue}}
   if(it.k==='#'){const tw=!!TOWER&&it.x===TOWER.x&&it.y===TOWER.y,h=tw?TW*2:TW*.62;const[X,Y]=block(it.x,it.y,h,'#c9bb9c','#b0a284','#958869',c);
    cx.strokeStyle=lc('#6e6450',c,1,.6);cx.lineWidth=1;for(let i=1;i<(tw?6:3);i++){const yy=Y-h*i/(tw?6:3);cx.beginPath();cx.moveTo(X-TW/2,yy);cx.lineTo(X,yy+TW/4);cx.lineTo(X+TW/2,yy);cx.stroke()}
@@ -142,7 +144,7 @@ function draw(now){
  // light bloom and searchlight haze
  cx.globalCompositeOperation='lighter';
  for(const l of LAMPS){const[X,Y]=iso(l.x,l.y),[bx,by]=lampBulb(l),g=cx.createRadialGradient(bx,by,0,bx,by,TW*(S.alarm?1.6:1.1));g.addColorStop(0,'#ffcf8055');g.addColorStop(1,'#ffcf8000');cx.fillStyle=g;cx.fillRect(X-TW*2,Y-TW*2.5,TW*4,TW*4)}
- if(TOWER){const a=S.beamR,[tx,ty]=iso(TOWER.x,TOWER.y),sy=ty-TW*2.2,p1=iso(TOWER.x+Math.cos(a-BHALF)*17,TOWER.y+Math.sin(a-BHALF)*17),p2=iso(TOWER.x+Math.cos(a+BHALF)*17,TOWER.y+Math.sin(a+BHALF)*17),g=cx.createLinearGradient(tx,sy,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2);
+ if(TOWER){const a=S.beamR,[tx0,ty]=iso(TOWER.x,TOWER.y),tx=terLens?terLens[0]+TW*.1:tx0,sy=terLens?terLens[1]:ty-TW*2.2,p1=iso(TOWER.x+Math.cos(a-BHALF)*17,TOWER.y+Math.sin(a-BHALF)*17),p2=iso(TOWER.x+Math.cos(a+BHALF)*17,TOWER.y+Math.sin(a+BHALF)*17),g=cx.createLinearGradient(tx,sy,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2);
   g.addColorStop(0,'#dfe8ff40');g.addColorStop(1,'#dfe8ff00');cx.fillStyle=g;cx.beginPath();cx.moveTo(tx-TW*.1,sy);cx.lineTo(...p1);cx.lineTo(...p2);cx.closePath();cx.fill()}
  cx.globalCompositeOperation='source-over';
  // hover info

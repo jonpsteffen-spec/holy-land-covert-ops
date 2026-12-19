@@ -4,12 +4,16 @@ Usage: python3 scripts/import-terrain.py <pack folder that holds manifest-terrai
 
 Every sheet the manifest names is saved as WebP (lossy, quality 86: the pieces are painted, so this
 keeps them sharp at a fraction of the size). terrain.json is the manifest with each piece's sheet
-renamed to its WebP's key. The build inlines all of it into dist/index.html. Pieces whose sheet is
+renamed to its WebP's key. Pieces the game doesn't draw yet (SKIP) are left out, because the build
+inlines everything here into the page, which has to load on phones. The build inlines all of it into dist/index.html. Pieces whose sheet is
 missing are skipped with a warning, so a partial pack imports cleanly. Rerunning replaces the folder.
 """
 import json, shutil, sys
 from pathlib import Path
 from PIL import Image
+
+# not drawn yet: rural setting, ground blends, roofs, edge scenery. Remove a prefix when the game uses it.
+SKIP = ('ground_rural_', 'cover_rural', 'wall_dry_stone', 'transition_', 'roof_', 'edge_')
 
 def main(pack):
     pack = Path(pack); found = sorted(pack.rglob('manifest-terrain.json'))
@@ -20,6 +24,7 @@ def main(pack):
     out.mkdir(parents=True)
     pieces, done = {}, {}
     for pid, p in man['pieces'].items():
+        if pid.startswith(SKIP): continue
         src = base / p['sheet']
         if not src.exists(): print('missing sheet, skipped:', pid, p['sheet']); continue
         key = src.stem
