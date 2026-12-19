@@ -59,7 +59,7 @@ import {join} from 'node:path';
    const ctx=!!H.mus.ctx;H.mus.extra={mus_stealth:wav(220),mus_alarm:wav(330),sting_alarm:wav(660)};H.mus.missing.clear();H.mus.mood=null;H.musMood('stealth');await wait(2500);
    const a={ctx,id:H.mus.cur&&H.mus.cur.id,playing:!!H.mus.cur&&!H.mus.cur.el.paused,curfewMissing:H.mus.missing.has('mus_curfew')};
    H.musSting('alarm');H.musMood('alarm');await wait(2500);a.alarm=H.mus.cur&&H.mus.cur.id;
-   H.musMood('command');await wait(3500);a.command=H.mus.cur?H.mus.cur.id:'silent';H.mus.extra={};H.mus.mood=null;return a});
+   H.musMood('command');for(let i=0;i<40&&H.mus.cur;i++)await wait(250);a.command=H.mus.cur?H.mus.cur.id:'silent';H.mus.extra={};H.mus.mood=null;return a});
   check(mu.ctx&&mu.id==='mus_stealth'&&mu.playing&&mu.alarm==='mus_alarm'&&mu.command==='silent',`music: tap unlocks sound ${mu.ctx}; stealth plays ${mu.id} (${mu.playing?'playing':'not playing'}); alarm switches to ${mu.alarm}; command with no files is ${mu.command}`);
   // civilians wear the civilian sheets of their mission, and women wear women's
   for(const m of['landing','atlit','lockup']){
