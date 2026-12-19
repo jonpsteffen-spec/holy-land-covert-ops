@@ -40,6 +40,6 @@ export async function playOne(page,{restart=false}={}){
       await sl(2);
     }
     const S=H.S;
-    return{mission:H.M.id,won:!!S.result?.ok,stuck:S.phase!=='over',turn:S.turn,saved:S.saved,lost:S.units.filter(u=>u.side==='us'&&u.dead).length,L:{...S.L}};
+    return{mission:H.M.id,won:!!S.result?.ok,stuck:S.phase!=='over',turn:S.turn,saved:S.saved,why:S.result?.why||'',lost:S.units.filter(u=>u.side==='us'&&u.dead).length,L:{...S.L}};
   },restart);
 }

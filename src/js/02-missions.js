@@ -119,7 +119,9 @@ const MISSIONS={
   intro:'Cut the wire or open the gate, reach the detainees in the yard, and walk them out to the lorries, bottom left.',
   sets:[{set:'camp',at:[[10,0]]}],beam:[100,115,130,145,160,145,130,115],reliefTxt:'Two more guards run in from the barracks road.',winT:'Detainees free'},
  // Generic templates: random missions pick one of these, a place and a seed.
- lockup:{...BASE,id:'lockup',name:'Break out the prisoners',setting:'town',kind:'escort',need:4,civWord:'prisoner',civLook:{m:['char_civ_detainee_man','char_civ_villager'],f:['char_civ_detainee_woman']},contact:0,rand:1,
+ lockup:{...BASE,id:'lockup',name:'Break out the prisoners',setting:'town',kind:'escort',need:3,civWord:'prisoner',civLook:{m:['char_civ_detainee_man','char_civ_villager'],f:['char_civ_detainee_woman']},contact:0,rand:1,
+  // a police lock-up: lighter guard than a barracks; the prisoners file out of one door, so a longer night and 3 of 6 to win
+  dawn:17,foes:['Private','Private','Sergeant'],
   intro:'Six of ours are held in a police lock-up. Force the door, reach them, and walk them to the lorries, bottom left.',
   sets:[{set:'lockup',at:[[10,0],[10,4],[5,0]],flip:1}],reliefTxt:'A police tender arrives from the east.',winT:'Prisoners free'},
  workshop:{...BASE,id:'workshop',name:'Wreck the railway workshop',setting:'town',kind:'sabotage',rand:1,
