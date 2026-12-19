@@ -32,8 +32,14 @@ import {join} from 'node:path';
   check(med.healed===3&&med.used===1,`medic: first aid heals ${med.healed} and uses a field dressing`);
   check(med.up,'medic: first aid gets a downed fighter back up');
   // portraits: the same operative always gets the same face, and faces differ
-  const por=await page.evaluate(()=>{const H=window.__hl,ops=Array.from({length:30},(_,i)=>({...H.newOp('Marksman'),id:'t'+i}));const a=ops.map(o=>H.portrait(o,48)),b=ops.map(o=>H.portrait({...o},48));return{same:a.every((u,i)=>u===b[i]),distinct:new Set(a).size}});
-  check(por.same&&por.distinct===30,`portraits: stable per operative, ${por.distinct} of 30 distinct`);
+  // painted portraits: a roster of 12 gets 12 different faces, each of the operative's sex, kept for good
+  const por=await page.evaluate(()=>{const H=window.__hl,ro=[];for(let i=0;i<12;i++)ro.push(H.newOp('Marksman',ro));const a=ro.map(o=>H.portrait(o,48)),b=ro.map(o=>H.portrait({...o},48));
+   return{n:H.PORTRAITS.length,same:a.every((u,i)=>u&&u===b[i]),distinct:new Set(a).size,sex:ro.every(o=>!!H.PORTRAITS[o.por].f===!!o.f),old:!!H.portrait({id:'abc',f:true})}});
+  check(por.n===36&&por.same&&por.distinct===12&&por.sex&&por.old,`portraits: ${por.n} painted, ${por.distinct} of 12 distinct in a roster, right sex ${por.sex}, stable ${por.same}`);
+  // civilians wear the civilian sheets of their mission, and women wear women's
+  for(const m of['landing','atlit','lockup']){
+    const c=await page.evaluate(m=>{const H=window.__hl;H.newGame({mission:m,seed:3});const cs=H.S.units.filter(u=>u.side==='civ');return{n:cs.length,ok:cs.every(u=>u.sprite&&H.SPRITE_META.sheets[u.sprite]&&u.sprite.includes('woman')===!!u.f)}},m);
+    check(c.n>0&&c.ok,`${m}: ${c.n} civilians, all with a sprite sheet that fits`)}
   // picking: every tile maps back to itself at all four camera angles
   for(let c=0;c<4;c++){
     const bad=await page.evaluate(()=>{const X=window.__hl,cv=document.getElementById('cv'),r=cv.getBoundingClientRect(),CW=cv.width/devicePixelRatio,CH=cv.height/devicePixelRatio;let bad=0;

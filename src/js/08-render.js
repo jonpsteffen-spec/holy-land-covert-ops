@@ -26,7 +26,7 @@ function sprite(id){if(!SPRITE_META||!SPRITE_SRC[id])return null;let s=SPR[id];
  return s.img.complete&&s.img.naturalWidth?s:null}
 // facing on the grid, turned with the camera, to a sheet row: grid +x is screen SE, +x+y is S
 function spriteRow(face){const[fx,fy]=rd(...face);if(!fx&&!fy)return 4;return(3+Math.round(Math.atan2(fy,fx)/(Math.PI/4))+16)%8}
-function spriteFrame(u,s,now){const A=s.meta.anims,at=(k,t,loop)=>{const[f,n,sec]=A[k],i=Math.floor(t/1000/sec*n);return[k,f+(loop?((i%n)+n)%n:Math.min(n-1,i))]};
+function spriteFrame(u,s,now){const A=s.meta.anims,at=(k,t,loop)=>{if(!A[k])k='idle';const[f,n,sec]=A[k],i=Math.floor(t/1000/sec*n);return[k,f+(loop?((i%n)+n)%n:Math.min(n-1,i))]};
  const ph=(u.id.charCodeAt(u.id.length-1)%7)*230;
  if(u.dead)return at('death',now-(u.deadT||0),0);
  if(u.down)return at('death',1e9,0);
@@ -34,6 +34,8 @@ function spriteFrame(u,s,now){const A=s.meta.anims,at=(k,t,loop)=>{const[f,n,sec
  if(Math.abs(u.rx-u.x)+Math.abs(u.ry-u.y)>.03)return at(u.carry&&A.carry_box?'carry_box':'walk',now+ph,1);
  if(u.carry&&A.carry_box)return[0,A.carry_box[0]];
  if(u.hunk)return at('crouch',1e9,0);
+ // civilians not yet reached by the squad cower once the alarm is up
+ if(u.side==='civ'&&A.cower&&!u.contact&&S.alarm)return at('cower',now+ph,1);
  if(u.ow)return at('aim_rifle',now+ph,1);
  return at('idle',now+ph,1)}
 function drawSprite(u,s,X,Y,L,ghost,now){const[FW,FH]=SPRITE_META.frame,[PX,PY]=SPRITE_META.pivot,row=spriteRow(u.face),[k,col]=spriteFrame(u,s,now);

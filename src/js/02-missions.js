@@ -103,7 +103,9 @@ const PLACES={
 const KINDS={cache:{word:'Raid',win:{arm:20,sup:2},lose:{sup:-3},pre:6,hard:1},escort:{word:'Rescue',win:{sup:6,fig:1},lose:{sup:-3},pre:4,hard:0},sabotage:{word:'Sabotage',win:{sup:5,opi:-2},lose:{sup:-2},pre:10,hard:1}};
 
 const BL=(x,y)=>x<=1&&y>=11,BL10=(x,y)=>x<=1&&y>=10;
-const BASE={dawn:15,evac:BL,lorry:[0,11.5],start:[[2,11],[3,11],[2,12],[3,12]],foes:['Private','Private','Private','Sergeant'],
+// civLook: the sprite sheets civilians wear, men (m) and women (f)
+const CIV_REFUGEES={m:['char_civ_refugee_man','char_civ_refugee_elder','char_civ_villager'],f:['char_civ_refugee_woman']},CIV_DETAINEES={m:['char_civ_detainee_man'],f:['char_civ_detainee_woman']};
+const BASE={civLook:CIV_REFUGEES,dawn:15,evac:BL,lorry:[0,11.5],start:[[2,11],[3,11],[2,12],[3,12]],foes:['Private','Private','Private','Sergeant'],
  relief:[[19,12],[18,12]],reliefFace:[-1,0],tower:{x:19,y:0},beam:[100,116,132,148,164,148,132,116],road:()=>'.',contact:1};
 const MISSIONS={
  depot:{...BASE,id:'depot',name:'The depot raid',setting:'town',kind:'cache',place:'Haifa outskirts',
@@ -113,11 +115,11 @@ const MISSIONS={
   intro:'An immigrant ship has run the blockade. Get its passengers off the sand and onto the lorries, bottom left, before the coast patrol finds them.',
   sets:[{set:'shore',at:[[15,0]]}],postGap:7,evac:BL10,lorry:[0,10.5],start:[[14,5],[14,6],[14,7],[13,6]],relief:[[0,1],[0,2]],reliefFace:[1,0],
   tower:{x:5,y:0},beam:[25,40,55,70,85,70,55,40],road:x=>x>=17?'w':'.',skin:'beach',reliefTxt:'A police lorry brings two more men down the coast road.',winT:'Passengers ashore'},
- atlit:{...BASE,id:'atlit',name:'The Atlit breakout',setting:'camp',kind:'escort',need:4,civWord:'detainee',contact:0,place:'the Atlit detention camp, south of Haifa',
+ atlit:{...BASE,id:'atlit',name:'The Atlit breakout',setting:'camp',kind:'escort',need:4,civWord:'detainee',civLook:CIV_DETAINEES,contact:0,place:'the Atlit detention camp, south of Haifa',
   intro:'Cut the wire or open the gate, reach the detainees in the yard, and walk them out to the lorries, bottom left.',
   sets:[{set:'camp',at:[[10,0]]}],beam:[100,115,130,145,160,145,130,115],reliefTxt:'Two more guards run in from the barracks road.',winT:'Detainees free'},
  // Generic templates: random missions pick one of these, a place and a seed.
- lockup:{...BASE,id:'lockup',name:'Break out the prisoners',setting:'town',kind:'escort',need:4,civWord:'prisoner',contact:0,rand:1,
+ lockup:{...BASE,id:'lockup',name:'Break out the prisoners',setting:'town',kind:'escort',need:4,civWord:'prisoner',civLook:{m:['char_civ_detainee_man','char_civ_villager'],f:['char_civ_detainee_woman']},contact:0,rand:1,
   intro:'Six of ours are held in a police lock-up. Force the door, reach them, and walk them to the lorries, bottom left.',
   sets:[{set:'lockup',at:[[10,0],[10,4],[5,0]],flip:1}],reliefTxt:'A police tender arrives from the east.',winT:'Prisoners free'},
  workshop:{...BASE,id:'workshop',name:'Wreck the railway workshop',setting:'town',kind:'sabotage',rand:1,

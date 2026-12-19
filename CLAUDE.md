@@ -9,7 +9,8 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 - `npm test`: generator and smoke tests. They check that every template makes playable maps across 150 seeds, that every mission starts and ends, that tile picking is exact at all four camera angles, that the campaign launches each playable operation and moves on, and that phone taps work. Run it after every change.
 - `npm run bots -- [mission,mission|all] [N]`: balance check. A naive bot plays N games of each mission and reports its win rate and the feel ledger. Run it after any change to combat numbers, AI, maps or missions.
 - First time: `npm install`, then `npx playwright install chromium`. If a Chromium is already installed elsewhere, set `CHROMIUM_PATH` to it and the tests use that one.
-- `python3 scripts/import-sprites.py <pack folder>`: copies the character sprite sheets the game uses from an art pack into `assets/sprites/` (needs Pillow). Add a sheet to its `SHEETS` list when a new unit needs one.
+- `python3 scripts/import-sprites.py <pack folder>`: copies the character sprite sheets the game uses from an art pack into `assets/sprites/` (needs Pillow). Add a sheet to its `SHEETS` list when a new unit needs one. Packs can be imported one after another (the main pack, then the civilians pack): sheets a pack doesn't have are kept.
+- `python3 scripts/import-portraits.py <folder>`: copies the 36 painted operative portraits (`portraits/operative-NN.png`) into `assets/portraits/` at 128 px. Its `WOMEN` set says which faces are women's.
 
 ## How the code is laid out
 
@@ -18,6 +19,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 | File | What it holds |
 |---|---|
 | `assets/sprites/` | Character sprite sheets (WebP) and `sprites.json` (frame size, clips, fall offsets). The build inlines them as `SPRITE_META` and `SPRITE_SRC` ahead of the scripts |
+| `assets/portraits/` | Painted operative portraits (WebP) and `portraits.json` (which are women's). The build inlines them as `PORTRAITS` |
 | `01-config.js` | Map size, tuning defaults (`DEF`, `TUNE`), weapons, classes (and the sprite each wears), perks, ranks, operative names |
 | `02-missions.js` | Enemy sides (`SIDES`: British, Jaffa Volunteers), mission templates (`MISSIONS`), map blocks (`POOLS`, `SETS`), places, rewards by mission kind |
 | `02a-mapgen.js` | Map generator: template + seed gives a map, sentries, patrols, lamps and objectives; rejects unplayable maps |
@@ -27,7 +29,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 | `06-actions.js` | Player actions: fire, overwatch, grenade, move, use |
 | `07-light.js` | Lamps, searchlight and the light map that drives sentry sight |
 | `08-render.js` | Isometric canvas drawing, character sprites lit by the light map, and camera rotation |
-| `08a-portrait.js` | Operative portraits drawn from a seed (the operative's id), dressed by class and rank |
+| `08a-portrait.js` | Operative portraits: each operative is given a painted face of their sex when recruited (`op.por`), unused in the roster if possible |
 | `09-ui.js` | Side panel, input and keyboard handling |
 | `10-campaign.js` | Command layer: quarters, leaders, operations, factions, events, ending |
 | `11-feedback.js` | Playtest form, saved through the claude.ai artifact database when available |
@@ -37,7 +39,7 @@ Names to know: `S` is the mission state, `G` is the campaign state (`H` is the m
 
 **Missions and sides.** A template may set `side` (default `british`), `foes` (unit kinds from that side), `places` (a key of `PLACES`), `from` (the first campaign quarter it can be offered in) and `tower:null, beam:null` for no searchlight.
 
-**Sprites.** Sheets are 64×96 frames, one row per facing (N, NE, E, SE, S, SW, W, NW as the camera sees it), one column per frame. A unit's `sprite` names its sheet: the squad's comes from the class's `look` and rank (`STAGE`), the enemy's from the side's `look` list. Units without a sheet (civilians for now) are drawn with the old canvas shapes.
+**Sprites.** Sheets are 64×96 frames, one row per facing (N, NE, E, SE, S, SW, W, NW as the camera sees it), one column per frame. A unit's `sprite` names its sheet: the squad's comes from the class's `look` and rank (`STAGE`), the enemy's from the side's `look` list. Civilians wear the mission's `civLook` sheets (men `m`, women `f`; refugees by default, detainees at Atlit and the lockup) and cower when the alarm is up until the squad reaches them. Units without a sheet are drawn with the old canvas shapes.
 
 ## Design rules (from Jon)
 

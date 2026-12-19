@@ -11,7 +11,7 @@ Last updated 19 December 2026. Work happens on the branch `claude/dazzling-lampo
 | 1 | Retest on iPhone Safari while logged in; send what you see, or a screenshot of the red box | You, then me | Phones are a must, and it's the only known bug |
 | 2 | Pick the main theme in Suno | You | Everything musical builds on the theme. I can start the music system as soon as there's one track |
 | 3 | Generate Stealth, Alarm and the chill tracks, and upload them | You, then me | These are heard most in play |
-| 4 | Make the ChatGPT civilians and portraits | You, then me | The art you liked least, and it can run alongside the music |
+| 4 | ~~Make the ChatGPT civilians and portraits~~ Done 19 December: both are in the game | | |
 | 5 | Decide on factions and daytime missions, then merge pull request #1 | You | Unblocks the next big round of game work |
 
 While you're in Suno and ChatGPT, I can get on with the music system (it needs only one track to test) and with balance on Depot and Lockup.
@@ -42,7 +42,7 @@ While you're in Suno and ChatGPT, I can get on with the music system (it needs o
 | Game on iPhone Safari | **Not confirmed working.** The cause hasn't been found yet |
 | Pull request #1 | Open, no conflicts, waiting for your review |
 | Music | Suno prompts ready; nothing generated yet |
-| Painted art | ChatGPT brief ready; nothing generated yet |
+| Painted art | **Done.** Civilian sprites and 36 painted portraits are in the game |
 | Factions and daytime missions | Proposed; waiting for your go-ahead |
 
 ---
@@ -90,7 +90,7 @@ Follow `art-brief-chatgpt.md`:
 - Part A: six civilian characters in the sprite-sheet format.
 - Part B: 36 portraits, made as six grid images.
 
-Upload the results here. **Me:** import the civilians as sprite sheets so they stop using the old canvas shapes. Then cut the portrait grids into single portraits, assigned by class and rank, in place of the procedural faces.
+**Done (19 December).** The six civilians are sprite sheets now: refugees on the landing, detainees at Atlit and the lockup, and they cower once the alarm is up. The 36 painted portraits replace the drawn faces. Each operative gets a face of their own sex when recruited, different from everyone else in the roster, and keeps it.
 
 ### 4. Review and merge pull request #1 (you)
 
@@ -115,6 +115,7 @@ These change how the game plays, so they need your yes before I build them.
 - **Herzl Free League.** The alternate-history add-on with its own art, kept separate from the main campaign.
 - **Reusing the engine.** The same engine is meant for the Judean revolt game and for The Outlaws (Germany 1918 to 1923). Keep missions, maps and units in data.
 - **Sound effects.** Shots, footsteps, alarm bells and radio chatter, once the music system exists.
+- **A 2D sprite version (separate build).** An alternative look for the game built from flat 2D sprites, instead of sprites rendered from the 3D models. Interesting enough to try, but as its own project beside the main game, not in place of it.
 
 ---
 
@@ -125,13 +126,13 @@ These change how the game plays, so they need your yes before I build them.
 - [ ] Generate the main theme options and pick a winner
 - [ ] Generate and upload the first batch of tracks
 - [x] Choose how to ship the music: separate files
-- [ ] Generate the ChatGPT civilians and portraits, and upload them
+- [x] Generate the ChatGPT civilians and portraits, and upload them
 - [ ] Review and merge pull request #1
 - [ ] Say yes, no or change to each of design decisions 1 to 4
 
 **Me:**
 - [ ] Fix the phone issue from your report
 - [ ] Build the music system and add the tracks
-- [ ] Import the civilian sprites and the painted portraits
+- [x] Import the civilian sprites and the painted portraits
 - [ ] Build the approved design changes, then rerun the tests and bots
 - [ ] Update the game artifact after each step

@@ -37,8 +37,9 @@ const FN_F=['Rivka','Miriam','Shoshana','Bracha','Tova','Hannah','Esther','Ruth'
 const LN=['Ben-Ami','Cohen','Levi','Katz','Shapira','Friedman','Rosen','Mizrahi','Sasson','Peretz','Avidan','Gefen','Tamir','Hadad','Goldberg','Weiss','Halevi','Abramov','Baruch','Galili','Shaked','Ornstein','Nachmani','Elbaz','Kaplan','Amitai','Yaari','Dahan','Rubin','Segal'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const rankOf=xp=>RANKS.reduce((r,[_,t],i)=>xp>=t?i:r,0);
-function newOp(cls,taken=[]){let n,f;do{f=Math.random()<.3;n=pick(f?FN_F:FN_M)}while(taken.includes(n));return{id:Math.random().toString(36).slice(2,9),name:n,last:pick(LN),f,cls,xp:0,kills:0,missions:0,wounded:0,dead:0}}
-function freshSquad(old=[]){const out=[];for(const c of SKIRMISH){const o=old.find(x=>x.cls===c&&!x.dead);out.push(o||newOp(c,out.map(x=>x.name)))}return out}
+// taken: the operatives already in the roster, so names and faces don't repeat
+function newOp(cls,taken=[]){let n,f;do{f=Math.random()<.3;n=pick(f?FN_F:FN_M)}while(taken.some(o=>o.name===n));return{id:Math.random().toString(36).slice(2,9),name:n,last:pick(LN),f,por:pickPor(f,taken),cls,xp:0,kills:0,missions:0,wounded:0,dead:0}}
+function freshSquad(old=[]){const out=[];for(const c of SKIRMISH){const o=old.find(x=>x.cls===c&&!x.dead);out.push(o||newOp(c,out))}return out}
 function opUnit(op,i){const r=rankOf(op.xp),d={...CLASSES[op.cls],name:op.name,full:op.name+' '+op.last,role:op.cls,op,rank:r,sprite:`char_haganah_${CLASSES[op.cls].look}_${STAGE(r)}`,x:[2,3,2,3][i],y:[11,11,12,12][i]};
  d.aim+=4*r;d.hp+=(r>=2)+(r>=4);const[,pk]=PERK[op.cls];for(const lvl of[1,3])if(r>=lvl)for(const k in pk)d[k]=(d[k]||0)+pk[k];return d}
 const clipOf=u=>WEAP[u.weap].clip+(u.clipB||0);

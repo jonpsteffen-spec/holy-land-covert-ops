@@ -30,7 +30,7 @@ const FAC=[
 ];
 const POL=[['coop','Cooperate','Joint planning: they gain standing, their attacks do less harm abroad, and your hard operations earn +3 support.'],['tol','Tolerate','They act on their own, and the damage abroad is theirs and yours.'],['sup','Suppress','Hunt them as in the Saison of 1944: -15 standing, -4 support, +3 opinion, -3 pressure. Fewer attacks.']];
 const BODIES=[['Zionist Congress','The world movement’s parliament. Sends diaspora money every quarter, more as opinion rises. Meets in December 1946.'],['Jewish Agency','The Yishuv’s government-in-waiting. Gives your operations their legitimacy, and it is the British target if they crack down.'],['Va’ad Leumi','The Yishuv’s elected council. Turns support into recruits.']];
-function hqNew(){const ro=[];for(const c of[...Object.keys(CLASSES),pick(Object.keys(CLASSES))])ro.push(newOp(c,ro.map(x=>x.name)));G={roster:ro,sel:ro.slice(0,4).map(x=>x.id),fallen:[],q:0,fac:Object.fromEntries(FAC.map(f=>[f.id,{st:f.st,str:f.str,pol:'coop'}])),r:{sup:40,opi:30,pre:20,fun:30,arm:40,fig:12},asg:{},op:'raid',hard:0,ships:0,gone:{},b:{},report:null,vote:null,done:0};hqDraw()}
+function hqNew(){const ro=[];for(const c of[...Object.keys(CLASSES),pick(Object.keys(CLASSES))])ro.push(newOp(c,ro));G={roster:ro,sel:ro.slice(0,4).map(x=>x.id),fallen:[],q:0,fac:Object.fromEntries(FAC.map(f=>[f.id,{st:f.st,str:f.str,pol:'coop'}])),r:{sup:40,opi:30,pre:20,fun:30,arm:40,fig:12},asg:{},op:'raid',hard:0,ships:0,gone:{},b:{},report:null,vote:null,done:0};hqDraw()}
 function add(o,why,out,mult=1){for(const k in o){const v=Math.round(o[k]*mult);if(!v)continue;G.r[k]=clamp(k,G.r[k]+v);out.push(`${why}: ${v>0?'+':''}${v} ${RES.find(r=>r[0]===k)[1].toLowerCase()}`)}}
 const avail=f=>!G.gone[f.id]&&(f.from||0)<=G.q;
 const opsNow=()=>{const l=OPS.filter(o=>(o.from||0)<=G.q&&(o.until==null||o.until>=G.q));l.splice(l.length-1,0,randOp());return l};
@@ -113,7 +113,7 @@ function resolve(res){
  {const l=[];if(res)for(const o of G.roster)if(o.dead){G.fallen.push(o.name+' '+o.last);}G.roster=G.roster.filter(o=>!o.dead);G.sel=G.sel.filter(id=>G.roster.some(o=>o.id===id));
   for(const o of G.roster)if(o.wounded)o.wounded--;
   if(G.asg.ys==='train'&&avail(FIGS[4]))for(const o of G.roster)o.xp++;
-  while(G.roster.length<6&&G.r.fig>G.roster.length){const o=newOp(pick(Object.keys(CLASSES)),G.roster.map(x=>x.name));G.roster.push(o);l.push(`New recruit: ${o.name} ${o.last}, ${o.cls}`)}
+  while(G.roster.length<6&&G.r.fig>G.roster.length){const o=newOp(pick(Object.keys(CLASSES)),G.roster);G.roster.push(o);l.push(`New recruit: ${o.name} ${o.last}, ${o.cls}`)}
   if(l.length)R.push(['',l])}
  G.report=R;G.asg={};G.q++;
  if(G.q>=QS.length)return finish();
