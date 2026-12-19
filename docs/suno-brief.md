@@ -18,7 +18,7 @@ Copy-and-paste sheet for Suno. Every track has the same blocks, matching Suno's 
 
 1. **Main theme first.** Try the three directions (A, B, C) and pick a winner.
 2. **Build the rest from it.** Where Suno offers it, upload or select the winning theme and use *Cover* (or a *Persona*) so the other tracks reuse its sound and voice. Otherwise reuse its Style text, as each track below already does.
-3. **Mission loops next** (stealth, then alarm), then the command theme, the techno track, the laments, the chill tracks, and the stings last.
+3. **Mission loops next** (stealth, then alarm), then the command theme, the techno track, the laments, the chill tracks, the subdued tracks, and the stings last.
 4. **Loops:** if a take has an intro or an ending, keep it anyway. I'll cut the loop out. Don't use Extend to make a loop longer: it tends to change the groove.
 
 Everything is in **D**: D minor or the D Hijaz scale (*freygish*), which share their home note, so any track cross-fades into any other.
@@ -548,7 +548,132 @@ Ya-ba-bam, ya-ba-ba-bam
 
 ---
 
-## 4. Stings
+## 4. Subdued tracks: the middle ground
+
+Between the full-on raid music and the chill tracks. These keep the mood dark and serious, but hold the energy at a simmer: a steady pulse, space between the notes, and builds that never explode. They're for briefings, the walk home, campaign news, and the quieter stretches of a mission before anyone is spotted. Like the rest, they're in D. Tell Suno "restrained" and "no climax", or it will try to build to a drop.
+
+### 4.1 `mus_briefing`: before the raid
+
+Title:
+```
+Briefing
+```
+Style:
+```
+instrumental, restrained cinematic underscore, Middle Eastern, 84 BPM, D minor, soft pulsing low strings, muted oud ostinato, quiet frame drum on every bar, distant ney phrases, focused and serious, slow steady tension, no climax, seamless loop
+```
+Exclude:
+```
+vocals, epic, drop, choir, electronic, upbeat
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Low strings pulse, muted oud pattern]
+[Quiet frame drum]
+[Ney phrase, far away]
+[Steady, restrained, no build]
+```
+
+### 4.2 `mus_aftermath`: the walk home
+
+Title:
+```
+Aftermath
+```
+Style:
+```
+instrumental, quiet reflective cinematic, 70 BPM, D minor, solo oud played slowly, soft cello, warm low drone, light rain ambience, tired, relieved, bittersweet, sparse, seamless loop
+```
+Exclude:
+```
+drums heavy, epic, choir, electronic, upbeat
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Solo oud, slow and tired]
+[Cello joins underneath]
+[Gentle rain, no build]
+```
+
+### 4.3 `mus_curfew`: the city under curfew
+
+Title:
+```
+Curfew
+```
+Style:
+```
+instrumental, dark minimal ambient, Middle Eastern, 92 BPM, D Hijaz mode, soft ticking percussion, low bowed bass, clarinet fragments with lots of reverb, distant dog barks and wind, empty streets at night, uneasy but calm, restrained, no climax, seamless loop
+```
+Exclude:
+```
+vocals, epic, drop, choir, rock, upbeat
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Ticking percussion, low bass]
+[Clarinet fragment, echoing]
+[Wind, empty streets]
+[Uneasy, calm, no build]
+```
+
+### 4.4 `mus_night_drive`: downtempo convoy
+
+Title:
+```
+Night Drive
+```
+Style:
+```
+instrumental, deep minimal downtempo electronic, 100 BPM, D minor, soft muted kick, warm rolling sub bass, darbuka loop low in the mix, filtered oud riff, slow pads, hypnotic, driving at night, restrained, no drop, seamless loop
+```
+Exclude:
+```
+vocals, EDM drop, aggressive, distortion, epic, choir
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Muted kick, rolling bass]
+[Filtered oud riff]
+[Darbuka low in the mix]
+[Hypnotic, steady, no drop]
+```
+
+### 4.5 `mus_news`: news from the outside world
+
+Title:
+```
+Dispatches
+```
+Style:
+```
+instrumental, quiet hopeful cinematic, 76 BPM, D minor turning to D major, gentle piano and qanun, soft strings swelling slowly, light frame drum, warm, uncertain hope, restrained, never fully resolves, seamless loop
+```
+Exclude:
+```
+vocals, epic, drop, choir, electronic, triumphant fanfare
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Piano and qanun, gentle]
+[Strings swell slowly]
+[Light frame drum]
+[Hopeful, restrained, no climax]
+```
+
+---
+
+## 5. Stings
 
 Suno doesn't make 3-second clips. Make a short track for each, download the best take, and send it to me whole: I'll cut the few seconds needed. All four use Instrumental **on**.
 
@@ -569,7 +694,7 @@ Lyrics for each sting:
 
 ## Downloads: what to keep
 
-About 19 downloads covers the whole game, just inside Pro's 20 a month (or spread it over two months):
+About 23 downloads covers the whole game. That's more than Pro's 20 a month, so spread it over two months (the subdued tracks can wait for the second):
 
 | Track | Keep |
 |---|---|
@@ -578,6 +703,7 @@ About 19 downloads covers the whole game, just inside Pro's 20 a month (or sprea
 | Command, Techno Raid | 1 each |
 | Lament, Elegy | 1 each |
 | 4 chill tracks | 1 each |
+| 5 subdued tracks | 1 each |
 | 4 stings | 1 each |
 
 Upload the files here and I'll compress them and wire them into the game.
