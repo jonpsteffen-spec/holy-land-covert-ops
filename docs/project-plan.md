@@ -9,7 +9,7 @@ Last updated 19 December 2026. Work happens on the branch `claude/dazzling-lampo
 | # | What | Who | Why it's first |
 |---|---|---|---|
 | 1 | Retest on iPhone Safari while logged in; send what you see, or a screenshot of the red box | You, then me | Phones are a must, and it's the only known bug |
-| 2 | Pick the main theme in Suno, and say how to ship the music: (a), (b) or (c), in section 2 below | You | Everything musical builds on the theme. I can start the music system as soon as there's one track |
+| 2 | Pick the main theme in Suno | You | Everything musical builds on the theme. I can start the music system as soon as there's one track |
 | 3 | Generate Stealth, Alarm and the chill tracks, and upload them | You, then me | These are heard most in play |
 | 4 | Make the ChatGPT civilians and portraits | You, then me | The art you liked least, and it can run alongside the music |
 | 5 | Decide on factions and daytime missions, then merge pull request #1 | You | Unblocks the next big round of game work |
@@ -75,13 +75,13 @@ Keep to Pro's 20 downloads this month. The five subdued tracks and the stings ca
 - starting the sound on the first tap, because phones block audio before that;
 - choosing which track plays where (stealth, alarm, command screen, debrief, events).
 
-**A decision first: file size.** The game ships as one HTML file. Twenty-odd tracks, even heavily compressed, would add roughly 15 to 30 MB, which makes it slow to load on phones. The choices are:
+**File size.** The game ships as one HTML file. Twenty-odd tracks, even heavily compressed, would add roughly 15 to 30 MB, which makes it slow to load on phones. The choices are:
 
 - **(a)** Ship a few core tracks inside the file (theme, stealth, alarm, one chill track) and leave the rest out.
 - **(b)** Keep the music as separate files beside `index.html` in the artifact. They'd load on demand, at the cost of the "one file" rule.
 - **(c)** Ship shorter loops at lower quality.
 
-My recommendation is (b), with (a) as a fallback for the single shared file.
+**Decided (19 December): (b), separate music files.** Tracks go in a `music/` folder beside `index.html` and load when needed. The game still runs, silently, without them.
 
 ### 3. Painted art (you in ChatGPT, then me)
 
@@ -124,7 +124,7 @@ These change how the game plays, so they need your yes before I build them.
 - [ ] Retest on iPhone Safari while logged in, and send the result
 - [ ] Generate the main theme options and pick a winner
 - [ ] Generate and upload the first batch of tracks
-- [ ] Choose how to ship the music: (a), (b) or (c)
+- [x] Choose how to ship the music: separate files
 - [ ] Generate the ChatGPT civilians and portraits, and upload them
 - [ ] Review and merge pull request #1
 - [ ] Say yes, no or change to each of design decisions 1 to 4

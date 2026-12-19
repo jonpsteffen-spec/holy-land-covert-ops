@@ -51,6 +51,6 @@ Names to know: `S` is the mission state, `G` is the campaign state (`H` is the m
 
 ## Working conventions
 
-- Keep the shipped game a single self-contained HTML file with no runtime dependencies beyond Google Fonts.
+- Keep the shipped game a single self-contained HTML file with no runtime dependencies beyond Google Fonts. The one exception is music: tracks ship as separate files in a `music/` folder beside `index.html`, published with it in the artifact and loaded on demand. The game must still run, silently, when they're missing.
 - Feedback in the playtest form goes to the artifact database collection `feedback`. Outside claude.ai the form falls back to a Copy button.
 - The game is published as a claude.ai artifact built from `dist/index.html`.
