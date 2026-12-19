@@ -90,78 +90,74 @@ Hey! Lai-lai-lai, lai-lai-lai
 
 ### 1A variations: from period to modern
 
-The same song in five styles, running from the original (above) to fully modern. Use the lyrics above unchanged for V1 and V2. The more electronic versions (V3 and V4) use the drop lyrics below. V5 is a calm version for menus and downtime. Try the same version several times: the takes vary a lot.
+The same song in five styles, running from the original (above) to fully modern. These versions leave the Havdalah words out: the vocals are wordless ("hey!", "lai-lai-lai", humming). V1 and V2 use the wordless lyrics from 1A. The more electronic versions (V3 and V4) use the drop lyrics below. V5 is a calm version for menus and downtime. Try the same version several times: the takes vary a lot.
 
 **V1. Cinematic folk.** Still 1940s at heart, with a modern film score's weight.
 
 Style:
 ```
-cinematic Jewish folk anthem, Havdalah, D freygish Hijaz mode, opens with a lone unaccompanied male voice, then a half-time hora rhythm, accordion and clarinet melody over huge low brass, taiko and soaring strings, male choir with shouts, modern film trailer production, deep sub hits, 100 BPM, epic, defiant, hopeful, Hebrew vocals
+cinematic Jewish folk anthem, D freygish Hijaz mode, opens with a lone unaccompanied male voice, then a half-time hora rhythm, accordion and clarinet melody over huge low brass, taiko and soaring strings, male choir with shouts, modern film trailer production, deep sub hits, 100 BPM, epic, defiant, hopeful, wordless vocals
 ```
 Exclude:
 ```
-pop, English lyrics, autotune, rap, EDM
+pop, lyrics, English, autotune, rap, EDM
 ```
 
 **V2. Folk-rock.** A modern band playing a 1940s song: loud, live and anthemic.
 
 Style:
 ```
-Mizrahi folk-rock anthem, D freygish Hijaz mode, hora rhythm on live drum kit and darbuka, driving electric guitars, punchy bass, accordion and clarinet riffs, gang vocals and shouts, solo male voice intro, stadium energy, 132 BPM, defiant, hopeful, Hebrew vocals
+Mizrahi folk-rock anthem, D freygish Hijaz mode, hora rhythm on live drum kit and darbuka, driving electric guitars, punchy bass, accordion and clarinet riffs, gang vocals and shouts, solo male voice intro, stadium energy, 132 BPM, defiant, hopeful, wordless vocals
 ```
 Exclude:
 ```
-pop ballad, English lyrics, autotune, rap, orchestra
+pop ballad, lyrics, English, autotune, rap, orchestra
 ```
 
 **V3. Electro-folk.** Live accordion and clarinet over a dance beat, halfway between campfire and club.
 
 Style:
 ```
-electro folk, Middle Eastern and Balkan brass fusion, D freygish Hijaz mode, hora melody on accordion and clarinet over a punchy house beat, darbuka loops, brass stabs, deep bassline, chopped choir shouts, solo male voice intro, festival energy, 124 BPM, joyful and defiant, Hebrew vocals
+electro folk, Middle Eastern and Balkan brass fusion, D freygish Hijaz mode, hora melody on accordion and clarinet over a punchy house beat, darbuka loops, brass stabs, deep bassline, chopped choir shouts, solo male voice intro, festival energy, 124 BPM, joyful and defiant, wordless vocals
 ```
 Exclude:
 ```
-English lyrics, autotune, rap, ballad, orchestral
+lyrics, English, autotune, rap, ballad, orchestral
 ```
 
 **V4. Dark techno hora.** The most stylized: industrial and night-club dark, built for trailers.
 
 Style:
 ```
-dark industrial techno, D freygish Hijaz mode, distorted four-on-the-floor kick, rolling acid bass, hora melody on a clarinet through heavy effects, chopped and pitched male choir chant, darbuka and metallic percussion, cinematic breakdown with a lone voice, 130 BPM, tense, relentless, Hebrew vocals
+dark industrial techno, D freygish Hijaz mode, distorted four-on-the-floor kick, rolling acid bass, hora melody on a clarinet through heavy effects, chopped and pitched male choir chant, darbuka and metallic percussion, cinematic breakdown with a lone voice, 130 BPM, tense, relentless, wordless vocals
 ```
 Exclude:
 ```
-English lyrics, autotune, rap, pop, acoustic ballad
+lyrics, English, autotune, rap, pop, acoustic ballad
 ```
 
 Lyrics for V3 and V4:
 ```
-[Intro: lone male voice, no beat]
-Eliyahu hanavi
-Eliyahu hatishbi
+[Intro: lone male voice humming, no beat]
+Mmm, mm-mm, mmm
 
 [Beat drops in, accordion or clarinet plays the hook]
 
 [Chorus: chopped choir]
-Hey! Shavua tov! Shavua tov!
-Lai-lai-lai, lai-lai-lai
-Hey! Shavua tov! Shavua tov!
+Hey! Lai-lai-lai, lai-lai-lai
+Hey! Lai-lai, lai-lai-lai
 
 [Build]
-Hamavdil bein kodesh l'chol
-Hamavdil bein kodesh l'chol
+Oh-oh-oh, oh-oh-oh
 
 [Drop: full beat, clarinet and choir hook]
 Lai-lai-lai, lai-lai-lai
 
-[Breakdown: lone voice, beat out]
-Eliyahu, Eliyahu
-Eliyahu hagiladi
+[Breakdown: lone voice humming, beat out]
+Mmm, mm-mm, mmm
 
 [Final drop]
-Hey! Shavua tov! Shavua tov!
+Hey! Lai-lai-lai, lai-lai-lai
 
 [Outro: lone voice, last note held]
 ```
@@ -182,7 +178,7 @@ Lyrics:
 [Clarinet plays the melody slowly]
 [Soft male hum]
 Mmm, mm-mm, mmm
-Shavua tov, shavua tov
+Lai-lai, lai-lai-lai
 [Accordion chords, calm, no build]
 ```
 
