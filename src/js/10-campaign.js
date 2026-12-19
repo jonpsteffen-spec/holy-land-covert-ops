@@ -30,7 +30,7 @@ const FAC=[
 ];
 const POL=[['coop','Cooperate','Joint planning: they gain standing, their attacks do less harm abroad, and your hard operations earn +3 support.'],['tol','Tolerate','They act on their own, and the damage abroad is theirs and yours.'],['sup','Suppress','Hunt them as in the Saison of 1944: -15 standing, -4 support, +3 opinion, -3 pressure. Fewer attacks.']];
 const BODIES=[['Zionist Congress','The world movement’s parliament. Sends diaspora money every quarter, more as opinion rises. Meets in December 1946.'],['Jewish Agency','The Yishuv’s government-in-waiting. Gives your operations their legitimacy, and it is the British target if they crack down.'],['Va’ad Leumi','The Yishuv’s elected council. Turns support into recruits.']];
-function hqNew(){const ro=[];for(const c of[...Object.keys(CLASSES),pick(Object.keys(CLASSES)),pick(Object.keys(CLASSES))])ro.push(newOp(c,ro.map(x=>x.name)));G={roster:ro,sel:ro.slice(0,4).map(x=>x.id),fallen:[],q:0,fac:Object.fromEntries(FAC.map(f=>[f.id,{st:f.st,str:f.str,pol:'coop'}])),r:{sup:40,opi:30,pre:20,fun:30,arm:40,fig:12},asg:{},op:'raid',hard:0,ships:0,gone:{},b:{},report:null,vote:null,done:0};hqDraw()}
+function hqNew(){const ro=[];for(const c of[...Object.keys(CLASSES),pick(Object.keys(CLASSES))])ro.push(newOp(c,ro));G={roster:ro,sel:ro.slice(0,4).map(x=>x.id),fallen:[],q:0,fac:Object.fromEntries(FAC.map(f=>[f.id,{st:f.st,str:f.str,pol:'coop'}])),r:{sup:40,opi:30,pre:20,fun:30,arm:40,fig:12},asg:{},op:'raid',hard:0,ships:0,gone:{},b:{},report:null,vote:null,done:0};hqDraw()}
 function add(o,why,out,mult=1){for(const k in o){const v=Math.round(o[k]*mult);if(!v)continue;G.r[k]=clamp(k,G.r[k]+v);out.push(`${why}: ${v>0?'+':''}${v} ${RES.find(r=>r[0]===k)[1].toLowerCase()}`)}}
 const avail=f=>!G.gone[f.id]&&(f.from||0)<=G.q;
 const opsNow=()=>{const l=OPS.filter(o=>(o.from||0)<=G.q&&(o.until==null||o.until>=G.q));l.splice(l.length-1,0,randOp());return l};
@@ -38,11 +38,11 @@ const opOf=id=>opsNow().find(o=>o.id===id)||OPS[0];
 const RWORD={arm:'arms',sup:'support',fig:'fighter',opi:'opinion'};
 // One generated operation each quarter: a random template, place and map.
 function randOp(){
- if(!G.rnd||G.rnd.q!==G.q){const id=pick(RAND_IDS);G.rnd={q:G.q,id,seed:newSeed(),place:pick(PLACES[MISSIONS[id].setting])}}
+ if(!G.rnd||G.rnd.q!==G.q){const id=pick(RAND_IDS.filter(k=>(MISSIONS[k].from||0)<=G.q)),t=MISSIONS[id];G.rnd={q:G.q,id,seed:newSeed(),place:pick(PLACES[t.places||t.setting])}}
  const t=MISSIONS[G.rnd.id],k=KINDS[t.kind],fmt=o=>Object.entries(o).map(([a,v])=>`${v>0?'+':''}${v} ${RWORD[a]}`).join(', ');
  return{id:'rand',name:`${t.name}, ${G.rnd.place}`,hard:k.hard,play:G.rnd.id,seed:G.rnd.seed,place:G.rnd.place,
   txt:`Play it yourself. A new target turns up every quarter. Success: ${fmt(k.win)}. Always +${k.pre} pressure.`,win:{...k.win,pre:k.pre},lose:{...k.lose,pre:k.pre}}}
-function hqDraw(){
+function hqDraw(){if(!$('hq').hidden)musScene();
  const el=$('hq'),r=G.r;
  if(G.done){el.innerHTML=`<div><h2>${G.done.title}</h2><p style="max-width:65ch">${G.done.text}</p><div class="res">${RES.map(([k,l])=>`<div>${l}<b>${r[k]}</b></div>`).join('')}</div><h3>Legacy</h3>${G.done.epi}<button class="go" id="hqNew" style="max-width:300px">Start a new campaign</button></div><div class="card" id="disp"><h3>Final dispatch</h3>${rep()}</div>`;$('hqNew').onclick=hqNew;return}
  const crack=r.pre>=60;
@@ -50,7 +50,7 @@ function hqDraw(){
  <h2>${QS[G.q]}</h2><p class="note">Quarter ${G.q+1} of ${QS.length}. Give each leader one task, pick one operation, then end the quarter.</p>
  <div class="res">${RES.map(([k,l,n,m])=>`<div title="${n}">${l}<b>${k==='fun'?'£'+r[k]+'k':r[k]}</b>${m?`<div class="bar"><i style="width:${r[k]}%;background:${k==='pre'?'var(--red)':'var(--us)'}"></i></div>`:''}</div>`).join('')}</div>
  ${crack?'<p class="news" style="border-color:var(--red)">British pressure is high: raids face an extra guard and faster relief columns.</p>':''}
- <h3>Your operatives</h3><p class="note">Pick four for the next raid. They earn XP for kills, carrying the cache, stabilizing comrades and coming home. Each rank adds aim, and some add health or a class skill.</p><div class="figs">${G.roster.map(o=>{const r=rankOf(o.xp),on=G.sel.includes(o.id),nx=RANKS[r+1];return`<button class="opt ${on?'on':''}" data-op-id="${o.id}" ${o.wounded?'disabled':''}><b>${esc(o.name+' '+o.last)}</b> <span style="color:var(--gold)">${'\u2303'.repeat(r)}</span><br>${RANKS[r][0]}, ${o.cls}. ${o.missions} missions, ${o.kills} kills.<br>${o.wounded?'Wounded: back next quarter.':nx?`XP ${o.xp} of ${nx[1]} for ${nx[0]}`:`XP ${o.xp}, top rank`}${on?'<br><b>Going on the next raid</b>':''}</button>`}).join('')}</div>${G.fallen.length?`<p class="note">Fallen: ${G.fallen.map(esc).join(', ')}.</p>`:''}
+ <h3>Your operatives</h3><p class="note">Pick four for the next raid. They earn XP for kills, carrying the cache, stabilizing or patching up comrades and coming home. Each rank adds aim, and some add health or a class skill.</p><div class="figs">${G.roster.map(o=>{const r=rankOf(o.xp),on=G.sel.includes(o.id),nx=RANKS[r+1];return`<button class="opt ${on?'on':''}" data-op-id="${o.id}" ${o.wounded?'disabled':''}>${porImg(o,56)}<b>${esc(o.name+' '+o.last)}</b> <span style="color:var(--gold)">${'\u2303'.repeat(r)}</span><br>${RANKS[r][0]}, ${o.cls}. ${o.missions} missions, ${o.kills} kills.<br>${o.wounded?'Wounded: back next quarter.':nx?`XP ${o.xp} of ${nx[1]} for ${nx[0]}`:`XP ${o.xp}, top rank`}${on?'<br><b>Going on the next raid</b>':''}</button>`}).join('')}</div>${G.fallen.length?`<p class="note">Fallen: ${G.fallen.map(esc).join(', ')}.</p>`:''}
  <h3>The leaders</h3><div class="figs">${FIGS.map(f=>{const ok=avail(f);return`<div class="fig ${ok?'':'gone'}"><div class="fh"><span class="mono">${f.mono}</span><div><b>${f.name}</b></div></div><p>${G.gone[f.id]||(!ok?`Joins from ${QS[f.from]}.`:f.role)}</p>
   ${ok?f.acts.map(([k,l,e,d])=>{const dis=-(e.fun||0)-(k==='ship'?10:0)>G.r.fun;return`<button class="opt ${G.asg[f.id]===k?'on':''}" data-f="${f.id}" data-k="${k}" ${dis?'disabled':''}><b>${l}</b><br>${dis?'Not enough funds.':d}</button>`}).join('')+(f.note?`<p>${f.note}</p>`:''):''}</div>`}).join('')}</div>
  <h3>The underground</h3><p class="note">Your squad is the Palmach, the Haganah’s strike force. The other two groups answer to no one. Set a policy toward each.</p><div class="figs"><div class="fig"><div class="fh"><span class="mono" style="font-size:13px">HGN</span><div><b>Haganah</b><br><span style="font-size:13px;color:var(--mute)">Your faction. ${G.r.fig} fighters ready</span></div></div><p>The mainstream underground, answering to the Jewish Agency. Its leaders above give your orders. The Palmach is its full-time strike force, and the squad you play in the raid.</p></div>${FAC.map(f=>{const s=G.fac[f.id];return`<div class="fig"><div class="fh"><span class="mono" style="font-size:13px">${f.mono}</span><div><b>${f.name}</b><br><span style="font-size:13px;color:var(--mute)">${s.str*50} fighters (est.)</span></div></div><p>${f.lead}. ${f.txt}</p>
@@ -87,7 +87,7 @@ function resolve(res){
  if(op.play==='depot'){if(res.ok){add({arm:30,sup:4},'Depot raid succeeds',out);if(coopAny())add({sup:3},'Joint resistance credit',out)}else add({sup:-3},'Depot raid fails',out);
   add({pre:6},'British search the area',out)}
  if(op.play&&op.play!=='depot'){add(res.ok?op.win:op.lose,`${op.name}: ${res.ok?'success':'it goes wrong'}`,out);if(M.kind==='escort')out.push(`${res.saved} of 6 ${M.civWord}s brought out.`)}
- if(op.play){if(res.kia)add({fig:-res.kia},'Fighters lost in the raid',out);for(const p of res.promos)out.push('Promoted: '+p);for(const n of res.kiaN)out.push('Killed in action: '+n);if(res.kills)out.push(`${res.kills} British soldiers fell in the raid.`)}
+ if(op.play){if(res.kia)add({fig:-res.kia},'Fighters lost in the raid',out);for(const p of res.promos)out.push('Promoted: '+p);for(const n of res.kiaN)out.push('Killed in action: '+n);if(res.kills)out.push(`${res.kills} ${res.kills===1?res.side.one:res.side.many} fell in the raid.`)}
  else if(op.auto)add(op.auto,op.name,out);
  else{const odds=op.odds+(G.asg.ms==='intel'?10:0)+(G.asg.ys==='plan'?15:0),ok=Math.random()*100<odds;add(ok?op.win:op.lose,`${op.name}: ${ok?'success':'it goes wrong'}`,out);if(ok&&hard&&coopAny())add({sup:3},'Joint resistance credit',out)}
  if(hard)G.hard++;
@@ -113,7 +113,7 @@ function resolve(res){
  {const l=[];if(res)for(const o of G.roster)if(o.dead){G.fallen.push(o.name+' '+o.last);}G.roster=G.roster.filter(o=>!o.dead);G.sel=G.sel.filter(id=>G.roster.some(o=>o.id===id));
   for(const o of G.roster)if(o.wounded)o.wounded--;
   if(G.asg.ys==='train'&&avail(FIGS[4]))for(const o of G.roster)o.xp++;
-  while(G.roster.length<6&&G.r.fig>G.roster.length){const o=newOp(pick(Object.keys(CLASSES)),G.roster.map(x=>x.name));G.roster.push(o);l.push(`New recruit: ${o.name} ${o.last}, ${o.cls}`)}
+  while(G.roster.length<6&&G.r.fig>G.roster.length){const o=newOp(pick(Object.keys(CLASSES)),G.roster);G.roster.push(o);l.push(`New recruit: ${o.name} ${o.last}, ${o.cls}`)}
   if(l.length)R.push(['',l])}
  G.report=R;G.asg={};G.q++;
  if(G.q>=QS.length)return finish();
@@ -135,7 +135,7 @@ function finish(){const r=G.r;let merge=0;for(const f of FAC){const s=G.fac[f.id
  const t=sc>=140?['14 May 1948: independence, on strong footing','Ben-Gurion reads the declaration of independence in Tel Aviv. Your caches, fighters and friends abroad leave the new state ready for the invasion that comes the next morning.']:sc>=100?['14 May 1948: independence, at a cost','The state is declared, but arms are thin and the coming war will be close-run.']:['May 1948: the British leave a vacuum','Short of arms, fighters and friends, the Yishuv faces the invasion badly prepared. This ending is a loss.'];
  G.done={epi:epilogue(),title:t[0],text:`${t[1]} ${merge?`The Irgun and Lehi fighters who still trust you join the new army: +${merge} fighters. `:'The Irgun and Lehi distrust you and hold back their fighters. '}Final score ${Math.round(sc)}: armed strength ${str} (fighters times 3, capped by arms), plus half of support, a quarter of opinion${G.vote?', plus 15 for the UN vote':''}. 140 or more is the best ending.`};hqDraw()}
 const HQ={back};
-function view(v){$('hq').hidden=v!=='hq';$('raid').hidden=v!=='raid';$('vHq').classList.toggle('on',v==='hq');$('vRaid').classList.toggle('on',v==='raid');if(v==='raid')size()}
+function view(v){$('hq').hidden=v!=='hq';$('raid').hidden=v!=='raid';$('vHq').classList.toggle('on',v==='hq');$('vRaid').classList.toggle('on',v==='raid');if(v==='raid')size();musScene()}
 $('vHq').onclick=()=>{if(S.opt.campaign&&S.phase!=='over')return banner('Finish the raid first','#e8c66a');view('hq')};
 $('vRaid').onclick=()=>{view('raid');if(S.opt.campaign&&S.phase==='over'){}};
 

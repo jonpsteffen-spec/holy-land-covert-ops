@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Holy Land covert ops: depot raid</title>
-<meta name="claude:search" content="A playable prototype of a turn-based covert operations game set in 1945 to 1948. A command screen runs a political campaign: set a policy toward the rival Irgun and Lehi undergrounds, assign historical leaders to lobbying, fundraising, arms buying and refugee ships, pick operations, and live through dated events up to the UN partition vote. Missions play as an isometric, night-lit XCOM-style tactical raid on a British arms depot, with lamps, a sweeping searchlight and shadows that decide what sentries can see, plus cover, flanking, grazes, overwatch and a feel ledger with tuning sliders. Operatives get random period names, earn XP and are promoted through five ranks. After each raid, playtesters answer four quick feedback questions.">
+<meta name="claude:search" content="A playable turn-based covert operations game set in 1945 to 1948, in the style of XCOM. A command screen runs a political campaign with rival undergrounds, historical leaders and dated events up to the UN partition vote. Missions are isometric night raids against British troops or, from 1948, the Jaffa Volunteers: animated soldier sprites lit by street lamps and a sweeping searchlight, with cover, flanking, overwatch, grenades and a Medic who patches up the wounded, and refugees and detainees to lead out. Each operative has a painted portrait, earns XP and is promoted, and their uniform changes with rank.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,11 +15,12 @@
 <header>
 <h1>Holy Land covert ops</h1>
 <nav class="row"><button id="vHq" class="on">Command: the political campaign</button><button id="vRaid">Mission: the depot raid</button></nav>
+<span class="row mus"><button id="musBtn" class="on">Music on</button><input id="musVol" type="range" min="0" max="100" value="60" aria-label="Music volume"></span>
 </header>
 <section id="hq"></section>
 <div id="raid" hidden>
 <p class="note" id="raidIntro" style="max-width:1300px;margin:0 auto 10px;padding:0 16px">Haifa outskirts, night. Get your squad into the British depot, take the arms cache, and carry it out to the lorry before dawn.</p>
-<p class="row" style="max-width:1300px;margin:0 auto 10px;padding:0 16px"><label>Mission <select id="msel"><option value="depot">The depot raid</option><option value="landing">The refugee ship landing</option><option value="atlit">The Atlit breakout</option><option value="rand">Random mission</option></select></label></p>
+<p class="row" style="max-width:1300px;margin:0 auto 10px;padding:0 16px"><label>Mission <select id="msel"><option value="depot">The depot raid</option><option value="landing">The refugee ship landing</option><option value="atlit">The Atlit breakout</option><option value="snipers">Silence the sniper posts (Jaffa)</option><option value="jaffaArms">Take the Volunteers’ arms store (Jaffa)</option><option value="rand">Random mission</option></select></label></p>
 <main>
 <div id="wrap"><div id="scr"><canvas id="cv"></canvas></div><div id="banner"></div><div id="camb"><button id="camL" aria-label="Rotate camera left" title="Rotate left (Q)">⟲</button><button id="camR" aria-label="Rotate camera right" title="Rotate right (E)">⟳</button></div>
 <div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button id="again">Play again</button><p class="note" style="margin:10px auto 0">Playtesting? Answer the four quick questions in the side panel first.</p></div></div></div>
@@ -50,6 +51,9 @@
 </details>
 <details id="fbRes" hidden><summary>Playtest answers (only you see this)</summary><div id="fbList"></div></details>
 </div>
+<script>/* show any script error on screen, so a phone player can report it */
+{const show=(m)=>{let b=document.getElementById('errbox');if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:999;background:#3a0f08;color:#fff;border:1px solid #e0502f;border-radius:6px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(b);b.textContent='Something went wrong. Please send a screenshot of this box.\n'}b.textContent+='\n'+m};
+addEventListener('error',e=>show((e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')));addEventListener('unhandledrejection',e=>show('Promise: '+((e.reason&&(e.reason.message||e.reason))||'rejected')))}</script>
 <script>
 /* @script */
 </script>

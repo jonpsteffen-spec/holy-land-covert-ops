@@ -1,6 +1,6 @@
-async function raise(msg){if(S.alarm)return;S.alarm=1;S.concealed=0;S.alarmTurn=S.turn;banner('ALARM. Sentries scramble for cover.','#e0502f');if(msg)log(msg);
+async function raise(msg){if(S.alarm)return;S.alarm=1;musSting('alarm');setTimeout(musScene,0);S.concealed=0;S.alarmTurn=S.turn;banner('ALARM. Sentries scramble for cover.','#e0502f');if(msg)log(msg);
  for(const e of foes()){e.ow=0;const m=bestTile(e,true);if(m&&m.path){for(const[x,y]of m.path){e.face=[x-e.x,y-e.y];e.x=x;e.y=y;follow(e);await sleep(90)}}}
- log(`Relief column from the barracks in ${S.opt.relief||3} turns.`)}
+ log(`${sideOf(M).soon} ${S.opt.relief||3} turns.`)}
 
 function banner(t,col){const b=$('banner');b.textContent=t;b.style.color=col||'var(--ink)';b.style.opacity=1;clearTimeout(banner.h);banner.h=setTimeout(()=>b.style.opacity=0,2200)}
 
@@ -31,11 +31,11 @@ async function civMove(){for(const c of civs()){if(S.phase==='over')return;const
    const near=ops.some(o=>Math.hypot(o.x-x,o.y-y)<=4.5)?0:6;if(!best||d+near<best.d)best={x,y,d:d+near}}
   if(best&&(best.x!==c.x||best.y!==c.y)){await stepMove(c,R.path(best.x,best.y));await sleep(80)}}}
 function end(ok,why){S.phase='over';S.busy=0;const promos=[],kiaN=[];
- for(const u of us()){const op=u.op,gain=(u.mk||0)+(u.dead?0:1)+(ok&&!u.dead?1:0)+(ok&&u.carry?2:0)+(u.stabs||0)+(u.plants||0),r0=rankOf(op.xp);op.missions++;op.kills+=u.mk||0;
+ for(const u of us()){const op=u.op,gain=(u.mk||0)+(u.dead?0:1)+(ok&&!u.dead?1:0)+(ok&&u.carry?2:0)+(u.stabs||0)+(u.heals||0)+(u.plants||0),r0=rankOf(op.xp);op.missions++;op.kills+=u.mk||0;
   if(u.dead){op.dead=1;kiaN.push(u.full);continue}op.xp+=gain;if(u.down)op.wounded=2;const r1=rankOf(op.xp);if(r1>r0)promos.push(`${u.full} to ${RANKS[r1][0]} (+${4*(r1-r0)} aim${[2,4].some(k=>r0<k&&r1>=k)?', +1 health':''}${[1,3].some(k=>r0<k&&r1>=k)?', '+PERK[op.cls][0]:''})`)}
- S.result={saved:S.saved,ok,kia:us().filter(u=>u.dead).length,kills:S.L.kills,promos,kiaN};const L=S.L,lost=us().filter(u=>u.dead).length,saved=us().filter(u=>u.down&&u.stab).length;
+ S.result={why:why||'',saved:S.saved,ok,side:sideOf(M),kia:us().filter(u=>u.dead).length,kills:S.L.kills,promos,kiaN};musSting(ok?'victory':'defeat');if(ok&&promos.length)setTimeout(()=>musSting('promotion'),2600);musScene();const L=S.L,lost=us().filter(u=>u.dead).length,saved=us().filter(u=>u.down&&u.stab).length;
  $('ovT').textContent=ok?M.winT:'Mission failed';
- $('ovP').textContent=(ok?(M.kind==='escort'&&civs().length?`The lorries leave at first light; ${civs().length} left behind. `:`The lorry pulls away before dawn on turn ${S.turn}. `):why+' ')+(M.kind==='escort'?`${S.saved} ${M.civWord}s saved. `:'')+`${L.kills} British down, ${lost} of the squad lost${saved?`, ${saved} carried out wounded`:''}. Your shots: ${L.hits} hits, ${L.grazes} grazes, ${L.misses} misses against ${L.exp.toFixed(1)} expected hits. Feel ledger: ${L.sat} satisfying, ${L.fru} frustrating.${S.result.promos.length?' Promoted: '+S.result.promos.join('; ')+'.':''}${kiaN.length?' Killed: '+kiaN.join(', ')+'.':''}`;
+ $('ovP').textContent=(ok?(M.kind==='escort'&&civs().length?`The lorries leave at first light; ${civs().length} left behind. `:`The lorry pulls away before dawn on turn ${S.turn}. `):why+' ')+(M.kind==='escort'?`${S.saved} ${M.civWord}s saved. `:'')+`${L.kills} ${L.kills===1?sideOf(M).one:sideOf(M).many} down, ${lost} of the squad lost${saved?`, ${saved} carried out wounded`:''}. Your shots: ${L.hits} hits, ${L.grazes} grazes, ${L.misses} misses against ${L.exp.toFixed(1)} expected hits. Feel ledger: ${L.sat} satisfying, ${L.fru} frustrating.${S.result.promos.length?' Promoted: '+S.result.promos.join('; ')+'.':''}${kiaN.length?' Killed: '+kiaN.join(', ')+'.':''}`;
  $('over').classList.add('on');fbShow();ui()}
 
 function startPlayerTurn(){
@@ -61,7 +61,7 @@ function bestTile(e,scramble){
  return best}
 
 async function enemyTurn(){await sweep();
- if(S.alarm&&!S.relief&&S.turn>=S.alarmTurn+(S.opt.relief||3)){S.relief=1;M.relief.forEach((d,i)=>{const u=mk(d,'gb','r'+i);if(!unitAt(u.x,u.y))S.units.push(u)});banner('British relief column arrives','#e0502f');log(M.reliefTxt);await sleep(600)}
+ if(S.alarm&&!S.relief&&S.turn>=S.alarmTurn+(S.opt.relief||3)){S.relief=1;M.relief.forEach((d,i)=>{const u=mk(d,'gb','r'+i);if(!unitAt(u.x,u.y))S.units.push(u)});banner(sideOf(M).relief,'#e0502f');log(M.reliefTxt);await sleep(600)}
  for(const e of foes()){if(S.phase==='over')return;if(e.dead)continue;e.ow=0;e.hunk=0;
   if(!S.alarm){if(!e.route)continue;const[tx,ty]=e.route[e.ri%e.route.length];
    const R=reach(e,3),cands=[...R.D.keys()].map(k=>k.split(',').map(Number));cands.sort((a,b)=>Math.hypot(a[0]-tx,a[1]-ty)-Math.hypot(b[0]-tx,b[1]-ty));

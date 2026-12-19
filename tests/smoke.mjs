@@ -14,6 +14,50 @@ import {join} from 'node:path';
     const r=await playOne(page);check(!r.stuck,`${m}: a bot game ends (${r.won?'won':'lost'} on turn ${r.turn})`);
     await page.click('#again');
   }
+  // the Jaffa Volunteers: their own units and sprites, no searchlight
+  for(const m of ['snipers','jaffaArms']){
+    const st=await page.evaluate(m=>{const H=window.__hl;H.newGame({mission:m,seed:5});const f=H.S.units.filter(u=>u.side==='gb');return{n:f.length,jaffa:f.every(u=>u.sprite.startsWith('char_jaffa_')),tower:H.M.tower}},m);
+    check(st.n>=4&&st.jaffa&&st.tower===null,`${m}: ${st.n} Jaffa Volunteers, no searchlight`);
+    const r=await playOne(page);check(!r.stuck,`${m}: a bot game ends (${r.won?'won':'lost'} on turn ${r.turn})`);
+    await page.click('#again');
+  }
+  // every class and every enemy has a sprite sheet for each rank's uniform
+  const miss=await page.evaluate(()=>{const H=window.__hl,need=[];for(const c of Object.values(H.CLASSES))for(const s of['recruit','veteran','leader'])need.push(`char_haganah_${c.look}_${s}`);
+    for(const sd of Object.values(H.SIDES))for(const k of Object.values(sd.kinds))need.push(...k.look);return need.filter(id=>!H.SPRITE_META.sheets[id])});
+  check(!miss.length,'every unit has a sprite sheet'+(miss.length?': missing '+miss.join(', '):''));
+  // the Medic: first aid heals a hurt ally next to them, and gets a downed one back up
+  const med=await page.evaluate(async()=>{const H=window.__hl;H.newGame({mission:'depot',seed:3});const U=H.S.units.filter(u=>u.side==='us'),m=U.find(u=>u.role==='Medic'),o=U.find(u=>u!==m);
+    o.x=m.x+1;o.y=m.y;o.hp-=3;H.S.sel=m;const hp0=o.hp,k0=m.kits;await H.act('heal');const healed=o.hp-hp0,used=k0-m.kits;
+    m.ap=2;o.hp=0;o.down=1;o.bleed=3;H.S.sel=m;await H.act('heal');return{healed,used,up:!o.down&&o.hp>0}});
+  check(med.healed===3&&med.used===1,`medic: first aid heals ${med.healed} and uses a field dressing`);
+  check(med.up,'medic: first aid gets a downed fighter back up');
+  // portraits: the same operative always gets the same face, and faces differ
+  // painted portraits: a roster of 12 gets 12 different faces, each of the operative's sex, kept for good
+  const por=await page.evaluate(()=>{const H=window.__hl,ro=[];for(let i=0;i<12;i++)ro.push(H.newOp('Marksman',ro));const a=ro.map(o=>H.portrait(o,48)),b=ro.map(o=>H.portrait({...o},48));
+   return{n:H.PORTRAITS.length,same:a.every((u,i)=>u&&u===b[i]),distinct:new Set(a).size,sex:ro.every(o=>!!H.PORTRAITS[o.por].f===!!o.f),old:!!H.portrait({id:'abc',f:true})}});
+  check(por.n===36&&por.same&&por.distinct===12&&por.sex&&por.old,`portraits: ${por.n} painted, ${por.distinct} of 12 distinct in a roster, right sex ${por.sex}, stable ${por.same}`);
+  // terrain pack: every map letter it covers is drawn from it; wire joins match their neighbours; shores fit
+  const ter=await page.evaluate(async()=>{const H=window.__hl,wait=ms=>new Promise(r=>setTimeout(r,ms));
+   H.newGame({mission:'atlit',seed:4});H.TER_STATS.drawn=0;await wait(700);const drawn=H.TER_STATS.drawn;let fences=0,bad=[];
+   for(let y=0;y<13;y++)for(let x=0;x<20;x++)if(H.S.map[y][x]==='f'){fences++;const m=H.maskAt(x,y,'fgr'),j=H.joinPiece('f',x,y);if(!j||j.p.connections[j.col]!==m)bad.push(x+','+y)}
+   H.newGame({mission:'landing',seed:3});let water=0,shore=0,none=0;
+   for(let y=0;y<13;y++)for(let x=0;x<20;x++)if('wb'.includes(H.S.map[y][x])){water++;const a=H.pieceAt('w',x,y);if(!a)none++;else if(a.p.id.startsWith('shore_'))shore++}
+   H.newGame({mission:'depot',seed:5});return{meta:!!H.TERRAIN_META,drawn,fences,bad:bad.join(' '),water,shore,none}});
+  check(ter.meta&&ter.drawn>100&&ter.fences>10&&!ter.bad&&ter.water&&ter.shore>3&&!ter.none,`terrain pack: ${ter.drawn} pieces drawn at Atlit; ${ter.fences} wire tiles all joined to their neighbours${ter.bad?' except '+ter.bad:''}; ${ter.water} water tiles at the landing, ${ter.shore} with a shoreline, ${ter.none} missing`);
+  // music: silent and error-free with no files; after a tap, a mood plays its track and skips missing ones
+  await page.mouse.click(5,5);
+  const mu=await page.evaluate(async()=>{const H=window.__hl,wait=ms=>new Promise(r=>setTimeout(r,ms));
+   const wav=f=>{const n=8000*3,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+n*2,1);w(8,'WAVEfmt ');b.setUint32(16,16,1);b.setUint16(20,1,1);b.setUint16(22,1,1);b.setUint32(24,8000,1);b.setUint32(28,16000,1);b.setUint16(32,2,1);b.setUint16(34,16,1);w(36,'data');b.setUint32(40,n*2,1);for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.sin(i*f/8000*6.283)*3000,1);
+    let s='';const u=new Uint8Array(b.buffer);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return'data:audio/wav;base64,'+btoa(s)};
+   const ctx=!!H.mus.ctx;H.mus.extra={mus_stealth:wav(220),mus_alarm:wav(330),sting_alarm:wav(660)};H.mus.missing.clear();H.mus.mood=null;H.musMood('stealth');await wait(2500);
+   const a={ctx,id:H.mus.cur&&H.mus.cur.id,playing:!!H.mus.cur&&!H.mus.cur.el.paused,curfewMissing:H.mus.missing.has('mus_curfew')};
+   H.musSting('alarm');H.musMood('alarm');await wait(2500);a.alarm=H.mus.cur&&H.mus.cur.id;
+   H.musMood('command');for(let i=0;i<40&&H.mus.cur;i++)await wait(250);a.command=H.mus.cur?H.mus.cur.id:'silent';H.mus.extra={};H.mus.mood=null;return a});
+  check(mu.ctx&&mu.id==='mus_stealth'&&mu.playing&&mu.alarm==='mus_alarm'&&mu.command==='silent',`music: tap unlocks sound ${mu.ctx}; stealth plays ${mu.id} (${mu.playing?'playing':'not playing'}); alarm switches to ${mu.alarm}; command with no files is ${mu.command}`);
+  // civilians wear the civilian sheets of their mission, and women wear women's
+  for(const m of['landing','atlit','lockup']){
+    const c=await page.evaluate(m=>{const H=window.__hl;H.newGame({mission:m,seed:3});const cs=H.S.units.filter(u=>u.side==='civ');return{n:cs.length,ok:cs.every(u=>u.sprite&&H.SPRITE_META.sheets[u.sprite]&&u.sprite.includes('woman')===!!u.f)}},m);
+    check(c.n>0&&c.ok,`${m}: ${c.n} civilians, all with a sprite sheet that fits`)}
   // picking: every tile maps back to itself at all four camera angles
   for(let c=0;c<4;c++){
     const bad=await page.evaluate(()=>{const X=window.__hl,cv=document.getElementById('cv'),r=cv.getBoundingClientRect(),CW=cv.width/devicePixelRatio,CH=cv.height/devicePixelRatio;let bad=0;
@@ -22,6 +66,9 @@ import {join} from 'node:path';
   }
   // campaign: each playable operation launches its mission and reports back
   await page.click('#vHq');
+  const jq=await page.evaluate(()=>{const H=window.__hl,q0=H.G.q,seen={early:new Set(),late:new Set()};for(const[q,k]of[[2,'early'],[9,'late']])for(let i=0;i<80;i++){H.G.q=q;H.G.rnd=null;seen[k].add(H.randOp().play)}H.G.q=q0;H.G.rnd=null;
+    const j=id=>H.MISSIONS[id].side==='jaffa';return{early:[...seen.early].some(j),late:[...seen.late].some(j)}});
+  check(!jq.early&&jq.late,'campaign offers Jaffa operations only from early 1948');
   for(const [op,m] of [['raid','depot'],['atlit','atlit'],['land','landing'],['rand',null]]){
     const r=await page.evaluate(async([op])=>{const H=window.__hl;H.G.op=op;H.G.r.fig=Math.max(H.G.r.fig,6);H.G.q=Math.min(H.G.q,1);for(const o of H.G.roster){o.wounded=0;o.dead=0}// keep the test independent of earlier results
     H.hqGo();await new Promise(r=>setTimeout(r,50));return{m:H.M.id,camp:!!H.S.opt.campaign,q:H.G.q}},[op]);

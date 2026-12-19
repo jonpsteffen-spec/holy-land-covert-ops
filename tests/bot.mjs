@@ -22,6 +22,7 @@ export async function playOne(page,{restart=false}={}){
         else goal=ev;
         // Atlit: head for the gate until it is open
         const g=H.S.map.flatMap((r,y)=>r.map((t,x)=>t==='g'?{x:x-1,y}:null)).find(Boolean);if(g&&lost.length)goal=g}
+      if(u.heal&&u.kits&&H.healTarget(u)){const ap=u.ap;await H.act('heal');if(u.ap<ap)continue}
       const it=H.interact(u);if(it&&it!=='wire'){const ap=u.ap;await H.act('use');if(u.ap<ap)continue}
       const vis=foes.filter(e=>H.los(u,e)&&d(u,e)<=16).map(e=>({e,h:H.chance(u,e)})).sort((a,b)=>b.h.p-a.h.p);
       if(H.S.alarm&&u.ap===1){
@@ -39,6 +40,6 @@ export async function playOne(page,{restart=false}={}){
       await sl(2);
     }
     const S=H.S;
-    return{mission:H.M.id,won:!!S.result?.ok,stuck:S.phase!=='over',turn:S.turn,saved:S.saved,lost:S.units.filter(u=>u.side==='us'&&u.dead).length,L:{...S.L}};
+    return{mission:H.M.id,won:!!S.result?.ok,stuck:S.phase!=='over',turn:S.turn,saved:S.saved,why:S.result?.why||'',lost:S.units.filter(u=>u.side==='us'&&u.dead).length,L:{...S.L}};
   },restart);
 }

@@ -8,6 +8,10 @@ Every map is assembled from shuffled blocks, so no two raids look the same. Name
 - **The refugee ship landing**: get immigrants off a beach.
 - **The Atlit breakout**: free detainees from a fenced camp.
 
+From early 1948 the campaign can also send you against the Jaffa Volunteers: silencing sniper posts on the Jaffa edge, or taking their arms store.
+
+Your squad mixes five classes: Marksman, Raider, Gunner, Sapper and Medic. The Medic's first aid patches up a wounded fighter or gets a downed one back on their feet.
+
 Random missions mix an objective (seize arms, free prisoners, sabotage) with a setting (town, coast, army camp) and a real place. The campaign offers a new one every quarter.
 
 ## Run it
