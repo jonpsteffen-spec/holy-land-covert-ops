@@ -1,6 +1,6 @@
 # Music brief: Holy Land covert ops
 
-Prompts for testing in Suno, Stable Audio and similar tools. Each track has a Suno version (style box, plus structure tags for the lyrics box) and a short version for tools that take one prompt with a length and tempo.
+Prompts for testing in Suno, Stable Audio and similar tools. For Suno, `suno-brief.md` has every track as ready-to-paste blocks. Each track has a Suno version (style box, plus structure tags for the lyrics box) and a short version for tools that take one prompt with a length and tempo.
 
 ## The sound
 
@@ -29,6 +29,7 @@ A modern war-film score built from Middle Eastern ingredients: driving percussio
 | 9 | `sting_promotion` | A fighter is promoted | — | 2–3 s |
 | 10 | `sting_alarm` | The alarm goes up | — | 2–3 s |
 | 11 | `mus_theme` | Title screen: the main theme | 120 BPM | 2–3 min, with an ending |
+| 12–15 | `mus_chill_kibbutz`, `mus_chill_lofi`, `mus_chill_downtempo`, `mus_chill_nigun` | Downtime: command screen, debrief, quiet moments (prompts in `suno-brief.md`) | 78–100 BPM | 90–120 s loops |
 
 Tracks 1 and 2 must share a tempo, key and bar length, so the game can fade the alarm layer in on top of the stealth layer. Make 1 first, then reuse its style text for 2 and add the energy.
 

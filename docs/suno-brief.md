@@ -1,0 +1,446 @@
+# Suno brief: Holy Land covert ops
+
+Copy-and-paste sheet for Suno. Every track has the same blocks, matching Suno's Custom mode fields. The background (what each track is for, the rules) is in `music-brief.md`.
+
+## Setup
+
+1. Choose **Custom** mode, and the newest model in the version menu.
+2. For each track, copy:
+   - **Title** into the title field.
+   - **Style** into *Style of Music*.
+   - **Exclude** into *Exclude styles*, under the advanced options (skip it if your version doesn't have that field).
+   - **Lyrics** into *Lyrics*.
+3. Set the **Instrumental** switch as each track says. Off means the bracketed tags and sung lines are used.
+4. Generate 2–4 times per track. Suno makes two takes each time. **Only download the keepers:** Pro allows 20 downloads a month.
+5. Rename each download as the track's file name (for example `mus_theme_a.mp3`), and keep a note of the plan you made it on.
+
+## Order of work
+
+1. **Main theme first.** Try the three directions (A, B, C) and pick a winner.
+2. **Build the rest from it.** Where Suno offers it, upload or select the winning theme and use *Cover* (or a *Persona*) so the other tracks reuse its sound and voice. Otherwise reuse its Style text, as each track below already does.
+3. **Mission loops next** (stealth, then alarm), then the command theme, the techno track, the laments, the chill tracks, and the stings last.
+4. **Loops:** if a take has an intro or an ending, keep it anyway. I'll cut the loop out. Don't use Extend to make a loop longer: it tends to change the groove.
+
+Everything is in **D**: D minor or the D Hijaz scale (*freygish*), which share their home note, so any track cross-fades into any other.
+
+---
+
+## 1. Main theme: pick one of three
+
+### 1A. Song of the Underground (Havdalah): recommended
+
+Title:
+```
+Song of the Underground (Havdalah)
+```
+Style:
+```
+1940s Jewish folk anthem, Havdalah, Saturday night, D freygish Hijaz mode, opens with a lone unaccompanied male voice singing softly like at a family table, then hora rhythm with accordion, clarinet, hand claps and stomps, male chorus with shouts, campfire warmth growing into full cinematic orchestra and taiko, 120 BPM, catchy singalong melody, defiant, hopeful, Hebrew vocals
+```
+Exclude:
+```
+pop, English lyrics, autotune, female lead, rap
+```
+Instrumental: **off**
+
+Lyrics:
+```
+[Intro: solo male voice, unaccompanied, gentle]
+Eliyahu hanavi
+Eliyahu hatishbi
+Eliyahu, Eliyahu
+Eliyahu hagiladi
+
+[Accordion and clarinet enter, hora rhythm, hand claps]
+
+[Chorus: male choir]
+Hey! Shavua tov! Shavua tov!
+Lai-lai-lai, lai-lai-lai
+Hey! Shavua tov! Shavua tov!
+Lai-lai, lai-lai-lai
+
+[Verse: solo voice over stomps]
+Hamavdil bein kodesh l'chol
+Hamavdil bein kodesh l'chol
+
+[Clarinet solo, building]
+
+[Final chorus: orchestra, taiko, choir and accordion together]
+Hey! Shavua tov! Shavua tov!
+Lai-lai-lai, lai-lai-lai
+Eliyahu, Eliyahu
+Eliyahu hagiladi
+
+[Outro: solo voice alone, a single held note, like a candle put out]
+```
+
+If the Hebrew comes out garbled, change "Hebrew vocals" to "wordless vocals" in Style and use these lyrics instead:
+```
+[Intro: solo male voice humming a gentle melody]
+Mmm, mm-mm, mmm
+[Accordion and clarinet, hora rhythm, hand claps]
+[Chorus: male choir]
+Hey! Lai-lai-lai, lai-lai-lai
+Hey! Lai-lai, lai-lai-lai
+[Clarinet solo, building]
+[Final chorus: orchestra, taiko, choir and accordion]
+Hey! Lai-lai-lai, lai-lai-lai
+[Outro: humming alone, a single held note]
+```
+
+### 1B. Lamplight: the war-film anthem
+
+Title:
+```
+Lamplight
+```
+Style:
+```
+epic cinematic war anthem, Middle Eastern, D Hijaz scale, starts with solo ney flute and wordless female lament, builds to massive taiko and darbuka, distorted guitars, soaring low strings, 85 BPM rising to 170 double-time, memorable melodic hook repeated, grief and defiance, wordless vocals
+```
+Exclude:
+```
+pop, lyrics, English, autotune, rap
+```
+Instrumental: **off** (for the wordless voice)
+
+Lyrics:
+```
+[Intro: solo ney plays the main melody]
+[Wordless female vocal repeats the melody]
+Aaah, ah-ah, aaah, ah
+[Build: frame drum, low strings rising]
+[Drop: full percussion, distorted guitar plays the melody]
+[Bridge: vocal alone, broken]
+Aaah, aaah
+[Final chorus: everything, melody on guitar and strings together]
+[Outro: ney alone, last note held]
+```
+
+### 1C. Night Runner: Middle Eastern techno anthem
+
+Title:
+```
+Night Runner
+```
+Style:
+```
+dark Middle Eastern techno anthem, 128 BPM, D Hijaz scale, catchy chopped wordless vocal hook, hard four-on-the-floor kick, rolling bass, darbuka and riq groove, distorted oud riff drop, cinematic strings in the breakdown, festival energy, tense and driving
+```
+Exclude:
+```
+pop, English lyrics, autotune, rap, trap hi-hats
+```
+Instrumental: **off**
+
+Lyrics:
+```
+[Intro: kick and filtered vocal chop]
+Ya-la-ley-la, ya-la-ley
+[Build: darbuka, rising strings]
+Ya-la-ley-la, ya-la-ley
+[Drop: oud riff plays the hook, full bass]
+[Breakdown: strings and lone vocal]
+Ley-la, ley-la
+[Second drop: harder, oud and vocal chop together]
+[Outro: kick and vocal fade out]
+```
+
+---
+
+## 2. Mission and screen music
+
+### 2.1 `mus_stealth`: hidden in the dark
+
+Title:
+```
+Stealth
+```
+Style:
+```
+instrumental, cinematic tension, Middle Eastern, 90 BPM, D minor, low sustained drone, sparse frame drum and darbuka, soft heartbeat kick, distant solo ney flute, muted oud plucks, night ambience, slow build, suspense, seamless loop
+```
+Exclude:
+```
+vocals, drums solo, pop, upbeat
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Low drone, distant ney]
+[Sparse darbuka enters]
+[Tension holds, no drop]
+```
+
+### 2.2 `mus_alarm`: the raid goes loud
+
+Title:
+```
+Alarm
+```
+Style:
+```
+instrumental, high-tempo Middle Eastern war score, 90 BPM half-time feel with driving double-time percussion, D minor, pounding taiko and darbuka, distorted guitar riffs, fast oud ostinato, urgent low strings, pulsing synth bass, relentless, battle, seamless loop
+```
+Exclude:
+```
+vocals, pop, breakdown, slow intro
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Percussion hits hard from bar one]
+[Distorted guitar and oud riff]
+[Strings surge]
+[Relentless, no breakdown]
+```
+
+### 2.3 `mus_command`: planning by lamplight
+
+Title:
+```
+Command
+```
+Style:
+```
+dark Middle Eastern electronica, 124 BPM, D minor, hypnotic four-on-the-floor kick, warm analogue bass pulse, oud and qanun motifs, soft wordless male chant pad low in the mix, cinematic, brooding, focused, seamless loop
+```
+Exclude:
+```
+lyrics, pop, drop, festival
+```
+Instrumental: **on** (switch it off if you want the chant pad audible)
+
+Lyrics:
+```
+[Kick and bass pulse]
+[Oud motif]
+[Qanun answers]
+[Wordless chant pad, low in the mix]
+```
+
+### 2.4 `mus_techno_raid`: 1948, the war in the streets
+
+Title:
+```
+Techno Raid
+```
+Style:
+```
+dark Middle Eastern techno, 128 BPM, D minor, driving four-on-the-floor kick, rolling acid bass, darbuka and riq over the beat, distorted oud stabs, wordless female vocal chops, industrial textures, war-film intensity, seamless loop
+```
+Exclude:
+```
+English lyrics, pop, autotune, rap
+```
+Instrumental: **off** (for the vocal chops)
+
+Lyrics:
+```
+[Kick and rolling bass]
+[Darbuka groove locks in]
+[Oud stabs, vocal chops]
+Ah-yah, ah-yah
+[Build]
+[Drop]
+Ah-yah, ah-yah
+```
+
+### 2.5 `mus_lament`: a fighter falls
+
+Title:
+```
+Lament
+```
+Style:
+```
+mournful lament, slow, free tempo, D minor, solo wordless female vocal with Middle Eastern ornamentation and melisma, low sustained strings, soft drone, distant frame drum, grief, dignity, sparse, intimate
+```
+Exclude:
+```
+drums, upbeat, pop, lyrics, English
+```
+Instrumental: **off**
+
+Lyrics:
+```
+[Intro: low strings]
+[Wordless vocal]
+Aaah, ah, ah, aaah
+Ooh, ooh, aaah
+[Strings swell]
+Aaah, ah, aaah
+[Outro: drone fades]
+```
+
+### 2.6 `mus_lament_long`: the end of the campaign
+
+Title:
+```
+Elegy
+```
+Style:
+```
+cinematic elegy, slow, D minor resolving to D major at the end, wordless female and male vocals in call and response, Middle Eastern ornamentation, full low strings, oud, ney, slow frame drum, grief turning to hope, dignified
+```
+Exclude:
+```
+pop, lyrics, English, upbeat
+```
+Instrumental: **off**
+
+Lyrics:
+```
+[Intro: ney alone]
+[Wordless female vocal]
+Aaah, ah, aaah
+[Male vocal answers]
+Ooh, ooh, ooh
+[Strings and frame drum build]
+[Both voices together]
+Aaah, aaah
+[Resolve to major, quiet ending]
+```
+
+---
+
+## 3. Chill tracks: downtime
+
+So the game isn't at full intensity all the time. These play on the command screen between raids, after a mission in the debrief, and in quiet campaign moments. They're warm, slower and lighter, still in D so they blend with everything else. The game rotates through them.
+
+### 3.1 `mus_chill_kibbutz`: evening on the kibbutz
+
+Title:
+```
+Kibbutz Evening
+```
+Style:
+```
+instrumental, warm relaxed 1940s Middle Eastern folk, 80 BPM, D minor, gentle acoustic guitar and accordion, lazy clarinet melody, soft hand drum, crickets and evening ambience, nostalgic, peaceful, seamless loop
+```
+Exclude:
+```
+vocals, drums heavy, epic, orchestral, electronic
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Acoustic guitar and soft hand drum]
+[Clarinet melody, unhurried]
+[Accordion answers]
+[Calm, no build]
+```
+
+### 3.2 `mus_chill_lofi`: Middle Eastern lo-fi
+
+Title:
+```
+Rooftop Lo-fi
+```
+Style:
+```
+instrumental, Middle Eastern lo-fi chill beat, 78 BPM, D minor, dusty laid-back drums, warm vinyl crackle, mellow oud melody, soft qanun, deep round bass, relaxed, night rooftop, seamless loop
+```
+Exclude:
+```
+vocals, aggressive, EDM, epic, rap
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Vinyl crackle, lazy beat]
+[Mellow oud melody]
+[Qanun ornaments]
+[Calm, no build]
+```
+
+### 3.3 `mus_chill_downtempo`: the techno's calm cousin
+
+Title:
+```
+Downtempo Dusk
+```
+Style:
+```
+instrumental, Middle Eastern downtempo electronica, 100 BPM, D minor, soft deep kick, warm analogue pads, gentle ney melody, light riq shuffle, airy and spacious, chill, sunset, seamless loop
+```
+Exclude:
+```
+vocals, drop, festival, aggressive, rap
+```
+Instrumental: **on**
+
+Lyrics:
+```
+[Warm pads and soft kick]
+[Ney melody floats in]
+[Light riq shuffle]
+[Spacious, no drop]
+```
+
+### 3.4 `mus_chill_nigun`: a quiet song at the table
+
+Title:
+```
+Quiet Nigun
+```
+Style:
+```
+gentle wordless Jewish nigun, slow, D freygish mode, soft male voice humming and singing ya-ba-bam, warm acoustic guitar, quiet clarinet, intimate, candlelit, peaceful, a little wistful
+```
+Exclude:
+```
+drums, epic, orchestral, pop, English lyrics
+```
+Instrumental: **off**
+
+Lyrics:
+```
+[Acoustic guitar alone]
+[Soft male voice, wordless]
+Ya-ba-bam, ya-ba-bam, ya-ba-ba-bam
+Mmm, mm-mm, mmm
+[Clarinet joins quietly]
+Ya-ba-bam, ya-ba-ba-bam
+[Fades gently]
+```
+
+---
+
+## 4. Stings
+
+Suno doesn't make 3-second clips. Make a short track for each, download the best take, and send it to me whole: I'll cut the few seconds needed. All four use Instrumental **on**.
+
+| File | Title | Style |
+|---|---|---|
+| `sting_victory` | Victory | `short triumphant fanfare, D minor resolving to D major, brass and darbuka hit, oud flourish, cinematic, ends quickly` |
+| `sting_defeat` | Defeat | `short sombre cue, D minor, low strings and a single ney note fading, cinematic, ends quickly` |
+| `sting_promotion` | Promotion | `short bright cue, D major, qanun run and a frame drum hit, cinematic, ends quickly` |
+| `sting_alarm` | Alarm Sting | `short alarm hit, D minor, sharp taiko hit, distorted guitar stab, rising strings, cinematic, ends quickly` |
+
+Lyrics for each sting:
+```
+[Short]
+[End]
+```
+
+---
+
+## Downloads: what to keep
+
+About 19 downloads covers the whole game, just inside Pro's 20 a month (or spread it over two months):
+
+| Track | Keep |
+|---|---|
+| Main theme (the winner) | 2 takes |
+| Stealth, Alarm | 2 takes each |
+| Command, Techno Raid | 1 each |
+| Lament, Elegy | 1 each |
+| 4 chill tracks | 1 each |
+| 4 stings | 1 each |
+
+Upload the files here and I'll compress them and wire them into the game.
