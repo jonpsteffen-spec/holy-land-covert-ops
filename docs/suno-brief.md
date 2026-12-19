@@ -182,11 +182,11 @@ Lai-lai, lai-lai-lai
 [Accordion chords, calm, no build]
 ```
 
-**V6. Shuvu (Return).** The wordless "hey! lai-lai-lai" hook stays, with a line of Hebrew about returning home sprinkled through it: *"V'shavu vanim ligvulam"* ("and the children shall return to their own land", Jeremiah 31), plus a soft *"shuvu, shuvu"* ("return, return") behind the choir. The Hebrew sits in the quiet moments: the solo opening, the breakdown and the last held note. Sits between V1 and V3 in style. If Suno mangles the Hebrew, try spelling it "ve-sha-vu va-nim lig-vu-lam".
+**V6. Shuvu (Return).** The wordless "hey! lai-lai-lai" hook stays, with an original line of Hebrew about returning home sprinkled through it: *"Shavnu habayta, shavnu el ha'or"* ("we have come home, we have come back to the light"), plus a soft *"shuvu, shuvu"* ("return, return") behind the choir. The Hebrew sits in the quiet moments: the solo opening, the breakdown and the last held note. Sits between V1 and V3 in style. If Suno mangles the Hebrew, try spelling it "shav-nu ha-bai-ta, shav-nu el ha-or". (An earlier draft used the Jeremiah verse "V'shavu vanim ligvulam". Suno's filter rejects it as copyrighted, probably because well-known Israeli songs are built on it, so use this line.)
 
 Style:
 ```
-cinematic electro folk anthem, D freygish Hijaz mode, opens with a lone unaccompanied male voice singing a short Hebrew line, then a hora melody on accordion and clarinet over a half-time beat that grows into a driving pulse, taiko and darbuka, deep sub bass, soaring strings, male choir with shouts and wordless chant, breakdown with the lone voice, 112 BPM, yearning, defiant, hopeful, sparse Hebrew vocals, mostly wordless
+cinematic electro folk anthem, D freygish Hijaz mode, opens with a lone unaccompanied male voice singing a short Hebrew phrase, then a hora melody on accordion and clarinet over a half-time beat that grows into a driving pulse, taiko and darbuka, deep sub bass, soaring strings, male choir with shouts and wordless chant, breakdown with the lone voice, 112 BPM, yearning, defiant, hopeful, sparse Hebrew vocals, mostly wordless
 ```
 Exclude:
 ```
@@ -195,8 +195,8 @@ English, autotune, rap, pop ballad, Arabic lyrics
 Lyrics:
 ```
 [Intro: lone male voice, unaccompanied, slow and free]
-V'shavu vanim ligvulam
-V'shavu vanim ligvulam
+Shavnu habayta, shavnu el ha'or
+Shavnu habayta, shavnu el ha'or
 
 [Beat enters, accordion and clarinet play the hook]
 
@@ -213,7 +213,7 @@ Hey! Lai-lai-lai, lai-lai-lai
 Hey! Lai-lai, lai-lai-lai
 
 [Breakdown: beat out, lone voice, strings hold]
-V'shavu vanim ligvulam
+Shavnu habayta, shavnu el ha'or
 [Whispered choir: shuvu, shuvu]
 
 [Final chorus: everything in]
@@ -222,7 +222,7 @@ Hey! Lai-lai, lai-lai-lai
 [Soft backing voices: shuvu, shuvu]
 
 [Outro: lone voice, last note held]
-V'shavu vanim ligvu-laaam
+Shavnu habay-taaa
 ```
 
 ### 1B. Lamplight: the war-film anthem
