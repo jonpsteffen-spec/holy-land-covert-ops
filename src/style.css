@@ -63,6 +63,7 @@ summary{cursor:pointer;font:400 20px "Special Elite",serif;padding:8px 0}
 #tune small{grid-column:1/3;color:var(--mute);font-size:13px}
 .note{color:var(--mute);font-size:13px;max-width:80ch}
 nav button{min-height:40px}
+.mus{gap:8px;align-items:center;margin-left:auto}.mus button{min-height:40px}.mus input{width:90px;accent-color:#7cc6b8}
 #hq{max-width:1300px;margin:0 auto;padding:0 16px 30px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
 @media(max-width:900px){#hq{grid-template-columns:minmax(0,1fr)}}
 #hq h2{font:400 28px/1.1 "Special Elite",serif;margin:0 0 4px}

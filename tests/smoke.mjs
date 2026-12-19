@@ -51,6 +51,16 @@ import {join} from 'node:path';
    H.setTerrain(null,{});H.newGame({mission:'depot',seed:5});
    return{drawn,j:j.map(o=>o.join+o.rot).join(' '),corner:corner&&corner.p.joins,endp:endp&&endp.p.joins+(endp.row-H.cam+4)%4}});
   check(ter.drawn>200&&ter.j==='straight0 corner1 straight1 end0'&&ter.corner==='corner'&&ter.endp==='straight0',`terrain pack: ${ter.drawn} pieces drawn; fence joins ${ter.j}; corner piece ${ter.corner}; open end falls back to ${ter.endp}`);
+  // music: silent and error-free with no files; after a tap, a mood plays its track and skips missing ones
+  await page.mouse.click(5,5);
+  const mu=await page.evaluate(async()=>{const H=window.__hl,wait=ms=>new Promise(r=>setTimeout(r,ms));
+   const wav=f=>{const n=8000*3,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+n*2,1);w(8,'WAVEfmt ');b.setUint32(16,16,1);b.setUint16(20,1,1);b.setUint16(22,1,1);b.setUint32(24,8000,1);b.setUint32(28,16000,1);b.setUint16(32,2,1);b.setUint16(34,16,1);w(36,'data');b.setUint32(40,n*2,1);for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.sin(i*f/8000*6.283)*3000,1);
+    let s='';const u=new Uint8Array(b.buffer);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return'data:audio/wav;base64,'+btoa(s)};
+   const ctx=!!H.mus.ctx;H.mus.extra={mus_stealth:wav(220),mus_alarm:wav(330),sting_alarm:wav(660)};H.mus.missing.clear();H.mus.mood=null;H.musMood('stealth');await wait(2500);
+   const a={ctx,id:H.mus.cur&&H.mus.cur.id,playing:!!H.mus.cur&&!H.mus.cur.el.paused,curfewMissing:H.mus.missing.has('mus_curfew')};
+   H.musSting('alarm');H.musMood('alarm');await wait(2500);a.alarm=H.mus.cur&&H.mus.cur.id;
+   H.musMood('command');await wait(3500);a.command=H.mus.cur?H.mus.cur.id:'silent';H.mus.extra={};H.mus.mood=null;return a});
+  check(mu.ctx&&mu.id==='mus_stealth'&&mu.playing&&mu.alarm==='mus_alarm'&&mu.command==='silent',`music: tap unlocks sound ${mu.ctx}; stealth plays ${mu.id} (${mu.playing?'playing':'not playing'}); alarm switches to ${mu.alarm}; command with no files is ${mu.command}`);
   // civilians wear the civilian sheets of their mission, and women wear women's
   for(const m of['landing','atlit','lockup']){
     const c=await page.evaluate(m=>{const H=window.__hl;H.newGame({mission:m,seed:3});const cs=H.S.units.filter(u=>u.side==='civ');return{n:cs.length,ok:cs.every(u=>u.sprite&&H.SPRITE_META.sheets[u.sprite]&&u.sprite.includes('woman')===!!u.f)}},m);

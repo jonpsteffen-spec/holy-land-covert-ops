@@ -1,4 +1,4 @@
-async function raise(msg){if(S.alarm)return;S.alarm=1;S.concealed=0;S.alarmTurn=S.turn;banner('ALARM. Sentries scramble for cover.','#e0502f');if(msg)log(msg);
+async function raise(msg){if(S.alarm)return;S.alarm=1;musSting('alarm');setTimeout(musScene,0);S.concealed=0;S.alarmTurn=S.turn;banner('ALARM. Sentries scramble for cover.','#e0502f');if(msg)log(msg);
  for(const e of foes()){e.ow=0;const m=bestTile(e,true);if(m&&m.path){for(const[x,y]of m.path){e.face=[x-e.x,y-e.y];e.x=x;e.y=y;follow(e);await sleep(90)}}}
  log(`${sideOf(M).soon} ${S.opt.relief||3} turns.`)}
 
@@ -33,7 +33,7 @@ async function civMove(){for(const c of civs()){if(S.phase==='over')return;const
 function end(ok,why){S.phase='over';S.busy=0;const promos=[],kiaN=[];
  for(const u of us()){const op=u.op,gain=(u.mk||0)+(u.dead?0:1)+(ok&&!u.dead?1:0)+(ok&&u.carry?2:0)+(u.stabs||0)+(u.heals||0)+(u.plants||0),r0=rankOf(op.xp);op.missions++;op.kills+=u.mk||0;
   if(u.dead){op.dead=1;kiaN.push(u.full);continue}op.xp+=gain;if(u.down)op.wounded=2;const r1=rankOf(op.xp);if(r1>r0)promos.push(`${u.full} to ${RANKS[r1][0]} (+${4*(r1-r0)} aim${[2,4].some(k=>r0<k&&r1>=k)?', +1 health':''}${[1,3].some(k=>r0<k&&r1>=k)?', '+PERK[op.cls][0]:''})`)}
- S.result={saved:S.saved,ok,side:sideOf(M),kia:us().filter(u=>u.dead).length,kills:S.L.kills,promos,kiaN};const L=S.L,lost=us().filter(u=>u.dead).length,saved=us().filter(u=>u.down&&u.stab).length;
+ S.result={saved:S.saved,ok,side:sideOf(M),kia:us().filter(u=>u.dead).length,kills:S.L.kills,promos,kiaN};musSting(ok?'victory':'defeat');if(ok&&promos.length)setTimeout(()=>musSting('promotion'),2600);musScene();const L=S.L,lost=us().filter(u=>u.dead).length,saved=us().filter(u=>u.down&&u.stab).length;
  $('ovT').textContent=ok?M.winT:'Mission failed';
  $('ovP').textContent=(ok?(M.kind==='escort'&&civs().length?`The lorries leave at first light; ${civs().length} left behind. `:`The lorry pulls away before dawn on turn ${S.turn}. `):why+' ')+(M.kind==='escort'?`${S.saved} ${M.civWord}s saved. `:'')+`${L.kills} ${L.kills===1?sideOf(M).one:sideOf(M).many} down, ${lost} of the squad lost${saved?`, ${saved} carried out wounded`:''}. Your shots: ${L.hits} hits, ${L.grazes} grazes, ${L.misses} misses against ${L.exp.toFixed(1)} expected hits. Feel ledger: ${L.sat} satisfying, ${L.fru} frustrating.${S.result.promos.length?' Promoted: '+S.result.promos.join('; ')+'.':''}${kiaN.length?' Killed: '+kiaN.join(', ')+'.':''}`;
  $('over').classList.add('on');fbShow();ui()}

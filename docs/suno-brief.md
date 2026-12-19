@@ -12,7 +12,7 @@ Copy-and-paste sheet for Suno. Every track has the same blocks, matching Suno's 
    - **Lyrics** into *Lyrics*.
 3. Set the **Instrumental** switch as each track says. Off means the bracketed tags and sung lines are used.
 4. Generate 2–4 times per track. Suno makes two takes each time. **Only download the keepers:** Pro allows 20 downloads a month.
-5. Rename each download as the track's file name (for example `mus_theme_a.mp3`), and keep a note of the plan you made it on.
+5. Rename each download as the track's file name (for example `mus_stealth.mp3`), and keep a note of the plan you made it on. The main theme you pick is `mus_theme.mp3`, whichever version it is. If you keep two takes of a track, add `_2` to the second (`mus_stealth_2.mp3`) and say which one you prefer.
 
 ## Order of work
 

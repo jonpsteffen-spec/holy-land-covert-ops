@@ -11,6 +11,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 - First time: `npm install`, then `npx playwright install chromium`. If a Chromium is already installed elsewhere, set `CHROMIUM_PATH` to it and the tests use that one.
 - `python3 scripts/import-sprites.py <pack folder>`: copies the character sprite sheets the game uses from an art pack into `assets/sprites/` (needs Pillow). Add a sheet to its `SHEETS` list when a new unit needs one. Packs can be imported one after another (the main pack, then the civilians pack): sheets a pack doesn't have are kept.
 - `python3 scripts/import-portraits.py <folder>`: copies the 36 painted operative portraits (`portraits/operative-NN.png`) into `assets/portraits/` at 128 px. Its `WOMEN` set says which faces are women's.
+- `python3 scripts/import-music.py <files or folders>`: converts music downloads named after their tracks (`mus_stealth.mp3`, `sting_victory.wav`; names in `docs/suno-brief.md`) to loudness-matched MP3 in `assets/music/`. The build copies them to `dist/music/`.
 - `python3 scripts/import-terrain.py <pack folder>`: copies a terrain pack (format in `docs/terrain-brief-astra.md`) into `assets/terrain/` as WebP plus `terrain.json`.
 
 ## How the code is laid out
@@ -36,6 +37,7 @@ A turn-based, XCOM-style covert operations game set in Mandate Palestine, 1945 t
 | `09-ui.js` | Side panel, input and keyboard handling |
 | `10-campaign.js` | Command layer: quarters, leaders, operations, factions, events, ending |
 | `11-feedback.js` | Playtest form, saved through the claude.ai artifact database when available |
+| `12-music.js` | Music: moods (command, stealth, alarm, debrief, lament...) pick tracks from `music/`, cross-fade, skip missing files, start on the first tap; stings over the top; on/off and volume in the header |
 | `99-boot.js` | Startup and the `window.__hl` hook the tests drive |
 
 Names to know: `S` is the mission state, `G` is the campaign state (`H` is the map height), `M` is the current mission, and `T` holds the live tuning values. Enemy units have `side:'gb'` in the engine whoever they are; `sideOf(M)` gives the mission's side, with its names and unit kinds.

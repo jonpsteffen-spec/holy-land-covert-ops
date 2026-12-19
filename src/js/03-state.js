@@ -14,7 +14,7 @@ function newGame(o={}){
  if(o.aim)for(const u of S.units)if(u.side==='us')u.aim+=o.aim;
  if(o.extra&&M.extra)S.units.push(mk(M.extra,'gb','x'));$('raidIntro').textContent=missionIntro();$('msel').value=pk;$('msel').closest('p').hidden=!!o.campaign;$('vRaid').textContent='Mission: '+M.name.replace(/^The /,'the ');
  $('again').textContent=o.campaign?'Return to command':'Play again';
- $('over').classList.remove('on');$('fb').hidden=true;log('Squad concealed. The sentries have not seen you.');startPlayerTurn();
+ $('over').classList.remove('on');$('fb').hidden=true;log('Squad concealed. The sentries have not seen you.');startPlayerTurn();musScene();
 }
 const terr=(x,y)=>x<0||y<0||x>=W||y>=H?'#':S.map[y][x];
 const isEvac=(x,y)=>M.evac(x,y);

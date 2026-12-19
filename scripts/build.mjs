@@ -4,8 +4,9 @@
 // assets/sprites/ (written by scripts/import-sprites.py) is inlined first as SPRITE_META
 // and SPRITE_SRC, data URLs keyed by sheet name, and assets/portraits/ (scripts/import-portraits.py)
 // as PORTRAITS, and assets/terrain/ (scripts/import-terrain.py) as TERRAIN_META and TERRAIN_SRC,
-// so the page needs no other files.
-import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';
+// so the page needs no other files. The one exception is music: assets/music/*.mp3 is copied to
+// dist/music/, published beside index.html.
+import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync,cpSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
@@ -24,6 +25,10 @@ export function build(){
   const html=readFileSync(join(src,'index.html'),'utf8').replace('/* @style */',()=>css).replace('/* @script */',()=>script);
   mkdirSync(join(root,'dist'),{recursive:true});
   writeFileSync(join(root,'dist','index.html'),html);
-  return {files:files.length,bytes:html.length};
+  // music is the one part kept out of the page: copied beside it, loaded when needed
+  const mu=join(root,'assets','music'),dm=join(root,'dist','music');rmSync(dm,{recursive:true,force:true});
+  const tracks=existsSync(mu)?readdirSync(mu).filter(f=>/\.(mp3|m4a)$/.test(f)):[];
+  if(tracks.length){mkdirSync(dm,{recursive:true});for(const f of tracks)cpSync(join(mu,f),join(dm,f))}
+  return {files:files.length,bytes:html.length,tracks:tracks.length};
 }
-if(process.argv[1]===fileURLToPath(import.meta.url)){const r=build();console.log(`dist/index.html: ${r.files} scripts, ${(r.bytes/1024).toFixed(1)} KB`)}
+if(process.argv[1]===fileURLToPath(import.meta.url)){const r=build();console.log(`dist/index.html: ${r.files} scripts, ${(r.bytes/1024).toFixed(1)} KB; ${r.tracks} music tracks in dist/music`)}

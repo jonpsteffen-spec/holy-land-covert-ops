@@ -42,7 +42,7 @@ function randOp(){
  const t=MISSIONS[G.rnd.id],k=KINDS[t.kind],fmt=o=>Object.entries(o).map(([a,v])=>`${v>0?'+':''}${v} ${RWORD[a]}`).join(', ');
  return{id:'rand',name:`${t.name}, ${G.rnd.place}`,hard:k.hard,play:G.rnd.id,seed:G.rnd.seed,place:G.rnd.place,
   txt:`Play it yourself. A new target turns up every quarter. Success: ${fmt(k.win)}. Always +${k.pre} pressure.`,win:{...k.win,pre:k.pre},lose:{...k.lose,pre:k.pre}}}
-function hqDraw(){
+function hqDraw(){if(!$('hq').hidden)musScene();
  const el=$('hq'),r=G.r;
  if(G.done){el.innerHTML=`<div><h2>${G.done.title}</h2><p style="max-width:65ch">${G.done.text}</p><div class="res">${RES.map(([k,l])=>`<div>${l}<b>${r[k]}</b></div>`).join('')}</div><h3>Legacy</h3>${G.done.epi}<button class="go" id="hqNew" style="max-width:300px">Start a new campaign</button></div><div class="card" id="disp"><h3>Final dispatch</h3>${rep()}</div>`;$('hqNew').onclick=hqNew;return}
  const crack=r.pre>=60;
@@ -135,7 +135,7 @@ function finish(){const r=G.r;let merge=0;for(const f of FAC){const s=G.fac[f.id
  const t=sc>=140?['14 May 1948: independence, on strong footing','Ben-Gurion reads the declaration of independence in Tel Aviv. Your caches, fighters and friends abroad leave the new state ready for the invasion that comes the next morning.']:sc>=100?['14 May 1948: independence, at a cost','The state is declared, but arms are thin and the coming war will be close-run.']:['May 1948: the British leave a vacuum','Short of arms, fighters and friends, the Yishuv faces the invasion badly prepared. This ending is a loss.'];
  G.done={epi:epilogue(),title:t[0],text:`${t[1]} ${merge?`The Irgun and Lehi fighters who still trust you join the new army: +${merge} fighters. `:'The Irgun and Lehi distrust you and hold back their fighters. '}Final score ${Math.round(sc)}: armed strength ${str} (fighters times 3, capped by arms), plus half of support, a quarter of opinion${G.vote?', plus 15 for the UN vote':''}. 140 or more is the best ending.`};hqDraw()}
 const HQ={back};
-function view(v){$('hq').hidden=v!=='hq';$('raid').hidden=v!=='raid';$('vHq').classList.toggle('on',v==='hq');$('vRaid').classList.toggle('on',v==='raid');if(v==='raid')size()}
+function view(v){$('hq').hidden=v!=='hq';$('raid').hidden=v!=='raid';$('vHq').classList.toggle('on',v==='hq');$('vRaid').classList.toggle('on',v==='raid');if(v==='raid')size();musScene()}
 $('vHq').onclick=()=>{if(S.opt.campaign&&S.phase!=='over')return banner('Finish the raid first','#e8c66a');view('hq')};
 $('vRaid').onclick=()=>{view('raid');if(S.opt.campaign&&S.phase==='over'){}};
 
