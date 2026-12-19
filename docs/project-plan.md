@@ -122,6 +122,10 @@ These change how the game plays, so they need your yes before I build them.
 2. **More daytime and less dark missions.** A time of day for each mission template (night, dusk or day). Daylight makes sentries see farther, so stealth is harder and cover matters more. Candidate missions: convoy ambush and defence, a market meeting, a roadblock.
 3. **Balance (done 19 December).** With 40 games each, Depot is fine at 13 of 40 (33%); the earlier 0 of 8 was a small sample. Lockup was 2 of 40. It now has a longer night (dawn on turn 17), three guards instead of four, and needs 3 of the 6 prisoners out instead of 4, which brings it to 14 of 40 (35%). Its ledger is 64% satisfying, above the 50/50 target. Motorpool was 2 of 40 too. Its open yard now has drums and crates by the vehicles for cover, and one lamp instead of two: 12 of 40 (30%), with the ledger at 51% satisfying.
 4. **Suno copy page (optional).** A phone-friendly page with a Copy button for each Suno box and a checklist of finished tracks.
+5. **The hunt for Nazi collaborators, 1946 (proposed).** Based on Ronen Bergman, *Rise and Kill First* (2018), chapter 1. Check the details against the book before writing them in; secondary sources disagree on the place, the unit and the size of the squad.
+   - **A road ambush mission (new mission type).** Stop an escorted car on the road between an internment camp and the coast, deal with the British police escort, take or kill the passenger, and get away before the alarm spreads. The target is **fictional**: a former Nazi official among the interned German Templers. As with the Jaffa Volunteers standing in for real groups, the game doesn't stage the killing of a real person. Built from data: one new `MISSIONS` entry with a new kind (a moving target that ends the mission when taken), a road centrepiece in `SETS`, and the escort as British units. Offered in 1946.
+   - **A dated campaign event.** On 22 March 1946 a Haganah squad killed Gotthilf Wagner, the former mayor of Sarona and a Nazi Party member, on the road near Tel Aviv. By Bergman's account, Rafi Eitan was in the squad. It appears as the news it was, in the January to March 1946 quarter, perhaps with a cost in British pressure.
+   - **Jewish Brigade veterans as recruits.** From mid-1946, demobilised Jewish Brigade soldiers join the roster as trained fighters, with a perk (for example, better aim or a rank to start). Their unit card can mention the Brigade's revenge squads in Europe in 1945 (*Gmul* and *Tilhas Tizig Gesheften*, led by Israel Carmi), which the Haganah ordered stopped. That stays backstory, since it happened in Europe.
 
 ## Later
 
@@ -141,7 +145,7 @@ These change how the game plays, so they need your yes before I build them.
 - [x] Choose how to ship the music: separate files
 - [x] Generate the ChatGPT civilians and portraits, and upload them
 - [ ] Review and merge pull request #1
-- [ ] Say yes, no or change to each of design decisions 1 to 4
+- [ ] Say yes, no or change to each of design decisions 1 to 5
 - [ ] Send Astra the terrain brief, then upload the pack it makes (town pieces first)
 
 **Me:**
