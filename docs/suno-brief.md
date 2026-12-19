@@ -88,6 +88,104 @@ Hey! Lai-lai-lai, lai-lai-lai
 [Outro: humming alone, a single held note]
 ```
 
+### 1A variations: from period to modern
+
+The same song in five styles, running from the original (above) to fully modern. Use the lyrics above unchanged for V1 and V2. The more electronic versions (V3 and V4) use the drop lyrics below. V5 is a calm version for menus and downtime. Try the same version several times: the takes vary a lot.
+
+**V1. Cinematic folk.** Still 1940s at heart, with a modern film score's weight.
+
+Style:
+```
+cinematic Jewish folk anthem, Havdalah, D freygish Hijaz mode, opens with a lone unaccompanied male voice, then a half-time hora rhythm, accordion and clarinet melody over huge low brass, taiko and soaring strings, male choir with shouts, modern film trailer production, deep sub hits, 100 BPM, epic, defiant, hopeful, Hebrew vocals
+```
+Exclude:
+```
+pop, English lyrics, autotune, rap, EDM
+```
+
+**V2. Folk-rock.** A modern band playing a 1940s song: loud, live and anthemic.
+
+Style:
+```
+Mizrahi folk-rock anthem, D freygish Hijaz mode, hora rhythm on live drum kit and darbuka, driving electric guitars, punchy bass, accordion and clarinet riffs, gang vocals and shouts, solo male voice intro, stadium energy, 132 BPM, defiant, hopeful, Hebrew vocals
+```
+Exclude:
+```
+pop ballad, English lyrics, autotune, rap, orchestra
+```
+
+**V3. Electro-folk.** Live accordion and clarinet over a dance beat, halfway between campfire and club.
+
+Style:
+```
+electro folk, Middle Eastern and Balkan brass fusion, D freygish Hijaz mode, hora melody on accordion and clarinet over a punchy house beat, darbuka loops, brass stabs, deep bassline, chopped choir shouts, solo male voice intro, festival energy, 124 BPM, joyful and defiant, Hebrew vocals
+```
+Exclude:
+```
+English lyrics, autotune, rap, ballad, orchestral
+```
+
+**V4. Dark techno hora.** The most stylized: industrial and night-club dark, built for trailers.
+
+Style:
+```
+dark industrial techno, D freygish Hijaz mode, distorted four-on-the-floor kick, rolling acid bass, hora melody on a clarinet through heavy effects, chopped and pitched male choir chant, darbuka and metallic percussion, cinematic breakdown with a lone voice, 130 BPM, tense, relentless, Hebrew vocals
+```
+Exclude:
+```
+English lyrics, autotune, rap, pop, acoustic ballad
+```
+
+Lyrics for V3 and V4:
+```
+[Intro: lone male voice, no beat]
+Eliyahu hanavi
+Eliyahu hatishbi
+
+[Beat drops in, accordion or clarinet plays the hook]
+
+[Chorus: chopped choir]
+Hey! Shavua tov! Shavua tov!
+Lai-lai-lai, lai-lai-lai
+Hey! Shavua tov! Shavua tov!
+
+[Build]
+Hamavdil bein kodesh l'chol
+Hamavdil bein kodesh l'chol
+
+[Drop: full beat, clarinet and choir hook]
+Lai-lai-lai, lai-lai-lai
+
+[Breakdown: lone voice, beat out]
+Eliyahu, Eliyahu
+Eliyahu hagiladi
+
+[Final drop]
+Hey! Shavua tov! Shavua tov!
+
+[Outro: lone voice, last note held]
+```
+
+**V5. Chill reprise.** The same melody, slowed right down for the command screen and quiet moments.
+
+Style:
+```
+chill lo-fi reprise of a Jewish folk melody, D freygish Hijaz mode, 76 BPM, warm dusty beat, mellow clarinet playing the melody, soft accordion chords, vinyl crackle, gentle hummed male voice, relaxed, nostalgic, candlelit, seamless loop
+```
+Exclude:
+```
+aggressive, EDM drop, choir shouts, rap, epic
+```
+Lyrics:
+```
+[Vinyl crackle, lazy beat]
+[Clarinet plays the melody slowly]
+[Soft male hum]
+Mmm, mm-mm, mmm
+Shavua tov, shavua tov
+[Accordion chords, calm, no build]
+```
+
 ### 1B. Lamplight: the war-film anthem
 
 Title:
