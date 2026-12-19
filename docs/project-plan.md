@@ -120,7 +120,7 @@ These change how the game plays, so they need your yes before I build them.
    - them raiding on their own, which raises British pressure on you;
    - a hostility table that decides who shows up in a mission.
 2. **More daytime and less dark missions.** A time of day for each mission template (night, dusk or day). Daylight makes sentries see farther, so stealth is harder and cover matters more. Candidate missions: convoy ambush and defence, a market meeting, a roadblock.
-3. **Balance (done 19 December).** With 40 games each, Depot is fine at 13 of 40 (33%); the earlier 0 of 8 was a small sample. Lockup was 2 of 40. It now has a longer night (dawn on turn 17), three guards instead of four, and needs 3 of the 6 prisoners out instead of 4, which brings it to 14 of 40 (35%). Its ledger is 64% satisfying, above the 50/50 target. **Still to decide:** Motorpool also came out at 2 of 40 in the same run. Tune it the same way?
+3. **Balance (done 19 December).** With 40 games each, Depot is fine at 13 of 40 (33%); the earlier 0 of 8 was a small sample. Lockup was 2 of 40. It now has a longer night (dawn on turn 17), three guards instead of four, and needs 3 of the 6 prisoners out instead of 4, which brings it to 14 of 40 (35%). Its ledger is 64% satisfying, above the 50/50 target. Motorpool was 2 of 40 too. Its open yard now has drums and crates by the vehicles for cover, and one lamp instead of two: 12 of 40 (30%), with the ledger at 51% satisfying.
 4. **Suno copy page (optional).** A phone-friendly page with a Copy button for each Suno box and a checklist of finished tracks.
 
 ## Later

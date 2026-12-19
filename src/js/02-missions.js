@@ -72,7 +72,7 @@ const SETS={
   [".......L..","..####.##.","..#X,#.#X.","G.#,,,.,,#","..##,#.#,#",".........S","L.c.....c.","....G....."],
  ],
  motorpool:[
-  ["....G.....",".ss....ss.",".s......s.","...X..X..L","....S.....","L..X......",".s......s.",".ss..G.ss."],
+  ["....G.....",".ss....ss.",".s..c...s.","..cX..Xc.L","....S.....","...Xc..c..",".s.c..c.s.",".ss..G.ss."],
  ],
 };
 
@@ -144,6 +144,7 @@ const MISSIONS={
   sets:[{set:'depot',at:[[10,0],[5,0],[10,4]],flip:1}],foes:['Volunteer','Volunteer','Machine gunner','Section leader'],tower:null,beam:null,
   reliefTxt:'More Volunteers run up from the Jaffa side.',winT:'Arms taken'},
  motorpool:{...BASE,id:'motorpool',name:'Burn the motor pool',setting:'camp',kind:'sabotage',rand:1,
+  // an open yard: drums and crates by the vehicles give the squad cover, and one lamp, not two
   intro:'Armoured cars from this camp hunt our people. Set charges on three of them, then get back to the lorry.',
   sets:[{set:'motorpool',at:[[10,0],[10,4],[5,0]],flip:1}],reliefTxt:'A section doubles over from the guardroom.',winT:'Motor pool burning'},
 };
