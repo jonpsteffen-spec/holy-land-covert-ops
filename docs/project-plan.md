@@ -13,6 +13,7 @@ Last updated 19 December 2026. Work happens on the branch `claude/dazzling-lampo
 | 3 | Generate Stealth, Alarm and the chill tracks, and upload them | You, then me | These are heard most in play |
 | 4 | ~~Make the ChatGPT civilians and portraits~~ Done 19 December: both are in the game | | |
 | 5 | Decide on factions and daytime missions, then merge pull request #1 | You | Unblocks the next big round of game work |
+| 6 | **Maps: real terrain** (section below). Find or make the environment art | You, then me | The characters are now far better than the ground they stand on |
 
 While you're in Suno and ChatGPT, I can get on with the music system (it needs only one track to test) and with balance on Depot and Lockup.
 
@@ -44,6 +45,7 @@ While you're in Suno and ChatGPT, I can get on with the music system (it needs o
 | Music | Suno prompts ready; nothing generated yet |
 | Painted art | **Done.** Civilian sprites and 36 painted portraits are in the game |
 | Factions and daytime missions | Proposed; waiting for your go-ahead |
+| Maps | **Not good yet.** The ground and buildings are flat coloured tiles and boxes |
 
 ---
 
@@ -96,6 +98,17 @@ Follow `art-brief-chatgpt.md`:
 
 Everything from today is on that pull request. Merge it when you're happy. After a merge I restart the branch from `main` so new work stays separate.
 
+### 5. Maps: real terrain (you, then me)
+
+**The problem:** the maps have no real terrain. The ground is flat coloured diamonds, and walls, crates and buildings are plain shaded boxes. Next to the painted portraits and the 3D-rendered characters, they look unfinished.
+
+**What good looks like:** sand, scrub and rock on the coast; paving, cobbles and dirt lanes in town; whitewashed stone and plaster walls, tiled and flat roofs, doors and shuttered windows; barbed wire, sandbags, crates, palms, olive trees and lorries as props. All of it is lit by the same lamps and searchlight, so light stays a game mechanic.
+
+**Steps:**
+1. **Find the art (you).** Neither zip from today, nor the Regional Factions pack, has environment art: they hold characters, portraits and faction concept art. If the backgrounds you mean are somewhere else (the Encounter Viewer, another pack), upload them. If they don't exist yet, I'll write a brief for an isometric terrain and props pack, in the same format as the characters: ground tiles, wall pieces, roofs and props, rendered at the game's angle, from all four camera sides.
+2. **Wire it in (me).** Swap the coloured tiles and boxes for that art while keeping the map generator and the 5×4 blocks, so maps stay data, not code. Each block marker maps to a tile or prop. Tiles are tinted by the light map, as the characters already are.
+3. **Layouts.** While doing this, check the layouts too: varied buildings rather than repeated boxes, clear cover lines, and landmarks so each map reads at a glance. Then rerun the bots, because cover changes move win rates.
+
 ---
 
 ## Next up: design decisions for you
@@ -129,10 +142,12 @@ These change how the game plays, so they need your yes before I build them.
 - [x] Generate the ChatGPT civilians and portraits, and upload them
 - [ ] Review and merge pull request #1
 - [ ] Say yes, no or change to each of design decisions 1 to 4
+- [ ] Upload the environment art for the maps, or ask me for a brief to make it
 
 **Me:**
 - [ ] Fix the phone issue from your report
 - [ ] Build the music system and add the tracks
 - [x] Import the civilian sprites and the painted portraits
+- [ ] Write the terrain-pack brief if needed, then put real terrain into the maps
 - [ ] Build the approved design changes, then rerun the tests and bots
 - [ ] Update the game artifact after each step
