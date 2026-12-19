@@ -1,0 +1,137 @@
+# Project plan: Holy Land covert ops
+
+Last updated 19 December 2026. Work happens on the branch `claude/dazzling-lamport-shl2dd`, which is open as pull request #1 into `main`.
+
+**To pick up tomorrow:** start a session on that branch and say "read `docs/project-plan.md` and let's continue". The plan, the briefs and the code are all in the repository.
+
+## Start here tomorrow: the top five
+
+| # | What | Who | Why it's first |
+|---|---|---|---|
+| 1 | Retest on iPhone Safari while logged in; send what you see, or a screenshot of the red box | You, then me | Phones are a must, and it's the only known bug |
+| 2 | Pick the main theme in Suno, and say how to ship the music: (a), (b) or (c), in section 2 below | You | Everything musical builds on the theme. I can start the music system as soon as there's one track |
+| 3 | Generate Stealth, Alarm and the chill tracks, and upload them | You, then me | These are heard most in play |
+| 4 | Make the ChatGPT civilians and portraits | You, then me | The art you liked least, and it can run alongside the music |
+| 5 | Decide on factions and daytime missions, then merge pull request #1 | You | Unblocks the next big round of game work |
+
+While you're in Suno and ChatGPT, I can get on with the music system (it needs only one track to test) and with balance on Depot and Lockup.
+
+---
+
+## Where things stand
+
+### Done so far
+
+- **Sprites.** Character sprite sheets from the art pack are in the game: Haganah, British and Jaffa Volunteers, each with idle, walk, aim, fire, hit, death and crouch animations. Every frame is lit by the light map. The British berets, helmet bands and shoulder flashes were recoloured to maroon.
+- **Medic class.** Uses a pistol, carries 2 field dressings and heals 3 hp or revives a downed ally (key 7). The bots use it too.
+- **Jaffa Volunteers.** A second enemy side with two missions, Rooftop Snipers and Jaffa Arms Run. These are daytime missions with no searchlight. They're offered only from January 1948 (quarter 9 of the campaign).
+- **Portraits.** Each operative gets a procedural portrait, dressed by class and rank. They're a stand-in until the painted portraits arrive.
+- **Phone fixes.** Sprites now draw faster on phones, and a red box shows any error on screen.
+- **Briefs** (in `docs/`):
+  - `art-brief-chatgpt.md`: civilian characters and 36 painted portraits, to make in ChatGPT.
+  - `music-brief.md`: the music direction and background.
+  - `suno-brief.md`: copy-and-paste Suno prompts for the whole soundtrack:
+    - the main theme: three directions plus six variations of Song of the Underground;
+    - six mission tracks, four chill tracks, five subdued tracks and four stings.
+- **Tests and publishing.** `npm test` passes. The game artifact on claude.ai runs the latest build.
+
+### Open now
+
+| Item | State |
+|---|---|
+| Game on iPhone Safari | **Not confirmed working.** The cause hasn't been found yet |
+| Pull request #1 | Open, no conflicts, waiting for your review |
+| Music | Suno prompts ready; nothing generated yet |
+| Painted art | ChatGPT brief ready; nothing generated yet |
+| Factions and daytime missions | Proposed; waiting for your go-ahead |
+
+---
+
+## Tomorrow, in order
+
+### 1. Phone check (15 minutes, you)
+
+The game hasn't yet been confirmed working on your iPhone.
+
+- Open the game link in Safari while logged in to claude.ai. The game is private, so the link doesn't work when logged out. You can also use the `index.html` file I sent you.
+- If it goes wrong, tell me what you see: a blank screen, no response to taps, slowness, or a red error box. A screenshot of the red box is best.
+- **Me:** fix it from that, then update the artifact.
+
+### 2. Music, first batch (you in Suno, then me)
+
+Follow `suno-brief.md`, in this order:
+
+1. Main theme. Try 1A and its variations V1 to V6, then 1B and 1C, and pick a winner.
+2. Stealth and Alarm, the two loops heard most.
+3. Command, Techno Raid, Lament and Elegy.
+4. The four chill tracks.
+
+Keep to Pro's 20 downloads this month. The five subdued tracks and the stings can wait for next month. Upload the keepers here, named as the sheet says.
+
+**Me:** build the music system. It isn't in the game yet. It needs:
+
+- looping and cross-fading between tracks;
+- a music volume and mute button;
+- starting the sound on the first tap, because phones block audio before that;
+- choosing which track plays where (stealth, alarm, command screen, debrief, events).
+
+**A decision first: file size.** The game ships as one HTML file. Twenty-odd tracks, even heavily compressed, would add roughly 15 to 30 MB, which makes it slow to load on phones. The choices are:
+
+- **(a)** Ship a few core tracks inside the file (theme, stealth, alarm, one chill track) and leave the rest out.
+- **(b)** Keep the music as separate files beside `index.html` in the artifact. They'd load on demand, at the cost of the "one file" rule.
+- **(c)** Ship shorter loops at lower quality.
+
+My recommendation is (b), with (a) as a fallback for the single shared file.
+
+### 3. Painted art (you in ChatGPT, then me)
+
+Follow `art-brief-chatgpt.md`:
+
+- Part A: six civilian characters in the sprite-sheet format.
+- Part B: 36 portraits, made as six grid images.
+
+Upload the results here. **Me:** import the civilians as sprite sheets so they stop using the old canvas shapes. Then cut the portrait grids into single portraits, assigned by class and rank, in place of the procedural faces.
+
+### 4. Review and merge pull request #1 (you)
+
+Everything from today is on that pull request. Merge it when you're happy. After a merge I restart the branch from `main` so new work stays separate.
+
+---
+
+## Next up: design decisions for you
+
+These change how the game plays, so they need your yes before I build them.
+
+1. **Irgun and Lehi in play.** You set a policy towards each rival group (cooperate, tolerate or suppress). Ideas proposed for what that policy does:
+   - joint operations with them;
+   - them raiding on their own, which raises British pressure on you;
+   - a hostility table that decides who shows up in a mission.
+2. **More daytime and less dark missions.** A time of day for each mission template (night, dusk or day). Daylight makes sentries see farther, so stealth is harder and cover matters more. Candidate missions: convoy ambush and defence, a market meeting, a roadblock.
+3. **Balance after the Medic.** Bot wins on British missions fell from 24 to 22 of 64. Depot and Lockup are 0 of 8, and the bot ledger is about 56% satisfying moments against the 50/50 target. Do we tune the hard missions, or leave them hard?
+4. **Suno copy page (optional).** A phone-friendly page with a Copy button for each Suno box and a checklist of finished tracks.
+
+## Later
+
+- **Herzl Free League.** The alternate-history add-on with its own art, kept separate from the main campaign.
+- **Reusing the engine.** The same engine is meant for the Judean revolt game and for The Outlaws (Germany 1918 to 1923). Keep missions, maps and units in data.
+- **Sound effects.** Shots, footsteps, alarm bells and radio chatter, once the music system exists.
+
+---
+
+## Checklist
+
+**You:**
+- [ ] Retest on iPhone Safari while logged in, and send the result
+- [ ] Generate the main theme options and pick a winner
+- [ ] Generate and upload the first batch of tracks
+- [ ] Choose how to ship the music: (a), (b) or (c)
+- [ ] Generate the ChatGPT civilians and portraits, and upload them
+- [ ] Review and merge pull request #1
+- [ ] Say yes, no or change to each of design decisions 1 to 4
+
+**Me:**
+- [ ] Fix the phone issue from your report
+- [ ] Build the music system and add the tracks
+- [ ] Import the civilian sprites and the painted portraits
+- [ ] Build the approved design changes, then rerun the tests and bots
+- [ ] Update the game artifact after each step
