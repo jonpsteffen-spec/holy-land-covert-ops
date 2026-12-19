@@ -28,6 +28,7 @@ A modern war-film score built from Middle Eastern ingredients: driving percussio
 | 8 | `sting_defeat` | Mission failed | — | 4–6 s |
 | 9 | `sting_promotion` | A fighter is promoted | — | 2–3 s |
 | 10 | `sting_alarm` | The alarm goes up | — | 2–3 s |
+| 11 | `mus_theme` | Title screen: the main theme | 120 BPM | 2–3 min, with an ending |
 
 Tracks 1 and 2 must share a tempo, key and bar length, so the game can fade the alarm layer in on top of the stealth layer. Make 1 first, then reuse its style text for 2 and add the energy.
 
@@ -144,6 +145,65 @@ Aaah, aaah
 
 **Other tools:**
 > Cinematic elegy, slow, D minor resolving to major, wordless call-and-response vocals, Middle Eastern ornamentation, strings, oud, ney, frame drum, grief to hope, 120 seconds, quiet ending
+
+## Main theme: "Song of the Underground (Havdalah)"
+
+The title-screen theme. A 1940s campfire anthem that begins as Havdalah, the short ceremony at the end of the Sabbath on Saturday night, which separates the holy from the everyday and light from darkness. The fighters go out as the Sabbath ends.
+
+- **Scale:** D Hijaz, which Jewish prayer and klezmer know as Ahava Rabbah (freygish). It shares D with the other tracks.
+- **Words:** only from songs traditionally sung at Havdalah, all in the public domain: *Eliyahu HaNavi*, *Shavua Tov* and the first line of the hymn *HaMavdil*. Not the blessings themselves, which contain God's name, and not any modern copyrighted Havdalah melody.
+- **Hebrew in Suno:** short, repeated transliterated lines have the best chance of coming out clearly. If they still come out garbled, use the wordless fallback below.
+
+**Suno style box:**
+> 1940s Jewish folk anthem, Havdalah, Saturday night, D freygish Hijaz mode, opens with a lone unaccompanied male voice singing softly like at a family table, then hora rhythm with accordion, clarinet, hand claps and stomps, male chorus with shouts, campfire warmth growing into full cinematic orchestra and taiko, 120 BPM, catchy singalong melody, defiant, hopeful, Hebrew vocals
+
+**Suno lyrics box:**
+```
+[Intro: solo male voice, unaccompanied, gentle]
+Eliyahu hanavi
+Eliyahu hatishbi
+Eliyahu, Eliyahu
+Eliyahu hagiladi
+
+[Accordion and clarinet enter, hora rhythm, hand claps]
+
+[Chorus: male choir]
+Hey! Shavua tov! Shavua tov!
+Lai-lai-lai, lai-lai-lai
+Hey! Shavua tov! Shavua tov!
+Lai-lai, lai-lai-lai
+
+[Verse: solo voice over stomps]
+Hamavdil bein kodesh l'chol
+Hamavdil bein kodesh l'chol
+
+[Clarinet solo, building]
+
+[Final chorus: orchestra, taiko, choir and accordion together]
+Hey! Shavua tov! Shavua tov!
+Lai-lai-lai, lai-lai-lai
+Eliyahu, Eliyahu
+Eliyahu hagiladi
+
+[Outro: solo voice alone, a single held note, like a candle put out]
+```
+
+**Wordless fallback** (keep the same style box, change "Hebrew vocals" to "wordless vocals"):
+```
+[Intro: solo male voice humming a gentle melody]
+Mmm, mm-mm, mmm
+[Accordion and clarinet, hora rhythm, hand claps]
+[Chorus: male choir]
+Hey! Lai-lai-lai, lai-lai-lai
+Hey! Lai-lai, lai-lai-lai
+[Clarinet solo, building]
+[Final chorus: orchestra, taiko, choir and accordion]
+Hey! Lai-lai-lai, lai-lai-lai
+[Outro: humming alone, a single held note]
+```
+
+**Other tools:**
+> 1940s Jewish folk anthem, D freygish mode, opens with a lone gentle male voice, then hora rhythm with accordion, clarinet, hand claps and stomps, wordless male chorus with shouts, grows into full cinematic orchestra, 120 BPM, catchy, defiant and hopeful, 150 seconds
 
 ## 7–10. Stings
 
