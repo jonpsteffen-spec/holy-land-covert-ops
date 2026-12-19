@@ -19,7 +19,8 @@ function block(x,y,h,top,left,right,c,s=1){const[X,Y]=iso(x,y),w=TW/2*s,q=TW/4*s
 function shield(x,y,dir,full){const[X,Y]=iso(x+dir[0]*.38,y+dir[1]*.38),s=TW*.16,yy=Y-TW*.25;cx.fillStyle=full?'#7cc6b8':'#7cc6b8';cx.strokeStyle='#0c0b09';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X-s/2,yy-s/2);cx.lineTo(X+s/2,yy-s/2);cx.lineTo(X+s/2,yy);cx.lineTo(X,yy+s*.7);cx.lineTo(X-s/2,yy);cx.closePath();cx.fill();cx.stroke();if(!full){cx.fillStyle='#211d17';cx.fillRect(X-s/2+1,yy-s/2+1,s/2-1,s*1.1)}}
 /* Character sprites: sheets rendered from the 3D models, one row per facing (N, NE, E ... NW, as the
  * camera sees it) and one column per frame. The scene's light at the unit's tile tints the frame. */
-const SPR={},SPR_C=document.createElement('canvas'),SPR_X=SPR_C.getContext('2d');
+// one scratch canvas, sized once: resizing a canvas on every draw is slow on iPhone Safari
+const SPR={},SPR_C=document.createElement('canvas'),SPR_X=SPR_C.getContext('2d');if(SPRITE_META)[SPR_C.width,SPR_C.height]=SPRITE_META.frame;
 function sprite(id){if(!SPRITE_META||!SPRITE_SRC[id])return null;let s=SPR[id];
  if(!s){s=SPR[id]={img:new Image(),fl:new Image(),meta:SPRITE_META.sheets[id]};s.img.src=SPRITE_SRC[id];if(SPRITE_SRC[id+'_flash'])s.fl.src=SPRITE_SRC[id+'_flash']}
  return s.img.complete&&s.img.naturalWidth?s:null}
@@ -38,7 +39,7 @@ function spriteFrame(u,s,now){const A=s.meta.anims,at=(k,t,loop)=>{const[f,n,sec
 function drawSprite(u,s,X,Y,L,ghost,now){const[FW,FH]=SPRITE_META.frame,[PX,PY]=SPRITE_META.pivot,row=spriteRow(u.face),[k,col]=spriteFrame(u,s,now);
  let oy=0;if(k==='death')for(const o of s.meta.offsets)if(o[0]===col&&o[1]===row)oy=o[3];
  const sc=TW/50,dx=X-PX*sc,dy=Y-(PY+oy)*sc;
- SPR_C.width=FW;SPR_C.height=FH;SPR_X.drawImage(s.img,col*FW,row*FH,FW,FH,0,0,FW,FH);
+ SPR_X.clearRect(0,0,FW,FH);SPR_X.drawImage(s.img,col*FW,row*FH,FW,FH,0,0,FW,FH);
  SPR_X.globalCompositeOperation='multiply';SPR_X.fillStyle=`rgb(${L.map(v=>Math.min(255,v*255)|0)})`;SPR_X.fillRect(0,0,FW,FH);
  SPR_X.globalCompositeOperation='destination-in';SPR_X.drawImage(s.img,col*FW,row*FH,FW,FH,0,0,FW,FH);SPR_X.globalCompositeOperation='source-over';
  cx.save();cx.imageSmoothingEnabled=false;if(ghost)cx.globalAlpha=.28;cx.drawImage(SPR_C,dx,dy,FW*sc,FH*sc);

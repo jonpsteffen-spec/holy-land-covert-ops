@@ -50,6 +50,9 @@
 </details>
 <details id="fbRes" hidden><summary>Playtest answers (only you see this)</summary><div id="fbList"></div></details>
 </div>
+<script>/* show any script error on screen, so a phone player can report it */
+{const show=(m)=>{let b=document.getElementById('errbox');if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:999;background:#3a0f08;color:#fff;border:1px solid #e0502f;border-radius:6px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(b);b.textContent='Something went wrong. Please send a screenshot of this box.\n'}b.textContent+='\n'+m};
+addEventListener('error',e=>show((e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')));addEventListener('unhandledrejection',e=>show('Promise: '+((e.reason&&(e.reason.message||e.reason))||'rejected')))}</script>
 <script>
 /* @script */
 </script>
