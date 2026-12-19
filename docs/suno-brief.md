@@ -90,7 +90,7 @@ Hey! Lai-lai-lai, lai-lai-lai
 
 ### 1A variations: from period to modern
 
-The same song in five styles, running from the original (above) to fully modern. These versions leave the Havdalah words out: the vocals are wordless ("hey!", "lai-lai-lai", humming). V1 and V2 use the wordless lyrics from 1A. The more electronic versions (V3 and V4) use the drop lyrics below. V5 is a calm version for menus and downtime. Try the same version several times: the takes vary a lot.
+The same song in five styles, running from the original (above) to fully modern, plus V6, which brings back a little Hebrew. V1 to V5 leave the Havdalah words out: the vocals are wordless ("hey!", "lai-lai-lai", humming). V1 and V2 use the wordless lyrics from 1A. The more electronic versions (V3 and V4) use the drop lyrics below. V5 is a calm version for menus and downtime. Try the same version several times: the takes vary a lot.
 
 **V1. Cinematic folk.** Still 1940s at heart, with a modern film score's weight.
 
@@ -180,6 +180,49 @@ Lyrics:
 Mmm, mm-mm, mmm
 Lai-lai, lai-lai-lai
 [Accordion chords, calm, no build]
+```
+
+**V6. Shuvu (Return).** The wordless "hey! lai-lai-lai" hook stays, with a line of Hebrew about returning home sprinkled through it: *"V'shavu vanim ligvulam"* ("and the children shall return to their own land", Jeremiah 31), plus a soft *"shuvu, shuvu"* ("return, return") behind the choir. The Hebrew sits in the quiet moments: the solo opening, the breakdown and the last held note. Sits between V1 and V3 in style. If Suno mangles the Hebrew, try spelling it "ve-sha-vu va-nim lig-vu-lam".
+
+Style:
+```
+cinematic electro folk anthem, D freygish Hijaz mode, opens with a lone unaccompanied male voice singing a short Hebrew line, then a hora melody on accordion and clarinet over a half-time beat that grows into a driving pulse, taiko and darbuka, deep sub bass, soaring strings, male choir with shouts and wordless chant, breakdown with the lone voice, 112 BPM, yearning, defiant, hopeful, sparse Hebrew vocals, mostly wordless
+```
+Exclude:
+```
+English, autotune, rap, pop ballad, Arabic lyrics
+```
+Lyrics:
+```
+[Intro: lone male voice, unaccompanied, slow and free]
+V'shavu vanim ligvulam
+V'shavu vanim ligvulam
+
+[Beat enters, accordion and clarinet play the hook]
+
+[Chorus: full male choir]
+Hey! Lai-lai-lai, lai-lai-lai
+Hey! Lai-lai, lai-lai-lai
+[Soft backing voices: shuvu, shuvu]
+
+[Build]
+Oh-oh-oh, oh-oh-oh
+
+[Chorus: bigger, choir shouts]
+Hey! Lai-lai-lai, lai-lai-lai
+Hey! Lai-lai, lai-lai-lai
+
+[Breakdown: beat out, lone voice, strings hold]
+V'shavu vanim ligvulam
+[Whispered choir: shuvu, shuvu]
+
+[Final chorus: everything in]
+Hey! Lai-lai-lai, lai-lai-lai
+Hey! Lai-lai, lai-lai-lai
+[Soft backing voices: shuvu, shuvu]
+
+[Outro: lone voice, last note held]
+V'shavu vanim ligvu-laaam
 ```
 
 ### 1B. Lamplight: the war-film anthem
